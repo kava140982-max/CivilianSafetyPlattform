@@ -22,13 +22,13 @@
 | Julia report replay/determinism check | PASS |
 | Workflow lint | PASS |
 | Mutation triage gate | BLOCKED as intended |
-| Full Python coverage suite | NOT RUN; gate blocked before this step |
+| Full Python coverage suite | PASS; 164 tests and both coverage thresholds passed before the gate |
 
 ## Interpretation
 
-The new regression suite is accepted by the focused Python test command. The mutation campaign now exports 286 surviving mutants, 13 fewer than the previously recorded 299-survivor baseline.
+The new regression suite is accepted by the focused Python test command. The full Python suite also passes (164 tests); statement coverage is 92.96% and branch coverage is 79.67%, above the configured 85% / 75% thresholds. The mutation campaign exports 286 surviving mutants, 13 fewer than the previously recorded 299-survivor baseline.
 
-The CI gate then blocks because the checked-in triage inventory still contains unresolved HIGH-priority cases (207 in that inventory). This is intentional: successful execution of Mutmut is not treated as proof that the survivors have been resolved. The triage inventory must be reconciled against the exact current survivor set and each HIGH case must receive an individual distinguishing test or a documented equivalence argument.
+The CI gate then blocks because the checked-in triage inventory does not match the current survivor set: 286 current survivors versus 299 triage records, 33 current survivors not yet in the inventory, 26 unresolved records absent from the current campaign, and 181 already-triaged HIGH survivors still unresolved. The 181 count excludes any HIGH cases among the 33 untriaged names. This is intentional: successful execution of Mutmut is not treated as proof that survivors have been resolved. The inventory must be reconciled against exact current mutation names; each HIGH case needs a distinguishing test or a documented equivalence argument.
 
 The 286 current survivors are an aggregate rerun result, not a claim that all 13 absent baseline survivors have been individually reviewed. The existing `MUTATION_TRIAGE_299.json` remains the earlier triage snapshot and must not be read as the current campaign inventory.
 
@@ -39,7 +39,7 @@ The 286 current survivors are an aggregate rerun result, not a claim that all 13
 3. Add a distinguishing regression test for every behavior-changing survivor.
 4. Only record KILLED when the exact mutant is shown killed by the current campaign; only record EQUIVALENT with a defensible argument.
 5. Re-run the complete Python suite with branch coverage after the gate can pass.
-6. Keep the release blocked while HIGH-priority survivors remain unresolved.
+6. Keep the release blocked while HIGH-priority survivors remain unresolved or the inventory is inconsistent.
 
 ## Scope
 
