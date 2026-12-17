@@ -80,8 +80,10 @@ def _fail_closed(reason: str, **details: Any) -> SafetyDecision:
 
 
 def validate_model_bounds(bounds: DynamicsBounds, n: int) -> None:
-    if n <= 0:
-        raise ValueError("at least one tracked object is required")
+    # bool is an int subclass in Python; accepting True as one tracked object
+    # would silently weaken the shape contract at a trust boundary.
+    if isinstance(n, (bool, np.bool_)) or not isinstance(n, (int, np.integer)) or n <= 0:
+        raise ValueError("n must be a positive integer object count")
     for name, value in (("max_speed_mps", bounds.max_speed_mps),
                         ("max_acceleration_mps2", bounds.max_acceleration_mps2)):
         arr = np.asarray(value, dtype=float)
@@ -108,16 +110,24 @@ def validate_dynamics(
         raise ValueError("positions/velocities must be (N,2)")
     n = len(p)
     validate_model_bounds(bounds, n)
+    if isinstance(tolerance, (bool, np.bool_)):
+        raise ValueError("tolerance must be finite and non-negative")
+    try:
+        tolerance_value = float(tolerance)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("tolerance must be finite and non-negative") from exc
+    if not math.isfinite(tolerance_value) or tolerance_value < 0:
+        raise ValueError("tolerance must be finite and non-negative")
     if (not np.all(np.isfinite(p)) or not np.all(np.isfinite(v)) or
             not math.isfinite(float(dt_s)) or dt_s <= 0):
         raise ValueError("non-finite state or invalid dt")
-    invalid = set(np.where(np.linalg.norm(v, axis=1) > bounds.max_speed_mps + tolerance)[0].tolist())
+    invalid = set(np.where(np.linalg.norm(v, axis=1) > bounds.max_speed_mps + tolerance_value)[0].tolist())
     if previous_velocities is not None:
         previous = np.asarray(previous_velocities, dtype=float)
         if previous.shape != v.shape or not np.all(np.isfinite(previous)):
             raise ValueError("invalid previous velocities")
         estimated_acceleration = np.linalg.norm((v - previous) / dt_s, axis=1)
-        invalid.update(np.where(estimated_acceleration > bounds.max_acceleration_mps2 + tolerance)[0].tolist())
+        invalid.update(np.where(estimated_acceleration > bounds.max_acceleration_mps2 + tolerance_value)[0].tolist())
     return sorted(invalid)
 
 
@@ -169,6 +179,13 @@ def run_pipeline(
             p, v, cov, times, bounds.max_acceleration_mps2,
         )
         candidates = broad_phase_pairs(centers, radii)
+        # Reachability validates the time vector. Sweep each forecast layer over
+        # the largest adjacent interval, not merely the simulation frame dt.
+        time_values = np.asarray(times, dtype=float)
+        sweep_dt_s = (
+            float(np.max(np.diff(time_values)))
+            if time_values.size > 1 else float(dt_s)
+        )
     except (TypeError, ValueError, FloatingPointError, np.linalg.LinAlgError, MemoryError) as exc:
         return _fail_closed("REACHABILITY_COMPUTATION_ERROR", error=type(exc).__name__)
 
@@ -179,8 +196,8 @@ def run_pipeline(
         poly_i = _square_outer_polygon(centers[i, ti], radii[i, ti])
         poly_j = _square_outer_polygon(centers[j, ti], radii[j, ti])
         try:
-            swept_i = swept_polygon(poly_i, bounds.max_speed_mps[i], bounds.max_acceleration_mps2[i], dt_s)
-            swept_j = swept_polygon(poly_j, bounds.max_speed_mps[j], bounds.max_acceleration_mps2[j], dt_s)
+            swept_i = swept_polygon(poly_i, bounds.max_speed_mps[i], bounds.max_acceleration_mps2[i], sweep_dt_s)
+            swept_j = swept_polygon(poly_j, bounds.max_speed_mps[j], bounds.max_acceleration_mps2[j], sweep_dt_s)
             status = prove_disjoint(swept_i, swept_j, timeout_ms=z3_timeout_ms)
         except (RuntimeError, ValueError, TypeError, FloatingPointError, MemoryError, np.linalg.LinAlgError) as exc:
             status = "UNKNOWN"
