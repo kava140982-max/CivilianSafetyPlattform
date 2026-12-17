@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: validation-${{ github.workflow }}-${{ github.ref }}
+  group: validation-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -30,12 +30,17 @@ jobs:
       - name: Check report and SBOM integrity
         run: python scripts/release_checks.py
       - name: Run Python Core regression and 30,000 generated property examples
-        run: python -m pytest -q test_python_core_adversarial.py test_core_branch_hardening.py test_production_pipeline.py test_phase1_safety_properties.py
+        run: python -m pytest -q test_python_core_adversarial.py test_core_branch_hardening.py test_production_pipeline.py test_phase1_safety_properties.py test_mutation_regressions.py test_mutation_gate.py
       - name: Run targeted mutation testing
         run: mutmut run --max-children 2
       - name: Export mutation survivors for triage
         if: always()
-        run: mutmut results > mutation-results.txt || true
+        run: mutmut results > mutation-results.txt
+      - name: Build current commit-bound mutation triage inventory
+        run: python scripts/build_current_mutation_triage.py
+      - name: Export bounded mutation diffs for triage
+        if: always()
+        run: python scripts/export_mutation_diffs.py
       - name: Run full Python test suite with branch coverage
         run: coverage run --branch -m pytest -q
       - name: Enforce statement and branch coverage thresholds
@@ -52,6 +57,8 @@ jobs:
           if statements < 85 or branches < 75:
               raise SystemExit("coverage threshold not met")
           PY
+      - name: Block unresolved high-priority mutation survivors
+        run: python scripts/check_mutation_triage.py
       - name: Export Python diagnostics
         if: always()
         run: |
@@ -68,6 +75,8 @@ jobs:
             coverage.json
             .coverage
             mutation-results.txt
+            MUTATION_TRIAGE_CURRENT.json
+            mutation-diffs.jsonl
             report.json
             sbom_phase2.json
 

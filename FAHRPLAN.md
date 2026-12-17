@@ -2,7 +2,7 @@
 
 ## Ausführungsstand 17.12.2026
 
-Teilweise ausgeführt; technische Gesamtfreigabe bleibt `BLOCKED`. Python-Core-Abnahme läuft als separater CI-Job ohne Julia. Die vollständige Python-Suite besteht mit 109 Tests und zwei Subtests, darunter 30.000 deterministische Hypothesis-Beispiele. Coverage: 92,1 % Statements und 77,9 % Branches; beide Ziele sind erreicht und als CI-Schwellenwerte verankert. Der frische Mutmut-Lauf tötete 637 von 936 Mutanten; 299 Survivors verbleiben und sind noch nicht einzeln triagiert. Julia, Git-Metadaten, Julia-Tests/Fuzzing und Report-Doppelreplay waren in der Arbeitsumgebung nicht verfügbar. Julia-Abnahme, P3.2/P3.3 und externe Betriebs-/Behördengates bleiben offen. Einzelheiten: `AUSFUEHRUNGSBERICHT.md` und `PYTHON_CORE_ACCEPTANCE.md`.
+Teilweise ausgeführt; technische Gesamtfreigabe bleibt `BLOCKED`. Die aktuelle lokale Python-Suite besteht mit 114 Tests und zwei Subtests. Die CI-relevante Gesamtabdeckung liegt bei 92,23 % Statements und 78,14 % Branches; beide Schwellen sind erreicht. Die Baseline-Mutmut-Kampagne ergab 637 Kills und 299 Survivors von 936 Mutanten. Ein fokussierter Nachtest tötete 20 ausgewählte Survivors; 279 andere Fälle wurden nicht einzeln analysiert. Es gab keinen neuen vollständigen Mutmut-Lauf. Julia-Abnahme, neue Remote-CI und externe Betriebs-/Behördengates bleiben offen. Einzelheiten: `MUTATION_SURVIVOR_ANALYSIS_2026-12-17.md` und `RELEASE_GATE_REMEDIATION_PLAN_2026-12-17.md`.
 
 ## Zielbild
 
@@ -16,9 +16,9 @@ Die Konfigurations- und Szenariohärtung aus Priorität 0 ist umgesetzt. Die tec
 
 ## Eigenständige Python-Core-Abnahme — lokal ausgeführt, Gesamtgate offen
 
-Der Python-Safety-Core wird ohne Julia geprüft. `.github/workflows/ci.yml` enthält den separaten Job `python-core-validation`; der Julia-Forschungsjob bleibt `julia-research-validation`. Die lokale Suite bestand mit 109 Tests und zwei Subtests. Drei Hypothesis-Properties decken 30.000 deterministische Beispiele ab. Der CI-Job ist lokal strukturell geprüft, aber ein echter GitHub-CI-Lauf wurde nicht gestartet.
+Der Python-Safety-Core wird ohne Julia geprüft. `.github/workflows/ci.yml` enthält den separaten Job `python-core-validation`; der Julia-Forschungsjob bleibt `julia-research-validation`. Die aktuelle lokale Suite bestand mit 114 Tests und zwei Subtests. Drei Hypothesis-Properties decken 30.000 deterministische Beispiele ab. Für diese neuen Änderungen wurde kein echter GitHub-CI-Lauf gestartet.
 
-Die Statement-Coverage beträgt 92,1 % und überschreitet das Ziel von 85 %. Die Branch-Coverage beträgt 77,9 % und überschreitet das Ziel von 75 %. Der Mutmut-Lauf tötete 637/936 Mutanten; 299 Survivors liegen in `mutation-results.txt` und müssen noch einzeln triagiert werden. Das ist eine gemessene Reduktion gegenüber dem früheren Lauf mit 354 Survivors, bei zugleich geänderter Mutantenmenge. Diese Abnahme belegt weder physikalische Modellgüte noch Echtzeitfähigkeit.
+Die CI-relevante Gesamtabdeckung beträgt lokal 92,23 % Statements und 78,14 % Branches und überschreitet die Schwellen 85 %/75 %. Die Baseline-Kampagne tötete 637/936 Mutanten; ein gezielter Nachtest tötete weitere 20 der ursprünglichen Survivor. Die übrigen 279 sind nicht einzeln untersucht. Die 20 gezielten Ergebnisse sind kein neuer vollständiger Mutationsscore. Diese Abnahme belegt weder physikalische Modellgüte noch Echtzeitfähigkeit.
 
 ## Priorität 0: Eingabe- und Szenariohärtung abschließen — umgesetzt
 

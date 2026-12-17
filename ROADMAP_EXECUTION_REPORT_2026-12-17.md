@@ -23,7 +23,7 @@
 
 ## 2. Mutationstriage
 
-Die aktuelle Survivor-Liste ist reproduziert und unverändert. Eine konservative Einzelklassifikation wurde für alle 299 Einträge angelegt: `UNRESOLVED`. Keine Mutation wurde ohne Quell-Diff, beobachtbaren Gegenbeispieltest oder formale Invariante als äquivalent eingestuft. Die priorisierten Gruppen sind:
+Die Baseline-Survivor-Liste umfasste 299 Einträge; am Stand dieses Abschnitts wurden sie konservativ als `UNRESOLVED` geführt. Keine Mutation wurde ohne Quell-Diff, unterscheidenden Test oder formale Begründung als äquivalent eingestuft. Ein späterer Nachtrag dokumentiert gezielte Kills für 20 Fälle. Die priorisierten Gruppen sind:
 
 - `batch_reachability`: 90
 - `run_pipeline`: 77
@@ -52,8 +52,8 @@ Ein vorab versionierter Analyseplan liegt in `ANALYSIS_PLAN.md`. Die inferenziel
 ## 5. Offene blockierende Befunde
 
 1. `failure_times`/Zeitvektoren im Julia-Pfad müssen vollständig finite, nichtnegativ und laufzeitkonsistent validiert werden; ungültige Werte müssen fail-closed blockieren.
-2. Die 299 Mutation-Survivors müssen einzeln oder mit nachvollziehbarer semantischer Begründung triagiert werden; sicherheitsrelevante Survivors benötigen gezielte Regressionstests.
-3. Ein echter GitHub-Actions-Lauf von `python-core-validation` mit Commit-ID und abrufbarem Survivor-Artefakt fehlt. GitHub-Integration war in dieser Umgebung nicht aktiviert; aus dem Archiv lässt sich kein Remote-Lauf auslösen.
+2. Von den 299 Baseline-Survivors wurden 20 gezielt getötet; die übrigen 279 sind nicht einzeln analysiert und bleiben Release-Blocker. Sicherheitsrelevante Survivor benötigen unterscheidende Regressionstests oder eine nachvollziehbare formale Begründung.
+3. Ein echter GitHub-Actions-Lauf für die hier neu ergänzten Änderungen fehlt; der später verifizierte Run 50046082678 gilt nur für den Baseline-Commit.
 4. Das Eingangsarchiv enthält keine Git-Historie; `git_commit` bleibt daher unverifiziert.
 5. Lieferkette: offene Mindestversionen, laufzeitabhängige Paketauflösung und nicht SHA-gepinnter `go run ...@v1.7.7`-Aufruf bleiben zu härten.
 6. Der Analyseplan muss vor vergleichenden Strategieaussagen tatsächlich ausgeführt und unabhängig geprüft werden.
@@ -62,3 +62,15 @@ Ein vorab versionierter Analyseplan liegt in `ANALYSIS_PLAN.md`. Die inferenziel
 ## 6. Sicherheitsgrenze
 
 Dieser Bericht ist kein Zertifizierungs-, Compliance-, Produktions- oder Missionssicherheitsnachweis. Der Code erzeugt keine Freigabe für reale Flug-, Überwachungs-, Alarmierungs-, Evakuierungs- oder KRITIS-Nutzung. Eine technische Gesamtfreigabe bleibt bis zum Abschluss der genannten Gates **BLOCKED**.
+
+## Nachtrag – GitHub Actions auf dem Baseline-Commit
+
+Der öffentliche Actions-Run [50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678) für [`1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) wurde am 17. Dezember 2026 nachträglich verifiziert. Alle drei Jobs (`python-core-validation`, `julia-research-validation`, `workflow-lint`) endeten mit `success`; die Diagnoseartefakte für Python und Julia wurden hochgeladen. Dieser Nachweis gilt nur für den Baseline-Commit. Der Prototypstatus ist `PASS_WITH_LIMITATIONS`, die technische Gesamtfreigabe bleibt **BLOCKED**.
+
+## Nachtrag – gezielter Nachtest und Status der Änderungen
+
+Der fokussierte Mutmut-Lauf vom 17.12.2026 führte genau die 20 ausgewählten Baseline-Survivors aus. Alle 20 wurden getötet; die protokollierten Mutant-Namen entsprechen exakt der Auswahl. Diese Ergebnisse ändern nicht den historischen vollständigen Kampagnenwert und sind kein neuer Gesamt-Mutationsscore. Die ursprüngliche Liste enthielt 299 Survivor; 279 davon bleiben ohne Einzelanalyse.
+
+Die ergänzten Regressionen prüfen Fail-Closed-/REVIEW-Zähler, Listen- und JSON-Verträge, nicht numerische Positions-/Geschwindigkeits-/Kovarianzarrays, skalare Positionen und Fehlerdetails. Nach den Änderungen bestanden lokal 114 Tests und zwei Subtests. Release-Check, reproduzierbarer SBOM-Abgleich und Syntaxprüfung bestanden. Die CI-relevante Gesamtabdeckung lag bei 92,23 % Statements und 78,14 % Branches. Der frühere öffentliche Actions-Lauf gilt weiterhin ausschließlich für Baseline-Commit `1a4d6e2`; für diesen Arbeitsstand ist kein neuer Remote-Lauf nachgewiesen.
+
+Der detaillierte [20-Fälle-Bericht](MUTATION_SURVIVOR_ANALYSIS_2026-12-17.md) und der [Folgeplan für offene Release-Gates](RELEASE_GATE_REMEDIATION_PLAN_2026-12-17.md) halten den Restumfang fest. Eine vollständige technische Freigabe bleibt **BLOCKED**.
