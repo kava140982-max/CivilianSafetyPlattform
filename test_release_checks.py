@@ -57,6 +57,7 @@ def test_sbom_excludes_ephemeral_venv(tmp_path):
 def test_sbom_excludes_generated_report_replay_artifacts(tmp_path):
     (tmp_path / "report.json").write_text('{"run": 1}')
     (tmp_path / "report-first.json").write_text('{"run": 1}')
+    (tmp_path / "MUTATION_TRIAGE_CURRENT.json").write_text('{"generated": true}')
     (tmp_path / "stable.json").write_text('{"stable": true}')
     inventory = build_sbom(tmp_path)
     names = {item["name"] for item in inventory["source_artifacts"]}
