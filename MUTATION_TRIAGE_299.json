@@ -9,9 +9,9 @@
   },
   "survivors": [
     {
-      "mutant": "production_pipeline.x\u01c1SafetyDecision\u01c1to_json__mutmut_4",
+      "mutant": "production_pipeline.xǁSafetyDecisionǁto_json__mutmut_4",
       "module": "production_pipeline",
-      "function": "x\u01c1SafetyDecision\u01c1to_json",
+      "function": "xǁSafetyDecisionǁto_json",
       "mutant_id": "4",
       "priority": "MEDIUM",
       "classification": "UNRESOLVED",
@@ -20,9 +20,9 @@
       "regression_test": null
     },
     {
-      "mutant": "production_pipeline.x\u01c1SafetyDecision\u01c1to_json__mutmut_5",
+      "mutant": "production_pipeline.xǁSafetyDecisionǁto_json__mutmut_5",
       "module": "production_pipeline",
-      "function": "x\u01c1SafetyDecision\u01c1to_json",
+      "function": "xǁSafetyDecisionǁto_json",
       "mutant_id": "5",
       "priority": "MEDIUM",
       "classification": "UNRESOLVED",
@@ -31,9 +31,9 @@
       "regression_test": null
     },
     {
-      "mutant": "production_pipeline.x\u01c1SafetyDecision\u01c1to_json__mutmut_7",
+      "mutant": "production_pipeline.xǁSafetyDecisionǁto_json__mutmut_7",
       "module": "production_pipeline",
-      "function": "x\u01c1SafetyDecision\u01c1to_json",
+      "function": "xǁSafetyDecisionǁto_json",
       "mutant_id": "7",
       "priority": "MEDIUM",
       "classification": "UNRESOLVED",
@@ -42,9 +42,9 @@
       "regression_test": null
     },
     {
-      "mutant": "production_pipeline.x\u01c1SafetyDecision\u01c1to_json__mutmut_9",
+      "mutant": "production_pipeline.xǁSafetyDecisionǁto_json__mutmut_9",
       "module": "production_pipeline",
-      "function": "x\u01c1SafetyDecision\u01c1to_json",
+      "function": "xǁSafetyDecisionǁto_json",
       "mutant_id": "9",
       "priority": "MEDIUM",
       "classification": "UNRESOLVED",
@@ -53,9 +53,9 @@
       "regression_test": null
     },
     {
-      "mutant": "production_pipeline.x\u01c1SafetyDecision\u01c1to_json__mutmut_10",
+      "mutant": "production_pipeline.xǁSafetyDecisionǁto_json__mutmut_10",
       "module": "production_pipeline",
-      "function": "x\u01c1SafetyDecision\u01c1to_json",
+      "function": "xǁSafetyDecisionǁto_json",
       "mutant_id": "10",
       "priority": "MEDIUM",
       "classification": "UNRESOLVED",
@@ -773,10 +773,21 @@
       "function": "x_run_pipeline",
       "mutant_id": "9",
       "priority": "HIGH",
-      "classification": "UNRESOLVED",
-      "behavioral_effect": "NOT_YET_ESTABLISHED",
-      "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
-      "regression_test": null
+      "classification": "KILLED",
+      "behavioral_effect": "Velocity input normalization rejects non-numeric values",
+      "evidence": "Fresh full Mutmut campaign (969 current mutants) and focused run both reported killed; exact diff was inspected and matches this archived baseline mutant.",
+      "regression_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "analysis_status": "INDIVIDUALLY_ANALYZED_AND_KILLED",
+      "analysis_date": "2026-12-17",
+      "source_file": "production_pipeline.py",
+      "original_expression": "np.asarray(velocities, dtype=float)",
+      "mutated_expression": "dtype removed / dtype=None",
+      "observed_behavior": "The targeted pytest assertion fails under this mutation; Mutmut records the mutant as killed.",
+      "relevant_invariant": "Velocity input normalization rejects non-numeric values",
+      "targeted_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "verification_artifact": "mutation_evidence/step5_x_run_pipeline_mutants.txt",
+      "residual_risk": "This exact mutant was killed by the named regression test; other survivors remain individually unresolved unless separately documented.",
+      "reviewer": "AUTOMATED_MUTMUT_AND_TEST_ASSERTIONS"
     },
     {
       "mutant": "production_pipeline.x_run_pipeline__mutmut_11",
@@ -784,10 +795,21 @@
       "function": "x_run_pipeline",
       "mutant_id": "11",
       "priority": "HIGH",
-      "classification": "UNRESOLVED",
-      "behavioral_effect": "NOT_YET_ESTABLISHED",
-      "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
-      "regression_test": null
+      "classification": "KILLED",
+      "behavioral_effect": "Velocity input normalization rejects non-numeric values",
+      "evidence": "Fresh full Mutmut campaign (969 current mutants) and focused run both reported killed; exact diff was inspected and matches this archived baseline mutant.",
+      "regression_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "analysis_status": "INDIVIDUALLY_ANALYZED_AND_KILLED",
+      "analysis_date": "2026-12-17",
+      "source_file": "production_pipeline.py",
+      "original_expression": "np.asarray(velocities, dtype=float)",
+      "mutated_expression": "dtype removed / dtype=None",
+      "observed_behavior": "The targeted pytest assertion fails under this mutation; Mutmut records the mutant as killed.",
+      "relevant_invariant": "Velocity input normalization rejects non-numeric values",
+      "targeted_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "verification_artifact": "mutation_evidence/step5_x_run_pipeline_mutants.txt",
+      "residual_risk": "This exact mutant was killed by the named regression test; other survivors remain individually unresolved unless separately documented.",
+      "reviewer": "AUTOMATED_MUTMUT_AND_TEST_ASSERTIONS"
     },
     {
       "mutant": "production_pipeline.x_run_pipeline__mutmut_14",
@@ -795,10 +817,21 @@
       "function": "x_run_pipeline",
       "mutant_id": "14",
       "priority": "HIGH",
-      "classification": "UNRESOLVED",
-      "behavioral_effect": "NOT_YET_ESTABLISHED",
-      "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
-      "regression_test": null
+      "classification": "KILLED",
+      "behavioral_effect": "Covariance input normalization rejects non-numeric values",
+      "evidence": "Fresh full Mutmut campaign (969 current mutants) and focused run both reported killed; exact diff was inspected and matches this archived baseline mutant.",
+      "regression_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "analysis_status": "INDIVIDUALLY_ANALYZED_AND_KILLED",
+      "analysis_date": "2026-12-17",
+      "source_file": "production_pipeline.py",
+      "original_expression": "np.asarray(covariances, dtype=float)",
+      "mutated_expression": "dtype removed / dtype=None",
+      "observed_behavior": "The targeted pytest assertion fails under this mutation; Mutmut records the mutant as killed.",
+      "relevant_invariant": "Covariance input normalization rejects non-numeric values",
+      "targeted_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "verification_artifact": "mutation_evidence/step5_x_run_pipeline_mutants.txt",
+      "residual_risk": "This exact mutant was killed by the named regression test; other survivors remain individually unresolved unless separately documented.",
+      "reviewer": "AUTOMATED_MUTMUT_AND_TEST_ASSERTIONS"
     },
     {
       "mutant": "production_pipeline.x_run_pipeline__mutmut_16",
@@ -806,10 +839,21 @@
       "function": "x_run_pipeline",
       "mutant_id": "16",
       "priority": "HIGH",
-      "classification": "UNRESOLVED",
-      "behavioral_effect": "NOT_YET_ESTABLISHED",
-      "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
-      "regression_test": null
+      "classification": "KILLED",
+      "behavioral_effect": "Covariance input normalization rejects non-numeric values",
+      "evidence": "Fresh full Mutmut campaign (969 current mutants) and focused run both reported killed; exact diff was inspected and matches this archived baseline mutant.",
+      "regression_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "analysis_status": "INDIVIDUALLY_ANALYZED_AND_KILLED",
+      "analysis_date": "2026-12-17",
+      "source_file": "production_pipeline.py",
+      "original_expression": "np.asarray(covariances, dtype=float)",
+      "mutated_expression": "dtype removed / dtype=None",
+      "observed_behavior": "The targeted pytest assertion fails under this mutation; Mutmut records the mutant as killed.",
+      "relevant_invariant": "Covariance input normalization rejects non-numeric values",
+      "targeted_test": "test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary",
+      "verification_artifact": "mutation_evidence/step5_x_run_pipeline_mutants.txt",
+      "residual_risk": "This exact mutant was killed by the named regression test; other survivors remain individually unresolved unless separately documented.",
+      "reviewer": "AUTOMATED_MUTMUT_AND_TEST_ASSERTIONS"
     },
     {
       "mutant": "production_pipeline.x_run_pipeline__mutmut_17",
@@ -1488,10 +1532,21 @@
       "function": "x_run_pipeline",
       "mutant_id": "210",
       "priority": "HIGH",
-      "classification": "UNRESOLVED",
-      "behavioral_effect": "NOT_YET_ESTABLISHED",
-      "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
-      "regression_test": null
+      "classification": "KILLED",
+      "behavioral_effect": "REVIEW decision preserves model_invalid_objects as an empty list",
+      "evidence": "Fresh full Mutmut campaign (969 current mutants) and focused run both reported killed; exact diff was inspected and matches this archived baseline mutant.",
+      "regression_test": "test_pipeline_solver_exception_records_exact_unknown_and_requires_review",
+      "analysis_status": "INDIVIDUALLY_ANALYZED_AND_KILLED",
+      "analysis_date": "2026-12-17",
+      "source_file": "production_pipeline.py",
+      "original_expression": "model_invalid_objects == []",
+      "mutated_expression": "model_invalid_objects=None",
+      "observed_behavior": "The targeted pytest assertion fails under this mutation; Mutmut records the mutant as killed.",
+      "relevant_invariant": "REVIEW decision preserves model_invalid_objects as an empty list",
+      "targeted_test": "test_pipeline_solver_exception_records_exact_unknown_and_requires_review",
+      "verification_artifact": "mutation_evidence/step5_x_run_pipeline_mutants.txt",
+      "residual_risk": "This exact mutant was killed by the named regression test; other survivors remain individually unresolved unless separately documented.",
+      "reviewer": "AUTOMATED_MUTMUT_AND_TEST_ASSERTIONS"
     },
     {
       "mutant": "production_pipeline.x_run_pipeline__mutmut_212",
@@ -3297,5 +3352,50 @@
       "evidence": "mutmut survivor list only; individual source diff and distinguishing test still required",
       "regression_test": null
     }
-  ]
+  ],
+  "triage_update": {
+    "step5_follow_up": {
+      "date": "2026-12-17",
+      "campaign": {
+        "mutants": 969,
+        "killed": 833,
+        "survived": 135,
+        "timeouts": 1,
+        "current_x_run_pipeline_survivors": 0
+      },
+      "focused_run": {
+        "selected_current_mutants": 6,
+        "killed": 6,
+        "survived": 0,
+        "timeouts": 0,
+        "mutants": [
+          "production_pipeline.x_run_pipeline__mutmut_9",
+          "production_pipeline.x_run_pipeline__mutmut_11",
+          "production_pipeline.x_run_pipeline__mutmut_14",
+          "production_pipeline.x_run_pipeline__mutmut_16",
+          "production_pipeline.x_run_pipeline__mutmut_210",
+          "production_pipeline.x_run_pipeline__mutmut_225"
+        ]
+      },
+      "archived_baseline_records_updated": [
+        "production_pipeline.x_run_pipeline__mutmut_9",
+        "production_pipeline.x_run_pipeline__mutmut_11",
+        "production_pipeline.x_run_pipeline__mutmut_14",
+        "production_pipeline.x_run_pipeline__mutmut_16",
+        "production_pipeline.x_run_pipeline__mutmut_210"
+      ],
+      "source_cleanup_not_counted_as_kill": {
+        "archived_mutant": "production_pipeline.x_run_pipeline__mutmut_17",
+        "change": "Removed unused local assignment n = len(p); the corresponding current mutation is no longer generated. No kill or equivalence classification assigned."
+      },
+      "test_run": "Focused tests: 82 passed. Full pytest suite: 192 passed, 2 subtests passed. Release checks: PASS.",
+      "evidence_files": [
+        "mutation_evidence/step5_fresh_full_mutmut.log",
+        "mutation_evidence/step5_fresh_survivors.txt",
+        "mutation_evidence/step5_focused_x_run_pipeline.log",
+        "mutation_evidence/step5_x_run_pipeline_mutants.txt"
+      ],
+      "scope_note": "The 969-mutant result is a fresh campaign on the current source and configured test selection. It is not directly comparable to the original 936-mutant baseline as a simple percentage."
+    }
+  }
 }

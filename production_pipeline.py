@@ -151,7 +151,6 @@ def run_pipeline(
         p = np.asarray(positions, dtype=float)
         v = np.asarray(velocities, dtype=float)
         cov = np.asarray(covariances, dtype=float)
-        n = len(p)
     except Exception as exc:
         return _fail_closed("INPUT_NORMALIZATION_ERROR", error=type(exc).__name__)
     if (isinstance(z3_timeout_ms, bool) or

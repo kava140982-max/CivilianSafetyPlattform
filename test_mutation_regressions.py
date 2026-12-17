@@ -416,6 +416,28 @@ def test_pipeline_dynamics_validation_error_preserves_exact_diagnostic():
     assert decision.actuator_command is None
 
 
+@pytest.mark.parametrize(
+    ("field", "bad_value"),
+    [
+        ("velocities", np.array([["not-a-number", "0.0"]])),
+        ("covariances", np.full((1, 2, 2), "not-a-number")),
+    ],
+)
+def test_pipeline_normalizes_velocity_and_covariance_arrays_at_input_boundary(field, bad_value):
+    p, v, cov, previous, bounds = demo_inputs(1)
+    if field == "velocities":
+        v = bad_value
+    else:
+        cov = bad_value
+
+    decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+
+    assert decision.state is DecisionState.FAIL_CLOSED
+    assert decision.reasons == ["INPUT_NORMALIZATION_ERROR", "error=ValueError"]
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
+
+
 def test_pipeline_reachability_error_preserves_exact_diagnostic():
     from unittest.mock import patch
 
@@ -436,6 +458,7 @@ def test_pipeline_proof_records_and_solver_call_preserve_both_swept_sets():
          patch("production_pipeline.prove_disjoint", return_value="PROVED_DISJOINT") as prove:
         decision = run_pipeline(p, v, cov, previous, np.array([0.0]), bounds, 0.1)
     assert decision.state is DecisionState.PASS
+    assert decision.human_review_required is False
     assert decision.reasons == ["ALL_CHECKED_CONSERVATIVE_SETS_DISJOINT"]
     assert decision.checked_pairs == 1
     assert decision.solver_unknown_pairs == 0
@@ -458,6 +481,8 @@ def test_pipeline_solver_exception_records_exact_unknown_and_requires_review():
     assert decision.reasons == ["Z3_UNKNOWN_OR_TIMEOUT", "no_automatic_clearance"]
     assert decision.checked_pairs == 1
     assert decision.solver_unknown_pairs == 1
+    assert decision.model_invalid_objects == []
+    assert isinstance(decision.model_invalid_objects, list)
     assert decision.proof_records == [{
         "time_index": 0, "object_a": 0, "object_b": 1,
         "status": "UNKNOWN", "error": "RuntimeError",

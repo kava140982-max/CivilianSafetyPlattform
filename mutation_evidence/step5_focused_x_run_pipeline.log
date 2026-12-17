@@ -1,0 +1,21 @@
+⠋ Generating mutants
+    done in 5010ms (2 files mutated, 0 ignored, 0 unmodified)
+⠙ Running stats     ⠹ Running stats⠸ Running stats⠼ Running stats⠴ Running stats
+    done
+⠦ Running clean tests⠧ Running clean tests⠇ Running clean tests
+    done
+⠏ Running forced fail test
+    done
+Running mutation testing
+⠋ 0/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠙ 1/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠹ 6/969  🎉 6 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+18.18 mutations/second
+
+Mutant results
+--------------
+🎉 production_pipeline.x_run_pipeline__mutmut_11
+🎉 production_pipeline.x_run_pipeline__mutmut_14
+🎉 production_pipeline.x_run_pipeline__mutmut_16
+🎉 production_pipeline.x_run_pipeline__mutmut_210
+🎉 production_pipeline.x_run_pipeline__mutmut_225
+🎉 production_pipeline.x_run_pipeline__mutmut_9
+

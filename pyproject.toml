@@ -6,6 +6,7 @@ pytest_add_cli_args_test_selection = [
   "test_production_pipeline.py",
   "test_python_core_adversarial.py",
   "test_core_branch_hardening.py",
+  "test_mutation_regressions.py",
   "-k",
   "not generated",
 ]

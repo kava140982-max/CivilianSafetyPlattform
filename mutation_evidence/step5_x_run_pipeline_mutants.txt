@@ -1,0 +1,82 @@
+Step 5 targeted mutant evidence
+Date: 2026-12-17
+Mutmut: 3.10.0; Python: 3.12.3
+
+# production_pipeline.x_run_pipeline__mutmut_9: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -11,7 +11,7 @@
+     """Execute the full fail-closed pipeline for one frame."""
+     try:
+         p = np.asarray(positions, dtype=float)
+-        v = np.asarray(velocities, dtype=float)
++        v = np.asarray(velocities, dtype=None)
+         cov = np.asarray(covariances, dtype=float)
+     except Exception as exc:
+         return _fail_closed("INPUT_NORMALIZATION_ERROR", error=type(exc).__name__)
+
+# production_pipeline.x_run_pipeline__mutmut_11: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -11,7 +11,7 @@
+     """Execute the full fail-closed pipeline for one frame."""
+     try:
+         p = np.asarray(positions, dtype=float)
+-        v = np.asarray(velocities, dtype=float)
++        v = np.asarray(velocities, )
+         cov = np.asarray(covariances, dtype=float)
+     except Exception as exc:
+         return _fail_closed("INPUT_NORMALIZATION_ERROR", error=type(exc).__name__)
+
+# production_pipeline.x_run_pipeline__mutmut_14: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -12,7 +12,7 @@
+     try:
+         p = np.asarray(positions, dtype=float)
+         v = np.asarray(velocities, dtype=float)
+-        cov = np.asarray(covariances, dtype=float)
++        cov = np.asarray(covariances, dtype=None)
+     except Exception as exc:
+         return _fail_closed("INPUT_NORMALIZATION_ERROR", error=type(exc).__name__)
+     if (isinstance(z3_timeout_ms, bool) or
+
+# production_pipeline.x_run_pipeline__mutmut_16: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -12,7 +12,7 @@
+     try:
+         p = np.asarray(positions, dtype=float)
+         v = np.asarray(velocities, dtype=float)
+-        cov = np.asarray(covariances, dtype=float)
++        cov = np.asarray(covariances, )
+     except Exception as exc:
+         return _fail_closed("INPUT_NORMALIZATION_ERROR", error=type(exc).__name__)
+     if (isinstance(z3_timeout_ms, bool) or
+
+# production_pipeline.x_run_pipeline__mutmut_210: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -72,7 +72,7 @@
+         return SafetyDecision(
+             DecisionState.REVIEW, True, None,
+             ["Z3_UNKNOWN_OR_TIMEOUT", "no_automatic_clearance"],
+-            len(candidates), unknown, [], records,
++            len(candidates), unknown, [], None,
+         )
+     return SafetyDecision(
+         DecisionState.PASS, False, None, ["ALL_CHECKED_CONSERVATIVE_SETS_DISJOINT"],
+
+# production_pipeline.x_run_pipeline__mutmut_225: killed
+--- production_pipeline.py
++++ production_pipeline.py
+@@ -75,6 +75,6 @@
+             len(candidates), unknown, [], records,
+         )
+     return SafetyDecision(
+-        DecisionState.PASS, False, None, ["ALL_CHECKED_CONSERVATIVE_SETS_DISJOINT"],
++        DecisionState.PASS, None, None, ["ALL_CHECKED_CONSERVATIVE_SETS_DISJOINT"],
+         len(candidates), 0, [], records,
+     )
+
+Archived mutant production_pipeline.x_run_pipeline__mutmut_17 (n=len(p) replaced with None) is absent because the unused local assignment was removed from production_pipeline.py. It is not counted as killed or equivalent.
