@@ -385,3 +385,44 @@ def test_pipeline_sweep_uses_two_layer_gap_and_preserves_single_layer_dt():
         assert decision.state is DecisionState.PASS
         assert sweep.call_count >= 2
         assert all(call.args[3] == pytest.approx(expected_step) for call in sweep.call_args_list)
+
+
+def test_pipeline_invalid_timeout_has_exact_fail_closed_reason():
+    p, v, cov, previous, bounds = demo_inputs(1)
+    decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]),
+                            bounds, 0.1, z3_timeout_ms=0)
+    assert decision.state is DecisionState.FAIL_CLOSED
+    assert decision.reasons == ["INVALID_SOLVER_TIMEOUT"]
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
+
+
+def test_pipeline_input_normalization_error_preserves_exact_diagnostic():
+    p, v, cov, previous, bounds = demo_inputs(1)
+    p = np.array([["not-a-number", "0.0"]])
+    decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert decision.state is DecisionState.FAIL_CLOSED
+    assert decision.reasons == ["INPUT_NORMALIZATION_ERROR", "error=ValueError"]
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
+
+
+def test_pipeline_dynamics_validation_error_preserves_exact_diagnostic():
+    p, v, cov, previous, bounds = demo_inputs(1)
+    decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.0)
+    assert decision.state is DecisionState.FAIL_CLOSED
+    assert decision.reasons == ["INPUT_OR_MODEL_VALIDATION_ERROR", "error=ValueError"]
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
+
+
+def test_pipeline_reachability_error_preserves_exact_diagnostic():
+    from unittest.mock import patch
+
+    p, v, cov, previous, bounds = demo_inputs(1)
+    with patch("production_pipeline.batch_reachability", side_effect=ValueError("bad covariance")):
+        decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert decision.state is DecisionState.FAIL_CLOSED
+    assert decision.reasons == ["REACHABILITY_COMPUTATION_ERROR", "error=ValueError"]
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
