@@ -217,7 +217,7 @@
     {
       "type": "file",
       "name": "scripts/check_mutation_triage.py",
-      "sha256": "6280775fa46bcacaeb43f9039fc5a94480675b0d20f6e03682aad52c2973275c"
+      "sha256": "634aff9ea1ac90878c32b5ea4fc8fe20e705d2eb6c73b6a9d5546e2d22522d0d"
     },
     {
       "name": "scripts/release_checks.py",
@@ -253,6 +253,11 @@
       "name": "test_integration.py",
       "sha256": "53ad4ecb7ec8b950684a04a898cf0407bbb48bf71e3df0e64000f7470090ba79",
       "type": "file"
+    },
+    {
+      "type": "file",
+      "name": "test_mutation_gate.py",
+      "sha256": "73eb09322627bb5c464fee77f9eee7428e5fcb8c38549e430b365c37083ef7a8"
     },
     {
       "type": "file",
