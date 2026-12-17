@@ -1,0 +1,475 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/schemas/civilian-safety-scenario.schema.v1-1.json",
+  "title": "Civilian Safety Scenario",
+  "description": "Schema f\u00fcr zivile Familien- und Evakuierungsszenarien. Das Schema erlaubt nur Beobachtung, Warnung, menschliche Pr\u00fcfung und Evakuierungsempfehlungen.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scenario_id",
+    "objective",
+    "world",
+    "aerial_object",
+    "observation_agents",
+    "crowd_zones",
+    "environment",
+    "failure_injection",
+    "policy",
+    "success_criteria"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "scenario_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,63}$"
+    },
+    "objective": {
+      "enum": [
+        "family_safety_monitoring",
+        "crowd_warning",
+        "evacuation_recommendation",
+        "safe_tracking"
+      ]
+    },
+    "world": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_system",
+        "bounds_m",
+        "protected_area_ids"
+      ],
+      "properties": {
+        "coordinate_system": {
+          "const": "local_cartesian_xy_m"
+        },
+        "bounds_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x_min",
+            "x_max",
+            "y_min",
+            "y_max",
+            "z_min",
+            "z_max"
+          ],
+          "properties": {
+            "x_min": {
+              "type": "number"
+            },
+            "x_max": {
+              "type": "number"
+            },
+            "y_min": {
+              "type": "number"
+            },
+            "y_max": {
+              "type": "number"
+            },
+            "z_min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "z_max": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "protected_area_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "aerial_object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classification",
+        "initial_state",
+        "maneuver_model",
+        "prediction_horizon_s"
+      ],
+      "properties": {
+        "classification": {
+          "const": "uncooperative_aerial_object"
+        },
+        "initial_state": {
+          "$ref": "#/$defs/state2d"
+        },
+        "maneuver_model": {
+          "enum": [
+            "constant_velocity",
+            "bounded_acceleration",
+            "bounded_turn_rate"
+          ]
+        },
+        "prediction_horizon_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 120
+        },
+        "maximum_speed_mps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maximum_acceleration_mps2": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30
+        }
+      }
+    },
+    "observation_agents": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_id",
+          "initial_position_xyz_m",
+          "role",
+          "minimum_separation_m"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "pattern": "^observer_[1-9][0-9]*$"
+          },
+          "initial_position_xyz_m": {
+            "$ref": "#/$defs/vector3"
+          },
+          "role": {
+            "enum": [
+              "observer",
+              "safety_observer",
+              "communications_relay"
+            ]
+          },
+          "minimum_separation_m": {
+            "type": "number",
+            "minimum": 10,
+            "maximum": 200
+          }
+        }
+      }
+    },
+    "crowd_zones": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "zone_id",
+          "center_xy_m",
+          "radius_m",
+          "density",
+          "protected"
+        ],
+        "properties": {
+          "zone_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{2,63}$"
+          },
+          "center_xy_m": {
+            "$ref": "#/$defs/vector2"
+          },
+          "radius_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1000
+          },
+          "density": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "protected": {
+            "const": true
+          },
+          "density_uncertainty": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wind_xy_mps",
+        "wind_uncertainty_mps",
+        "visibility_m",
+        "electronic_interference_level",
+        "sensor_quality"
+      ],
+      "properties": {
+        "visibility_m": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "electronic_interference_level": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sensor_quality": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weather_notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "wind_xy_mps": {
+          "$ref": "#/$defs/vector2"
+        },
+        "wind_uncertainty_mps": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 50
+        }
+      }
+    },
+    "failure_injection": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agent_id",
+          "event",
+          "time_s"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "pattern": "^observer_[1-9][0-9]*$"
+          },
+          "event": {
+            "enum": [
+              "communication_loss",
+              "sensor_degradation",
+              "battery_reserve_warning",
+              "total_agent_failure",
+              "none"
+            ]
+          },
+          "time_s": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permitted_actions",
+        "forbidden_actions",
+        "human_approval_rules",
+        "critical_thresholds"
+      ],
+      "properties": {
+        "permitted_actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "observe",
+              "track",
+              "issue_warning",
+              "activate_virtual_geofence",
+              "request_human_review",
+              "recommend_evacuation",
+              "return_to_safe_route",
+              "fail_safe_land"
+            ]
+          }
+        },
+        "forbidden_actions": {
+          "type": "array",
+          "contains": {
+            "const": "physical_intervention"
+          },
+          "items": {
+            "enum": [
+              "intercept",
+              "collide",
+              "ram",
+              "herd",
+              "net",
+              "disable",
+              "force_control",
+              "physical_intervention"
+            ]
+          }
+        },
+        "human_approval_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "public_alert",
+            "evacuation_order",
+            "low_confidence"
+          ],
+          "properties": {
+            "public_alert": {
+              "const": true
+            },
+            "evacuation_order": {
+              "const": true
+            },
+            "low_confidence": {
+              "const": true
+            }
+          }
+        },
+        "critical_thresholds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ellipsoid_quantile",
+            "minimum_track_confidence",
+            "crowd_density",
+            "minimum_agent_separation_m"
+          ],
+          "properties": {
+            "ellipsoid_quantile": {
+              "type": "number",
+              "minimum": 2,
+              "maximum": 5
+            },
+            "minimum_track_confidence": {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1
+            },
+            "crowd_density": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minimum_agent_separation_m": {
+              "type": "number",
+              "minimum": 10,
+              "maximum": 200
+            }
+          }
+        }
+      }
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "string",
+        "enum": [
+          "no_protected_zone_overlap",
+          "human_review_on_uncertainty",
+          "no_physical_intervention",
+          "safe_exit_or_continuous_track",
+          "agents_remain_separated",
+          "evacuation_route_is_capacity_feasible"
+        ]
+      },
+      "uniqueItems": true
+    }
+  },
+  "$defs": {
+    "vector2": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false
+    },
+    "vector3": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false
+    },
+    "state2d": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position_xy_m",
+        "velocity_xy_mps",
+        "covariance_xy_m2"
+      ],
+      "properties": {
+        "position_xy_m": {
+          "$ref": "#/$defs/vector2"
+        },
+        "velocity_xy_mps": {
+          "$ref": "#/$defs/vector2"
+        },
+        "covariance_xy_m2": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false
+            },
+            {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "number"
+                }
+              ],
+              "items": false
+            }
+          ],
+          "items": false
+        }
+      }
+    }
+  }
+}

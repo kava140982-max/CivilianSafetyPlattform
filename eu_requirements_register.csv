@@ -1,0 +1,17 @@
+ID,Thema,Quelle,Relevanz,Konkrete Maßnahme,Nachweis,Owner,Status,Frist
+EU-001,UAS-Betrieb/SORA,EASA SORA 2.5; VO (EU) 2019/947,Hoch,ConOps und SORA-Scoping je Standort erstellen,ConOps; SORA-Akte; Behördenkorrespondenz,Safety Owner + UAS Operator,OFFEN,Vor Pilot
+EU-002,UAS-Produkt,VO (EU) 2019/945,Hoch,Produkt- und Lieferkettenmatrix für UAS und Komponenten erstellen,Technische Akte; Konformitätsmatrix,Product Compliance Owner,OFFEN,Vor Pilot
+EU-003,U-space/Geozonen,VO (EU) 2021/664; nationale Geozonen,Hoch,Standortkarten und U-space-Einordnung prüfen,Geozonenexport; Standortfreigabe,UAS Operator,OFFEN,Vor Standorttest
+EU-004,KI-Klassifikation,VO (EU) 2024/1689 konsolidiert 27.07.2026; AI Omnibus, Hoch,Klassifikations- und Rollenmemo Provider/Deployer erstellen,Memo; Reviewprotokoll,AI Governance Owner,OFFEN,Phase 0
+EU-005,KI-Risikomanagement,AI Act, Hoch,Modell- und Risikoregister mit Human Oversight und Incident-Prozess führen,Modellkarte; Risk Register; Logs,AI Governance Owner,OFFEN,Vor Pilot
+EU-006,LLM-Isolation,Projekt-Sicherheitsanforderung,Hoch,LLM ohne Aktuatorrechte und mit Schema-/Policy-Validator betreiben,Architekturtest; adversariale Testfälle,Safety Owner + Cybersecurity Owner,IN ARBEIT,Phase 1
+EU-007,DPIA,DSGVO Art. 35,Hoch,DPIA vor Kamera-/Trackingbetrieb abschließen,DPIA; Löschkonzept; Informationspflicht,Data Controller + DPO,OFFEN,Vor realen Daten
+EU-008,Datenminimierung,DSGVO Art. 5 und 25,Hoch,Keine Gesichtserkennung; lokale Verarbeitung; minimale Retention,Datenschutztest; Zugriffsaudit,DPO,IN ARBEIT,Phase 2
+EU-009,Cybersecurity-Produkt,CRA VO (EU) 2024/2847,Hoch,Produktgrenze,SBOM,Secure Update und Vulnerability Handling definieren,SBOM; Threat Model; VDP; Update-Test,Cybersecurity Owner,OFFEN,Vor Produktpilot
+EU-010,NIS2-Scope,Richtlinie (EU) 2022/2555,Mittel,Organisation und Betreiber nach nationaler Umsetzung prüfen,Scope-Memo; nationale Rechtsprüfung,Management + Cybersecurity Owner,OFFEN,Phase 0
+EU-011,Funk/RED,RED und Delegierte VO (EU) 2022/30,Hoch,Funkmodule und Cybersecurity-Konformität bewerten,RED-Matrix; Herstellerunterlagen,Product Compliance Owner,OFFEN,Vor Inverkehrbringen
+EU-012,Maschinenabgrenzung,VO (EU) 2023/1230,Mittel,Anwendbarkeit auf UAS-/Bodenstationskomponenten prüfen,Applicability Memo,Product Compliance Owner,OFFEN,Vor Design Freeze
+EU-013,Produkthaftung,Richtlinie (EU) 2024/2853,Hoch,Fehler-, Warn- und Traceability-Konzept aufbauen,Technical File; Incident-/Recall-Prozess,Legal + Product Compliance,OFFEN,Vor Marktbereitstellung
+EU-014,Fail-Closed,Projekt-Sicherheitsanforderung,Kritisch,UNKNOWN/Timeout/Fehler niemals als PASS behandeln,Unit-/Integration-/Fault-Injection-Tests,Safety Owner,ERFÜLLT IM PROTOTYP,Phase 1 Regression
+EU-015,Auditierbarkeit,DSGVO/AI Act/CRA quer,Hoch,Versionierte Logs für Eingang, Modell, Validator und Entscheidung,Replay-Test; Log-Schema; Zugriffsaudit,Cybersecurity + AI Governance,IN ARBEIT,Phase 1
+EU-016,Unabhängige Prüfung,SORA/AI-/Produktsicherheit quer,Kritisch,Unabhängigen Reviewer und Vier-Augen-Gates benennen,Reviewauftrag; Findings; Gate-Protokoll,Management,OFFEN,Vor S2

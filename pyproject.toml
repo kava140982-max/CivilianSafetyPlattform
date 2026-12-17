@@ -1,0 +1,12 @@
+[tool.mutmut]
+source_paths = ["production_pipeline.py", "realtime_reachability.py"]
+also_copy = ["sweep_and_broadphase.py", "formal_verifier.py", "safety_engine_prototype.py"]
+pytest_add_cli_args = ["-q"]
+pytest_add_cli_args_test_selection = [
+  "test_production_pipeline.py",
+  "test_python_core_adversarial.py",
+  "test_core_branch_hardening.py",
+  "-k",
+  "not generated",
+]
+mutants_dir = ".mutants"

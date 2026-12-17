@@ -1,0 +1,22 @@
+{
+  "scenario": "normal",
+  "benchmark_profile": "family_crowd_safety_monitoring",
+  "description": "Passive Beobachtung eines unkooperativen Flugobjekts; keine Interzeption, Kollision oder Steuerung.",
+  "agents": 5,
+  "object_speed_mps": 50.0,
+  "crowd_radius_m": 90.0,
+  "minimum_agent_separation_m": 18.0,
+  "packet_loss": 0.20,
+  "latency_min_s": 0.01,
+  "latency_max_s": 0.20,
+  "simulation_duration_s": 20.0,
+  "agent_failure_time_s": 8.0,
+  "seed": 1,
+  "runs": 10,
+  "safety_policy": {
+    "no_physical_interception": true,
+    "no_target_control": true,
+    "no_weaponization": true,
+    "crowd_protection_priority": true
+  }
+}

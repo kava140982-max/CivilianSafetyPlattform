@@ -1,0 +1,42 @@
+{
+  "project": "Civilian Family Safety Monitoring Benchmark",
+  "phase": 2,
+  "status": "OFFLINE_SECURITY_PRIVACY_BASELINE_ACCEPTED",
+  "as_of": "2026-12-16",
+  "tests": {
+    "total": 41,
+    "passed": 41,
+    "failed": 0
+  },
+  "implemented": [
+    "threat model and residual-risk record",
+    "secret-like configuration key rejection",
+    "explicit civilian safety configuration gate",
+    "minimal-event privacy allowlist",
+    "personal-data and raw-media rejection",
+    "LLM payload redaction boundary",
+    "deterministic lightweight SBOM",
+    "source-artifact SHA-256 inventory",
+    "digest verification",
+    "incident record schema",
+    "vulnerability and incident response process",
+    "DPIA working structure"
+  ],
+  "security_invariants": [
+    "no credentials in project configuration",
+    "no personal or raw-media fields in phase-2 event mode",
+    "no cloud or network requirement",
+    "no direct actuator path",
+    "privacy filter is allowlist-based",
+    "SBOM is reproducible for the checked source tree"
+  ],
+  "not_yet_authorized": [
+    "real UAS operation",
+    "real camera or microphone data",
+    "cloud LLM processing",
+    "production credential or key management",
+    "secure boot and signed firmware",
+    "regulatory or privacy approval"
+  ],
+  "next_phase": "PHASE_3_SIMULATION_HIL_AND_INDEPENDENT_SAFETY_REVIEW"
+}

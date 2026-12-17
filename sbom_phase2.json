@@ -1,0 +1,314 @@
+{
+  "bomFormat": "CycloneDX-lite",
+  "components": [
+    {
+      "name": "coverage",
+      "type": "library",
+      "version_constraint": ">=7.0"
+    },
+    {
+      "name": "hypothesis",
+      "type": "library",
+      "version_constraint": ">=6.100"
+    },
+    {
+      "name": "mutmut",
+      "type": "library",
+      "version_constraint": ">=3.2"
+    },
+    {
+      "name": "numpy",
+      "type": "library",
+      "version_constraint": ">=2.0"
+    },
+    {
+      "name": "pytest",
+      "type": "library",
+      "version_constraint": ">=8.0"
+    },
+    {
+      "name": "z3-solver",
+      "type": "library",
+      "version_constraint": ">=4.12"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "civilian-safety-benchmark",
+      "type": "application"
+    }
+  },
+  "source_artifacts": [
+    {
+      "name": "MUTATION_TRIAGE_299.json",
+      "sha256": "0ca17ee85e1240b44fee8fd451b3875205458fce288bae6467c32435873f0240",
+      "type": "file"
+    },
+    {
+      "name": "Manifest.toml",
+      "sha256": "aa39b6a23c42ecd2463eb4cd19750c5c443d276acb77934ebc590196aed5ce69",
+      "type": "file"
+    },
+    {
+      "name": "Project.toml",
+      "sha256": "c2ee3c65f8a2ea7ee07ac16aba9f526e6e73d12378ccfed371aca45d8e5d117e",
+      "type": "file"
+    },
+    {
+      "name": "algorithms.jl",
+      "sha256": "3248f3179c7d05007b486ed2e01750faac98c2420a44dd1ed9f0c301a289f8ee",
+      "type": "file"
+    },
+    {
+      "name": "benchmark_definition.json",
+      "sha256": "11e8fe1d664189dcb6e79269f99a5ef509e92857100f9137c1a987ab445da5c5",
+      "type": "file"
+    },
+    {
+      "name": "benchmark_runner.jl",
+      "sha256": "d85c8b43e1055f87ad1e525ad6fb9c3265ba4d6f9e6a8ef14f5d005b5fa2c551",
+      "type": "file"
+    },
+    {
+      "name": "comms.jl",
+      "sha256": "d7c03085a520b50f9df29383b70a6ebd5bab08574aba1621c18a4bb81b4791e5",
+      "type": "file"
+    },
+    {
+      "name": "config.json",
+      "sha256": "21692a6de83761abbb85f8bd7e83f79fdcfc5179e95ce8a6693242d52f291a04",
+      "type": "file"
+    },
+    {
+      "name": "examples/dynamic_crowd.json",
+      "sha256": "93dea450432abb12d8093a458e2943365ac465b41578294397d641a06267aa7c",
+      "type": "file"
+    },
+    {
+      "name": "examples/high_loss.json",
+      "sha256": "c4ed41fefc405c4e1a3aa0e8d224177b591a09cab8e68692779a7b2464aa4255",
+      "type": "file"
+    },
+    {
+      "name": "examples/partition_failure.json",
+      "sha256": "ef320ba52fd960b485b26ca09b1c39d5350bdbde1b8091c64463a97e51edfa00",
+      "type": "file"
+    },
+    {
+      "name": "formal_verifier.py",
+      "sha256": "95851d24ba8afef714f98f4695db75625cc440c3927ef9049bd466dd084eb58e",
+      "type": "file"
+    },
+    {
+      "name": "phase0_status.json",
+      "sha256": "707b9e3258dbcf80096940a3be334400117af8778bc05c17dfbf9c5c8ada9a2e",
+      "type": "file"
+    },
+    {
+      "name": "phase1_orchestrator.py",
+      "sha256": "e1969358bbb0121cb7600444b65139656987e08982fed4e1d68da649523590ff",
+      "type": "file"
+    },
+    {
+      "name": "phase1_runtime.py",
+      "sha256": "8c57e97355f39dfb64be043a9fa4a787762c18cd55cfb57de5097c22e6c2bb63",
+      "type": "file"
+    },
+    {
+      "name": "phase1_status.json",
+      "sha256": "7f81bc20f0c17b1a60c9e56b8e00fd649ae227d122856c2731a6a4fc06009a20",
+      "type": "file"
+    },
+    {
+      "name": "phase2_security.py",
+      "sha256": "e393714123699841a241ff1719aa4709fbcc11ac8d3dfb9d06db3bb62fed2b80",
+      "type": "file"
+    },
+    {
+      "name": "phase2_status.json",
+      "sha256": "8b342808560263766c828eb93a28518e7f12893bb37e8824c2a11d58a1cda7a5",
+      "type": "file"
+    },
+    {
+      "name": "phase3_benchmark_report.json",
+      "sha256": "ec8f3eb84a865024f09d42bc59c327a33a4111cdb077a1114c2bb2ed2e033c1b",
+      "type": "file"
+    },
+    {
+      "name": "phase3_simulation.py",
+      "sha256": "22286f89b457ea1d33791c4fc8e2a9601a2deb0d251a369e0a79285853ac4a47",
+      "type": "file"
+    },
+    {
+      "name": "phase3_status.json",
+      "sha256": "b2540de50505aaf3a882c91a4eeab87e60d5956ded545adefc7d77a557b95b5a",
+      "type": "file"
+    },
+    {
+      "name": "phase4_status.json",
+      "sha256": "b2edd2557c50976e7b90d32669bd1cc32b74cf87d7052a9ee7ec8b6c8771b118",
+      "type": "file"
+    },
+    {
+      "name": "physics.jl",
+      "sha256": "65a6f4cfdb72cbd3c3520c3bdfd7b98f8d14e5677a08a2876db1445ddcf5bf62",
+      "type": "file"
+    },
+    {
+      "name": "platform.jl",
+      "sha256": "5c5a9e0a5842c8aace1f3bc8fdf92cb2d4c6d57af3c0513a88f8189624154525",
+      "type": "file"
+    },
+    {
+      "name": "production_pipeline.py",
+      "sha256": "6a86de09182a17fa332c7e1e8d1789f989d6dabe993d45acfabc13937a16cfdd",
+      "type": "file"
+    },
+    {
+      "name": "pyproject.toml",
+      "sha256": "ba4b8720953d001910d25ccb2c90ac7372a616815b8f2ae1ccd34da4032f0d48",
+      "type": "file"
+    },
+    {
+      "name": "python_core_benchmark.json",
+      "sha256": "0175c2fd7113706ae17d21896fadebd02c03de8a66d2dbea1acbd60943e40e47",
+      "type": "file"
+    },
+    {
+      "name": "reachability_extension.py",
+      "sha256": "cd6e256d3cb98e848a7baded15663ab6241ccb2d06460260736f3a58f0cbbbaf",
+      "type": "file"
+    },
+    {
+      "name": "realtime_reachability.py",
+      "sha256": "8b0c1885f1e5dd144d62cdb7dcb0f56ccafd71a8d701e74cd693e502a7137b0a",
+      "type": "file"
+    },
+    {
+      "name": "report.json",
+      "sha256": "ee3beccecb9a8d038d2fc66c8143311726021856f51c0f545943380c3e2804d8",
+      "type": "file"
+    },
+    {
+      "name": "safety.jl",
+      "sha256": "38f0cbe88617d1644d21b8a2dc45dcf4c264e554fc2a866fc05a4aa3abd01a14",
+      "type": "file"
+    },
+    {
+      "name": "safety_benchmark.py",
+      "sha256": "4b09853b81b7f390584cf6e19eebc770afe1a6693c8d1566406eaee5bc110d29",
+      "type": "file"
+    },
+    {
+      "name": "safety_engine_demo.json",
+      "sha256": "302dde24d38de70f713322cb3b3fc22ac4d5561d7c41a32ebe58df53dd8079a0",
+      "type": "file"
+    },
+    {
+      "name": "safety_engine_prototype.py",
+      "sha256": "e590462adb7ede8e8ab1a02bb9f9fde0a8255f1113e1b0e2c7d0ddf14fbc7e3a",
+      "type": "file"
+    },
+    {
+      "name": "scout_scenario_schema.json",
+      "sha256": "fce881344832db0819a7d8d34634ecb423902215f37bd6757c29fb63d90fd081",
+      "type": "file"
+    },
+    {
+      "name": "scripts/benchmark_python_core.py",
+      "sha256": "379279f29be857889af8bcc0d8886e0c1cd72f817c907011c50af49afaa58892",
+      "type": "file"
+    },
+    {
+      "name": "scripts/release_checks.py",
+      "sha256": "ae779d68c81938cb72dfaa616f1a7ff96f0a265a8fb153daa7d6b515d6ed3d96",
+      "type": "file"
+    },
+    {
+      "name": "scripts/reproduce.jl",
+      "sha256": "50ea6ad4d97634ec60acbc88df0cba2338bbea0fab1289d0b8f13471c0090275",
+      "type": "file"
+    },
+    {
+      "name": "sweep_and_broadphase.py",
+      "sha256": "ec5a5b32df107e92ee74cc08649ed16e024e4899107563a1e2f3444d2236ac37",
+      "type": "file"
+    },
+    {
+      "name": "test/fuzz.jl",
+      "sha256": "339f0f5422e13d5d22dea5750d01eab55f91246459fd17c45750f155190963b8",
+      "type": "file"
+    },
+    {
+      "name": "test/runtests.jl",
+      "sha256": "8fd7d6e8aeed50a908e1fdd9f8badc5a27294b346a0e8c3ddd3439f5d9024d36",
+      "type": "file"
+    },
+    {
+      "name": "test_core_branch_hardening.py",
+      "sha256": "8d856257e2feba0e72001d056ed8566149a9b0f552b8292c5e43cd39970eaf45",
+      "type": "file"
+    },
+    {
+      "name": "test_integration.py",
+      "sha256": "53ad4ecb7ec8b950684a04a898cf0407bbb48bf71e3df0e64000f7470090ba79",
+      "type": "file"
+    },
+    {
+      "name": "test_phase1_orchestrator.py",
+      "sha256": "8f3cb683ae7c3c434f6c2835d64991b164149816b7170750c350bad0d64f2106",
+      "type": "file"
+    },
+    {
+      "name": "test_phase1_runtime.py",
+      "sha256": "295c8d0ac23e3fbaab24fb4626559b7ac5bb4aefcd8e115a325141adb49b0e19",
+      "type": "file"
+    },
+    {
+      "name": "test_phase1_safety_properties.py",
+      "sha256": "01fc9051cf1a6cde1676f0086cb3b23890f89a19e56d89e8b9eb046f2c487661",
+      "type": "file"
+    },
+    {
+      "name": "test_phase2_security.py",
+      "sha256": "72216d0d0ae9e695a7e0eb846aa40777df9a34730693ba0ab4f732fecf8e894f",
+      "type": "file"
+    },
+    {
+      "name": "test_phase3_simulation.py",
+      "sha256": "4038155c857a4fce9f1d26a5559fabbd4ce36a3d6edccc53939d3209b94644a9",
+      "type": "file"
+    },
+    {
+      "name": "test_phase4_docs.py",
+      "sha256": "754b09ef4147a5ca6215b234b6b2f0d55490829c889d2ee06a71a56bcb0c00c9",
+      "type": "file"
+    },
+    {
+      "name": "test_production_pipeline.py",
+      "sha256": "57f3141c510c845517946e9fbd71dc52db2bc02a928485b952c99d41974323e8",
+      "type": "file"
+    },
+    {
+      "name": "test_python_core_adversarial.py",
+      "sha256": "bfa7c2eb20805f1ff4547476d73a0ac44a24c76c047695966fdaeec66ddcd0e7",
+      "type": "file"
+    },
+    {
+      "name": "test_release_checks.py",
+      "sha256": "a64ca5d1a79b4b2f7ce2693175498beb14d262b401ec5c107dbd13804c0098f7",
+      "type": "file"
+    },
+    {
+      "name": "types.jl",
+      "sha256": "447f8a051b5b8a5eca60d7c0315c56996d93397aa09c25712d3bf841856da368",
+      "type": "file"
+    },
+    {
+      "name": "visualize_safety_engine.py",
+      "sha256": "3620e7273a74e4ef10a117fd6a990a193f7d3d0759df20262c2d105ccfeaf52b",
+      "type": "file"
+    }
+  ],
+  "specVersion": "1.5"
+}

@@ -1,0 +1,28 @@
+{
+  "artifact_scope": "offline synthetic-data research benchmark bundle; integrity metadata only",
+  "configuration": {
+    "path": "config.json",
+    "sha256": "21692a6de83761abbb85f8bd7e83f79fdcfc5179e95ce8a6693242d52f291a04"
+  },
+  "files": {
+    "config.json": "21692a6de83761abbb85f8bd7e83f79fdcfc5179e95ce8a6693242d52f291a04",
+    "report.json": "ee3beccecb9a8d038d2fc66c8143311726021856f51c0f545943380c3e2804d8",
+    "sbom_phase2.json": "99e8f4ceebff80ea0847fbd4a1024b3df5a00b402244c21c2b59a8fef0f99346"
+  },
+  "julia_runtime": "NOT TESTED: Julia runtime unavailable in this environment",
+  "limitations": [
+    "file hashes establish byte identity, not truth, completeness, or safety",
+    "Julia execution and report reproduction are NOT TESTED unless separately evidenced",
+    "no flight, public alert, evacuation, surveillance, or operational authorization"
+  ],
+  "manifest_schema": "1.0",
+  "report": {
+    "path": "report.json",
+    "sha256": "ee3beccecb9a8d038d2fc66c8143311726021856f51c0f545943380c3e2804d8"
+  },
+  "sbom": {
+    "path": "sbom_phase2.json",
+    "sha256": "99e8f4ceebff80ea0847fbd4a1024b3df5a00b402244c21c2b59a8fef0f99346"
+  },
+  "source_commit": "94bbb63795b167d5a35e61068412dab1f0e683d4"
+}

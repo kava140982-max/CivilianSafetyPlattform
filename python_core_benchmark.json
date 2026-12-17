@@ -1,0 +1,69 @@
+{
+  "benchmark_scope": "synthetic NumPy batch reachability plus exact broad phase",
+  "not_a_claim": "not real-time certification, safety validation, or representative production load",
+  "numpy": "2.5.5",
+  "python": "3.12.3",
+  "results": [
+    {
+      "frames": 16,
+      "max_seconds": 0.002111951999950179,
+      "median_seconds": 0.001728368000044611,
+      "min_seconds": 0.0016807450000442259,
+      "objects": 50,
+      "pair_count_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeats": 5
+    },
+    {
+      "frames": 16,
+      "max_seconds": 0.004988162000017837,
+      "median_seconds": 0.00492483400000765,
+      "min_seconds": 0.0047882989999834535,
+      "objects": 100,
+      "pair_count_per_run": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "repeats": 5
+    },
+    {
+      "frames": 16,
+      "max_seconds": 0.029829299999960313,
+      "median_seconds": 0.027789527999971142,
+      "min_seconds": 0.026051469999970323,
+      "objects": 250,
+      "pair_count_per_run": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "repeats": 5
+    },
+    {
+      "frames": 16,
+      "max_seconds": 0.10609978100001172,
+      "median_seconds": 0.10229804299990519,
+      "min_seconds": 0.10148199399998248,
+      "objects": 500,
+      "pair_count_per_run": [
+        34,
+        34,
+        34,
+        34,
+        34
+      ],
+      "repeats": 5
+    }
+  ],
+  "seed": 20261217
+}

@@ -1,0 +1,32 @@
+{
+  "project": "Civilian Family Safety Monitoring Benchmark",
+  "phase": 0,
+  "status": "INTERNAL_SCOPE_BASELINE_READY",
+  "as_of": "2026-12-16",
+  "civilian_scope": true,
+  "physical_intervention_allowed": false,
+  "direct_actuator_commands_allowed": false,
+  "facial_recognition_allowed": false,
+  "human_approval_required_for_public_alert": true,
+  "human_approval_required_for_evacuation_order": true,
+  "unknown_or_timeout_may_pass": false,
+  "current_validation_level": "S0_OFFLINE_CODE_AND_SYNTHETIC_DATA",
+  "pilot_authorized": false,
+  "open_decisions": [
+    "member_state_and_national_aviation_authority",
+    "specific_operating_site_and_geozones",
+    "uas_model_and_manufacturer_roles",
+    "operator_and_deployer_roles",
+    "camera_tracking_and_personal_data_scope",
+    "u_space_applicability",
+    "cra_nis2_red_and_machinery_applicability"
+  ],
+  "artifacts": [
+    "phase0_scope_and_roles.md",
+    "eu_requirements_register.csv",
+    "eu_development_hardening_plan.md",
+    "benchmark_definition.json",
+    "scout_scenario_schema.json"
+  ],
+  "next_gate": "PHASE_1_SAFETY_KERNEL_AND_TEST_BASELINE"
+}

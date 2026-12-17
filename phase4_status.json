@@ -1,0 +1,33 @@
+{
+  "project": "Civilian Family Safety Monitoring Benchmark",
+  "phase": 4,
+  "status": "AUTHORITY_PACKAGE_DRAFT_COMPLETE_SITE_PENDING",
+  "as_of": "2026-12-17",
+  "implemented": [
+    "operator duties and operating records",
+    "role and responsibility matrix",
+    "training and competency program",
+    "liability and insurance package",
+    "evidence and traceability package",
+    "geozone and site authority review checklist",
+    "U-space and stakeholder matrix",
+    "authority go/no-go gates"
+  ],
+  "site_review_status": "NO_SITE_SPECIFIED",
+  "authority_submission_status": "NOT_SUBMITTED",
+  "pilot_authorized": false,
+  "required_inputs_before_site_clearance": [
+    "member_state",
+    "national_aviation_authority",
+    "operator_registration_state",
+    "exact_site_coordinates",
+    "UAS_model_and_mass",
+    "VLOS_or_BVLOS",
+    "maximum_altitude_and_operation_volume",
+    "operating_times",
+    "launch_and_landing_sites",
+    "camera_and_sensor_scope",
+    "U-space_or_airspace_context"
+  ],
+  "next_gate": "SITE_SPECIFIC_AUTHORITY_REVIEW"
+}

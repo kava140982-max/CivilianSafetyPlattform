@@ -1,0 +1,12 @@
+{
+  "scenario": "network_partition",
+  "agents": 8,
+  "packet_loss": 0.15,
+  "latency_min_s": 0.02,
+  "latency_max_s": 0.4,
+  "simulation_duration_s": 25.0,
+  "agent_failure_time_s": 9.0,
+  "partitions": true,
+  "seed": 33,
+  "runs": 3
+}

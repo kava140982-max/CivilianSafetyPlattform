@@ -1,0 +1,16 @@
+Civilian Safety Monitoring Platform — Hugging Face publication package
+
+Attribution: Apophis-Systems
+License: Apache License 2.0
+
+Documentation:
+  README.md       bilingual landing page
+  README_EN.md    detailed English documentation and instructions
+  README_DE.md    ausführliche deutsche Dokumentation und Anleitung
+  LICENSE         Apache License 2.0 with attribution notice
+  HUGGINGFACE_PUBLICATION.md publication handling notes
+
+Included asset:
+  assets/MonochromeVisitenkartenaufSchiefer.png
+
+The package includes source code, tests, examples, documentation, and the executed schema-2.0 report. It is a research simulation benchmark, not a certified operational safety or aviation system.

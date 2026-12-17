@@ -1,0 +1,11 @@
+{
+  "scenario": "dynamic_crowd",
+  "agents": 5,
+  "crowd_radius_m": 110.0,
+  "packet_loss": 0.25,
+  "simulation_duration_s": 20.0,
+  "dynamic_crowd": true,
+  "conflicting_observations": true,
+  "seed": 99,
+  "runs": 3
+}

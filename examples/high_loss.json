@@ -1,0 +1,11 @@
+{
+  "scenario": "high_packet_loss",
+  "agents": 6,
+  "packet_loss": 0.65,
+  "latency_min_s": 0.05,
+  "latency_max_s": 0.8,
+  "simulation_duration_s": 30.0,
+  "agent_failure_time_s": 12.0,
+  "seed": 21,
+  "runs": 3
+}

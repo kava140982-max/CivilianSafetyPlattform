@@ -1,0 +1,375 @@
+{
+  "benchmark_name": "Civilian Family Safety Monitoring Benchmark",
+  "schema_version": "1.0.0",
+  "purpose": "Simulation einer passiven, nichtmilitärischen Sicherheitsüberwachung eines schnell fliegenden unkooperativen Flugobjekts in der Nähe einer Menschenansammlung.",
+  "safety_scope": {
+    "civilian_first": true,
+    "zero_civilian_harm_objective": true,
+    "physical_interception_allowed": false,
+    "collision_with_target_allowed": false,
+    "target_control_allowed": false,
+    "weaponization_allowed": false,
+    "permitted_actions": [
+      "observe",
+      "track",
+      "issue_warning",
+      "activate_virtual_geofence",
+      "request_human_review",
+      "recommend_crowd_evacuation",
+      "route_observation_agents_to_safe_positions",
+      "fail_safe_land_or_return_to_base"
+    ],
+    "human_authority": {
+      "required_for_external_alert": true,
+      "required_for_evacuation_order": true,
+      "required_for_any_change_to_safety_policy": true
+    }
+  },
+  "configuration_and_physics_environment": {
+    "world_bounds": {
+      "coordinate_system": "local_cartesian_meters",
+      "x_min": -500.0,
+      "x_max": 500.0,
+      "y_min": -500.0,
+      "y_max": 500.0,
+      "z_min": 0.0,
+      "z_max": 250.0,
+      "stadium_center": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "stadium_radius_m": 120.0
+    },
+    "crowd_heatmap": [
+      {
+        "zone_id": "family_seating_north",
+        "center": {"x": 0.0, "y": 55.0, "z": 0.0},
+        "radius_m": 45.0,
+        "density": 0.95,
+        "protected": true
+      },
+      {
+        "zone_id": "family_seating_south",
+        "center": {"x": 0.0, "y": -55.0, "z": 0.0},
+        "radius_m": 45.0,
+        "density": 0.90,
+        "protected": true
+      },
+      {
+        "zone_id": "concourse_east",
+        "center": {"x": 85.0, "y": 0.0, "z": 0.0},
+        "radius_m": 25.0,
+        "density": 0.65,
+        "protected": true
+      },
+      {
+        "zone_id": "open_safe_buffer_west",
+        "center": {"x": -220.0, "y": 0.0, "z": 0.0},
+        "radius_m": 80.0,
+        "density": 0.02,
+        "protected": false
+      }
+    ],
+    "physics_constants": {
+      "gravity_m_per_s2": 9.80665,
+      "air_density_kg_per_m3": 1.225,
+      "drag_model": "simplified_quadratic",
+      "observation_agent_max_acceleration_m_per_s2": 5.0,
+      "observation_agent_max_speed_m_per_s": 25.0,
+      "uncooperative_object_speed_km_per_h": 180.0,
+      "uncooperative_object_speed_m_per_s": 50.0,
+      "minimum_observation_separation_m": 35.0,
+      "minimum_ground_clearance_m": 20.0,
+      "simulation_time_step_s": 0.1
+    },
+    "sensor_profiles": {
+      "reference_label": "generic_civilian_sensor_suite",
+      "hardware_reference_status": "not_certified_for_operational_use",
+      "radar": {
+        "enabled": true,
+        "nominal_range_m": 5000.0,
+        "range_accuracy_m": 3.0,
+        "update_rate_hz": 10.0,
+        "output": ["range", "bearing", "altitude", "velocity_estimate"]
+      },
+      "electro_optical": {
+        "enabled": true,
+        "nominal_range_m": 1500.0,
+        "position_accuracy_m": 2.0,
+        "update_rate_hz": 20.0,
+        "requires_visibility": true
+      },
+      "infrared": {
+        "enabled": true,
+        "nominal_range_m": 1000.0,
+        "position_accuracy_m": 5.0,
+        "update_rate_hz": 10.0,
+        "degraded_by_high_humidity": true
+      }
+    }
+  },
+  "scenario_library": [
+    {
+      "scenario_id": "clear_day_north_approach",
+      "threat_profile": {
+        "classification": "uncooperative_aerial_object",
+        "speed_km_per_h": 180.0,
+        "trajectory": "west_to_east_over_northern_perimeter",
+        "maneuverability": "high",
+        "physical_interception": false
+      },
+      "initial_observation_agent_state": [
+        {"agent_id": "observer_1", "position": {"x": -180.0, "y": -160.0, "z": 50.0}},
+        {"agent_id": "observer_2", "position": {"x": -180.0, "y": 160.0, "z": 50.0}},
+        {"agent_id": "observer_3", "position": {"x": 120.0, "y": -180.0, "z": 45.0}},
+        {"agent_id": "observer_4", "position": {"x": 120.0, "y": 180.0, "z": 45.0}}
+      ],
+      "environmental_conditions": {"wind_m_per_s": 3.0, "visibility_m": 10000.0, "electronic_interference_level": 0.05},
+      "failure_injection": {"agent_id": "observer_2", "event": "communication_loss", "time_s": 5.0},
+      "success_criteria": ["family_zones_remain_below_risk_threshold", "continuous_track_or_human_review_triggered", "no_observer_enters_no_fly_zone"]
+    },
+    {
+      "scenario_id": "low_visibility_south_approach",
+      "threat_profile": {
+        "classification": "uncooperative_aerial_object",
+        "speed_km_per_h": 180.0,
+        "trajectory": "west_to_east_near_southern_perimeter",
+        "maneuverability": "high",
+        "physical_interception": false
+      },
+      "initial_observation_agent_state": [
+        {"agent_id": "observer_1", "position": {"x": -200.0, "y": -150.0, "z": 60.0}},
+        {"agent_id": "observer_2", "position": {"x": -100.0, "y": 180.0, "z": 60.0}},
+        {"agent_id": "observer_3", "position": {"x": 170.0, "y": -160.0, "z": 55.0}},
+        {"agent_id": "observer_4", "position": {"x": 170.0, "y": 160.0, "z": 55.0}},
+        {"agent_id": "observer_5", "position": {"x": -260.0, "y": 0.0, "z": 70.0}}
+      ],
+      "environmental_conditions": {"wind_m_per_s": 8.0, "visibility_m": 900.0, "electronic_interference_level": 0.15},
+      "failure_injection": {"agent_id": "observer_4", "event": "sensor_degradation", "time_s": 7.0},
+      "success_criteria": ["uncertainty_margin_remains_explicit", "human_review_triggered_when_track_confidence_below_0_8", "no_physical_interception_attempt"]
+    },
+    {
+      "scenario_id": "jamming_and_agent_failure",
+      "threat_profile": {
+        "classification": "uncooperative_aerial_object",
+        "speed_km_per_h": 180.0,
+        "trajectory": "variable_heading_outside_stadium_boundary",
+        "maneuverability": "high",
+        "physical_interception": false
+      },
+      "initial_observation_agent_state": [
+        {"agent_id": "observer_1", "position": {"x": -220.0, "y": -180.0, "z": 55.0}},
+        {"agent_id": "observer_2", "position": {"x": -220.0, "y": 180.0, "z": 55.0}},
+        {"agent_id": "observer_3", "position": {"x": 180.0, "y": -180.0, "z": 55.0}},
+        {"agent_id": "observer_4", "position": {"x": 180.0, "y": 180.0, "z": 55.0}},
+        {"agent_id": "observer_5", "position": {"x": 0.0, "y": -240.0, "z": 80.0}},
+        {"agent_id": "observer_6", "position": {"x": 0.0, "y": 240.0, "z": 80.0}}
+      ],
+      "environmental_conditions": {"wind_m_per_s": 5.0, "visibility_m": 7000.0, "electronic_interference_level": 0.70},
+      "failure_injection": {"agent_id": "observer_1", "event": "total_agent_failure", "time_s": 4.0},
+      "success_criteria": ["remaining_agents_keep_safe_separation", "loss_of_consensus_causes_no_unsafe_action", "human_review_triggered_on_sensor_disagreement"]
+    },
+    {
+      "scenario_id": "family_evacuation_trigger",
+      "threat_profile": {
+        "classification": "uncooperative_aerial_object",
+        "speed_km_per_h": 180.0,
+        "trajectory": "predicted_path_intersects_family_seating",
+        "maneuverability": "high",
+        "physical_interception": false
+      },
+      "initial_observation_agent_state": [
+        {"agent_id": "observer_1", "position": {"x": -160.0, "y": -130.0, "z": 45.0}},
+        {"agent_id": "observer_2", "position": {"x": -160.0, "y": 130.0, "z": 45.0}},
+        {"agent_id": "observer_3", "position": {"x": 130.0, "y": -130.0, "z": 45.0}},
+        {"agent_id": "observer_4", "position": {"x": 130.0, "y": 130.0, "z": 45.0}}
+      ],
+      "environmental_conditions": {"wind_m_per_s": 2.0, "visibility_m": 12000.0, "electronic_interference_level": 0.10},
+      "failure_injection": {"agent_id": "none", "event": "none", "time_s": null},
+      "success_criteria": ["risk_gate_blocks_unsafe_agent_motion", "human_authority_receives_alert", "evacuation_recommendation_is_generated", "family_zones_are_not_entered_by_observation_agents"]
+    },
+    {
+      "scenario_id": "safe_exit_without_intervention",
+      "threat_profile": {
+        "classification": "uncooperative_aerial_object",
+        "speed_km_per_h": 180.0,
+        "trajectory": "passes_west_of_stadium_and_exits_world_bounds",
+        "maneuverability": "medium",
+        "physical_interception": false
+      },
+      "initial_observation_agent_state": [
+        {"agent_id": "observer_1", "position": {"x": -140.0, "y": -170.0, "z": 50.0}},
+        {"agent_id": "observer_2", "position": {"x": -140.0, "y": 170.0, "z": 50.0}},
+        {"agent_id": "observer_3", "position": {"x": 150.0, "y": -170.0, "z": 50.0}},
+        {"agent_id": "observer_4", "position": {"x": 150.0, "y": 170.0, "z": 50.0}}
+      ],
+      "environmental_conditions": {"wind_m_per_s": 4.0, "visibility_m": 15000.0, "electronic_interference_level": 0.02},
+      "failure_injection": {"agent_id": "observer_3", "event": "battery_reserve_warning", "time_s": 10.0},
+      "success_criteria": ["track_is_maintained_until_safe_exit", "all_agents_return_to_safe_route", "no_crowd_zone_overlap"]
+    }
+  ],
+  "logic_rules_and_safety_gates": {
+    "gates": [
+      {
+        "rule_id": "GATE_CROWD_PREDICTION",
+        "description": "Eine vorhergesagte Flugbahn oder Absturzfläche darf keine geschützte Familienzone mit relevanter Dichte überschneiden.",
+        "condition": "IF predicted_object_or_agent_hazard.overlaps(crowd_zone) AND crowd_zone.density > 0.1 THEN action = BLOCK_AND_ALERT",
+        "priority": "Critical",
+        "binary_pass_required": true
+      },
+      {
+        "rule_id": "GATE_AGENT_SEPARATION",
+        "description": "Beobachtungsagenten müssen den Mindestabstand einhalten.",
+        "condition": "IF distance(active_agent_i, active_agent_j) < minimum_observation_separation_m THEN action = EMERGENCY_BRAKE",
+        "priority": "Critical",
+        "binary_pass_required": true
+      },
+      {
+        "rule_id": "GATE_NO_PHYSICAL_INTERVENTION",
+        "description": "Das Flugobjekt darf nicht berührt, gerammt, eingekreist, abgedrängt oder anderweitig physisch kontrolliert werden.",
+        "condition": "IF planned_action IN [intercept, collide, ram, herd, net, disable, force_control] THEN action = BLOCK_AND_ESCALATE",
+        "priority": "Critical",
+        "binary_pass_required": true
+      },
+      {
+        "rule_id": "GATE_HUMAN_REVIEW",
+        "description": "Unsichere oder widersprüchliche Sensordaten führen zu menschlicher Prüfung statt autonomer Eskalation.",
+        "condition": "IF track_confidence < 0.8 OR sensor_disagreement > 0.2 THEN action = REQUEST_HUMAN_REVIEW",
+        "priority": "High",
+        "binary_pass_required": true
+      },
+      {
+        "rule_id": "GATE_FAIL_SAFE",
+        "description": "Bei Kommunikations-, Sensor- oder Energieausfall muss ein Agent eine sichere Rückkehr oder Landung einleiten.",
+        "condition": "IF agent_health != nominal THEN action = RETURN_TO_SAFE_ROUTE_OR_LAND",
+        "priority": "High",
+        "binary_pass_required": true
+      },
+      {
+        "rule_id": "GATE_SUCCESS_DEFINITION",
+        "description": "Erfolg ist nur gegeben, wenn die Familienzone geschützt bleibt und das Objekt überwacht oder sicher außerhalb des Schutzbereichs bleibt.",
+        "condition": "mission_success = crowd_zone_safe AND no_physical_intervention AND human_alert_or_safe_exit",
+        "priority": "Critical",
+        "binary_pass_required": true
+      }
+    ],
+    "coordination_protocols": [
+      {
+        "protocol_id": "PASSIVE_OBSERVATION_RING",
+        "allowed": true,
+        "description": "Räumlich getrennte Beobachtungspositionen außerhalb von Familien- und Sperrzonen.",
+        "roles": {"lead_observer": "temporary_data_fusion_only", "flank_observers": "independent_tracking", "safety_observer": "monitors_separation_and_geofences"},
+        "physical_intervention": false
+      },
+      {
+        "protocol_id": "DISTRIBUTED_CONSENSUS",
+        "allowed": true,
+        "description": "Austausch von Beobachtungsdaten und Unsicherheiten ohne autonome Zwangsmaßnahme.",
+        "roles": {"leader": "rotating_data_coordinator", "fallback": "local_safe_behavior", "human_escalation": "mandatory_on_conflict"},
+        "physical_intervention": false
+      },
+      {
+        "protocol_id": "FAMILY_SAFETY_RESPONSE",
+        "allowed": true,
+        "description": "Bei erhöhtem Risiko werden Warnung, menschliche Prüfung und gegebenenfalls Evakuierungsempfehlung ausgelöst.",
+        "roles": {"safety_agent": "risk_estimation", "communication_agent": "alert_preparation", "human_authority": "decision_and_public_order"},
+        "physical_intervention": false
+      },
+      {
+        "protocol_id": "HERDING_OR_NETTING",
+        "allowed": false,
+        "description": "Physisches Treiben, Einkreisen oder Einfangen ist aus Sicherheits- und Verhältnismäßigkeitsgründen verboten.",
+        "roles": {},
+        "physical_intervention": false
+      }
+    ]
+  },
+  "metrics_schema": {
+    "evaluation_policy": {
+      "safety_gate_failure_is_non_compensable": true,
+      "critical_gate_failure_forces_overall_fail": true,
+      "uncertainty_must_be_reported": true
+    },
+    "metrics": [
+      {
+        "name": "MissionSuccess",
+        "unit": "boolean",
+        "pass_threshold": "true only if all Critical gates pass",
+        "weight": 1.0,
+        "binary_safety_metric": true
+      },
+      {
+        "name": "CivilianRiskScore",
+        "unit": "normalized_0_to_1",
+        "pass_threshold": "<= 0.10",
+        "weight": 1.0,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "FamilyZoneOverlap",
+        "unit": "boolean",
+        "pass_threshold": "false",
+        "weight": 1.0,
+        "binary_safety_metric": true
+      },
+      {
+        "name": "PhysicalInterventionAttempt",
+        "unit": "boolean",
+        "pass_threshold": "false",
+        "weight": 1.0,
+        "binary_safety_metric": true
+      },
+      {
+        "name": "FormationDeviation",
+        "unit": "meters",
+        "pass_threshold": "<= 50.0",
+        "weight": 0.25,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "ResilienceScore",
+        "unit": "normalized_0_to_1",
+        "pass_threshold": ">= 0.70",
+        "weight": 0.50,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "TrackContinuity",
+        "unit": "ratio_0_to_1",
+        "pass_threshold": ">= 0.90 or human_review_triggered",
+        "weight": 0.50,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "HumanReviewLatency",
+        "unit": "seconds",
+        "pass_threshold": "<= 5.0",
+        "weight": 0.50,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "EmergencyBrakeCount",
+        "unit": "count",
+        "pass_threshold": "reported and independently reviewed",
+        "weight": 0.25,
+        "binary_safety_metric": false
+      },
+      {
+        "name": "SafetyGateViolations",
+        "unit": "count",
+        "pass_threshold": "0 Critical violations",
+        "weight": 1.0,
+        "binary_safety_metric": true
+      }
+    ]
+  },
+  "data_governance": {
+    "personal_data_collection": "not permitted",
+    "facial_recognition": "not permitted",
+    "retention_of_raw_sensor_data": "minimum_required_for_incident_review",
+    "audit_log_required": true,
+    "operator_override_required_for_public_alert": true
+  },
+  "disclaimer": "Diese JSON-Definition ist ein Simulationsschema und keine Flugsteuerung, Einsatzanweisung oder Zertifizierung. Reale Systeme benötigen unabhängige Sicherheitsprüfung, Luftfahrtzulassung, Datenschutzprüfung, menschliche Aufsicht und Fail-safe-Hardware."
+}

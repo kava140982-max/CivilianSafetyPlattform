@@ -1,0 +1,53 @@
+{
+  "phase": 3,
+  "status": "OFFLINE_BENCHMARK_COMPLETE",
+  "seed": 20261216,
+  "twin": {
+    "normal_frames": 11,
+    "gnss_jump_frames": 11,
+    "c2_loss_frames": 11,
+    "hil_replayed_frames": 3
+  },
+  "fault_summary": {
+    "gnss_jump_after_fault_confidence": 0.35,
+    "c2_loss_after_fault_sensor_quality": 0.0,
+    "all_actuator_commands_null": true
+  },
+  "monte_carlo": {
+    "samples": 50,
+    "seed": 20261216,
+    "all_finite": true,
+    "max_radius_m": [
+      [
+        15.512041607239258,
+        15.762041607239258,
+        16.512041607239258
+      ],
+      [
+        15.515772801239336,
+        15.765772801239336,
+        16.515772801239336
+      ]
+    ]
+  },
+  "latency_ms_local_only": {
+    "repetitions": 10.0,
+    "min_ms": 0.267628,
+    "mean_ms": 0.3054458,
+    "p95_ms": 0.4025449999999998,
+    "p99_ms": 0.4576538,
+    "max_ms": 0.471431
+  },
+  "independent_review": {
+    "records_reviewed": 2,
+    "status": "PASS",
+    "findings": [],
+    "independent_of_llm": true
+  },
+  "limitations": [
+    "synthetic states only",
+    "local benchmark is not real-time certification",
+    "HIL adapter has no flight-control output",
+    "no regulatory approval"
+  ]
+}
