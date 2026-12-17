@@ -1,29 +1,38 @@
 #!/usr/bin/env python3
-"""Fail CI when mutation survivors and their triage inventory disagree."""
+"""Block release while current mutation survivors remain unresolved or untracked."""
 from __future__ import annotations
 
 import json
 from pathlib import Path
 import re
-import sys
+import os
+
+TRIAGE = Path("MUTATION_TRIAGE_CURRENT.json")
+RESULTS = Path("mutation-results.txt")
+SURVIVOR_RE = re.compile(r"^\s*(.+): survived\s*$", re.MULTILINE)
 
 
 def main() -> int:
-    triage_path = Path("MUTATION_TRIAGE_299.json")
-    results_path = Path("mutation-results.txt")
-    if not triage_path.is_file() or not results_path.is_file():
-        print("MUTATION GATE: BLOCKED — triage inventory or current mutmut results are missing")
+    if not TRIAGE.is_file() or not RESULTS.is_file():
+        print("MUTATION GATE: BLOCKED — current triage inventory or mutation results are missing")
         return 2
     try:
-        data = json.loads(triage_path.read_text(encoding="utf-8"))
-        results_text = results_path.read_text(encoding="utf-8")
+        data = json.loads(TRIAGE.read_text(encoding="utf-8"))
+        results_text = RESULTS.read_text(encoding="utf-8")
     except (OSError, json.JSONDecodeError) as exc:
         print(f"MUTATION GATE: BLOCKED — cannot read evidence: {exc}")
         return 2
 
     records = data.get("survivors")
+    if data.get("inventory_kind") != "current_mutmut_survivors":
+        print("MUTATION GATE: BLOCKED — inventory is not a current Mutmut snapshot")
+        return 2
     if not isinstance(records, list) or data.get("total") != len(records):
-        print("MUTATION GATE: BLOCKED — declared triage total does not match records")
+        print("MUTATION GATE: BLOCKED — declared current triage total does not match records")
+        return 2
+    expected_commit = os.environ.get("GITHUB_SHA")
+    if expected_commit and data.get("source_commit") != expected_commit:
+        print("MUTATION GATE: BLOCKED — triage inventory belongs to a different commit")
         return 2
 
     allowed_priorities = {"HIGH", "MEDIUM", "LOW"}
@@ -37,10 +46,10 @@ def main() -> int:
         or not item.get("mutant")
     ]
     if invalid:
-        print(f"MUTATION GATE: BLOCKED — {len(invalid)} malformed or unclassified triage records")
+        print(f"MUTATION GATE: BLOCKED — {len(invalid)} malformed or unclassified records")
         return 2
 
-    current = set(re.findall(r"^\s*(.+): survived\s*$", results_text, flags=re.MULTILINE))
+    current = set(SURVIVOR_RE.findall(results_text))
     if not current and results_text.strip():
         print("MUTATION GATE: BLOCKED — mutation result file has no parseable survivor records")
         return 2
@@ -55,20 +64,22 @@ def main() -> int:
         if item["classification"] == "KILLED" and name in current
     )
     high_open = sorted(
-        name for name in current & triaged.keys()
-        if triaged[name]["priority"] == "HIGH"
-        and triaged[name]["classification"] == "UNRESOLVED"
-    )
-    equivalent_without_evidence = sorted(
         name for name, item in triaged.items()
-        if item["classification"] == "EQUIVALENT"
-        and not item.get("equivalence_argument")
+        if item["priority"] == "HIGH" and item["classification"] == "UNRESOLVED"
+    )
+    medium_open = sorted(
+        name for name, item in triaged.items()
+        if item["priority"] in {"MEDIUM", "LOW"} and item["classification"] == "UNRESOLVED"
+    )
+    equivalent_without_argument = sorted(
+        name for name, item in triaged.items()
+        if item["classification"] == "EQUIVALENT" and not item.get("equivalence_argument")
     )
 
     print(
         f"Current mutation survivors: {len(current)}; triage records: {len(records)}; "
         f"untriaged: {len(untriaged)}; stale unresolved: {len(stale_unresolved)}; "
-        f"HIGH unresolved: {len(high_open)}."
+        f"HIGH unresolved: {len(high_open)}; MEDIUM/LOW unresolved: {len(medium_open)}."
     )
     failures = False
     for label, names in (
@@ -76,7 +87,8 @@ def main() -> int:
         ("UNRESOLVED RECORDS ABSENT FROM CURRENT CAMPAIGN", stale_unresolved),
         ("RECORDS MARKED KILLED BUT STILL SURVIVING", killed_but_surviving),
         ("HIGH-PRIORITY UNRESOLVED SURVIVORS", high_open),
-        ("EQUIVALENCE RECORDS WITHOUT EVIDENCE", equivalent_without_evidence),
+        ("MEDIUM/LOW UNRESOLVED SURVIVORS", medium_open),
+        ("EQUIVALENCE RECORDS WITHOUT AN EXPLICIT ARGUMENT", equivalent_without_argument),
     ):
         if names:
             failures = True
@@ -85,9 +97,9 @@ def main() -> int:
                 print(f"- {name}")
 
     if failures:
-        print("MUTATION GATE: BLOCKED — reconcile every current survivor and resolve all HIGH cases.")
+        print("MUTATION GATE: BLOCKED — every current survivor needs a distinguishing test or explicit equivalence argument.")
         return 1
-    print("MUTATION GATE: PASS — current survivor set is fully reconciled and no HIGH case is unresolved.")
+    print("MUTATION GATE: PASS — current survivor inventory is reconciled and every survivor is resolved.")
     return 0
 
 
