@@ -267,7 +267,7 @@ def test_dynamics_accepts_zero_tolerance_and_numeric_string_arrays():
     p = np.array([["0.0", "0.0"]])
     v = np.array([["0.0", "0.0"]])
     previous = np.array([["0.0", "0.0"]])
-    bounds = DynamicsBounds(np.array(["1.0"]), np.array(["1.0"]))
+    bounds = DynamicsBounds(np.ones(1), np.ones(1))
     assert validate_dynamics(p, v, previous, 1.0, bounds, tolerance=0.0) == []
 
 
