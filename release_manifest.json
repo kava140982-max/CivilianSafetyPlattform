@@ -7,9 +7,9 @@
   "files": {
     "config.json": "21692a6de83761abbb85f8bd7e83f79fdcfc5179e95ce8a6693242d52f291a04",
     "report.json": "c056c15767aee83b64023fc14405756b0eae314a1cf0cabbf40870df9a2873f3",
-    "sbom_phase2.json": "f3b838e94dd8f94c41b516fc8080382a24ddd7590f14688d451cfdddc094e3d1"
+    "sbom_phase2.json": "fd4acfe7f0fbc4ab1adf5cb7efd4e906bb8b63bdfea8546648aa1fb40c2c28df"
   },
-  "julia_runtime": "julia version 1.10.10",
+  "julia_runtime": "NOT TESTED: Julia runtime unavailable in this environment",
   "limitations": [
     "file hashes establish byte identity, not truth, completeness, or safety",
     "Julia execution and report reproduction are NOT TESTED unless separately evidenced",
@@ -22,7 +22,7 @@
   },
   "sbom": {
     "path": "sbom_phase2.json",
-    "sha256": "f3b838e94dd8f94c41b516fc8080382a24ddd7590f14688d451cfdddc094e3d1"
+    "sha256": "fd4acfe7f0fbc4ab1adf5cb7efd4e906bb8b63bdfea8546648aa1fb40c2c28df"
   },
-  "source_commit": "c21f5ae51d33435a80b742832e2abaf425df9e39"
+  "source_commit": "59db3dacbf901c21bca09425f0e0744f9695fe04"
 }
