@@ -185,3 +185,43 @@ def test_dynamics_rejects_invalid_tolerance(tolerance):
 
 def test_dynamics_accepts_numpy_integer_object_count():
     validate_model_bounds(DynamicsBounds(np.ones(2), np.ones(2)), np.int64(2))
+
+
+@pytest.mark.parametrize("bad_n", [0, -1, 1.5, True, None])
+def test_model_bounds_invalid_count_has_stable_diagnostic(bad_n):
+    bounds = DynamicsBounds(np.array([1.0]), np.array([1.0]))
+    with pytest.raises(ValueError, match="^n must be a positive integer object count$"):
+        validate_model_bounds(bounds, bad_n)
+
+
+@pytest.mark.parametrize("field", ["speed", "acceleration"])
+def test_model_bounds_preserve_zero_limit_and_accept_numeric_string_coercion(field):
+    zero = np.array([0.0], dtype=float)
+    numeric_text = np.array(["1.25"])
+    if field == "speed":
+        bounds = DynamicsBounds(zero, numeric_text)
+    else:
+        bounds = DynamicsBounds(numeric_text, zero)
+    validate_model_bounds(bounds, 1)
+
+
+@pytest.mark.parametrize(
+    ("bounds", "expected_message"),
+    [
+        (DynamicsBounds(np.array([-1.0]), np.array([1.0])), "invalid max_speed_mps"),
+        (DynamicsBounds(np.array([1.0]), np.array([-1.0])), "invalid max_acceleration_mps2"),
+        (DynamicsBounds(np.array([1.0]), np.array([1.0]), np.array([-1.0])), "invalid max_jerk_mps3"),
+    ],
+)
+def test_model_bounds_report_exact_invalid_field(bounds, expected_message):
+    with pytest.raises(ValueError, match=f"^{expected_message}$"):
+        validate_model_bounds(bounds, 1)
+
+
+def test_model_bounds_accept_numeric_string_jerk_and_zero_limits():
+    bounds = DynamicsBounds(
+        np.array([0.0]),
+        np.array([0.0]),
+        np.array(["0.0"]),
+    )
+    validate_model_bounds(bounds, 1)
