@@ -119,6 +119,7 @@ def test_current_inventory_builder_is_commit_bound_and_prioritizes_safety_paths(
         "production_pipeline.x_run_pipeline__mutmut_1: survived",
         "realtime_reachability.x_batch_reachability__mutmut_2: survived",
         "realtime_reachability.x_broad_phase_grid__mutmut_3: survived",
+        "new_module.x_new_safety_function__mutmut_4: survived",
     ]
     (tmp_path / "mutation-results.txt").write_text("\\n".join(names) + "\\n", encoding="utf-8")
     env = os.environ.copy()
@@ -134,5 +135,5 @@ def test_current_inventory_builder_is_commit_bound_and_prioritizes_safety_paths(
     assert result.returncode == 0
     data = json.loads((tmp_path / "MUTATION_TRIAGE_CURRENT.json").read_text(encoding="utf-8"))
     assert data["source_commit"] == "test-commit"
-    assert data["total"] == 3
-    assert data["priority_counts"] == {"HIGH": 2, "MEDIUM": 1}
+    assert data["total"] == 4
+    assert data["priority_counts"] == {"HIGH": 3, "MEDIUM": 1}
