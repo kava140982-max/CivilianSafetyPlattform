@@ -220,6 +220,11 @@
       "sha256": "634aff9ea1ac90878c32b5ea4fc8fe20e705d2eb6c73b6a9d5546e2d22522d0d"
     },
     {
+      "type": "file",
+      "name": "scripts/export_mutation_diffs.py",
+      "sha256": "4a08b38e94c873ec7e4b6f88cb122c82d3201d89c28204881200871999228de9"
+    },
+    {
       "name": "scripts/release_checks.py",
       "sha256": "ae779d68c81938cb72dfaa616f1a7ff96f0a265a8fb153daa7d6b515d6ed3d96",
       "type": "file"
