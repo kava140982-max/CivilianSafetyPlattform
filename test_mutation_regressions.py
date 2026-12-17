@@ -175,3 +175,13 @@ def test_pipeline_never_returns_pass_for_solver_unknown_or_exception():
         decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
     assert decision.state is DecisionState.REVIEW
     assert decision.solver_unknown_pairs == decision.checked_pairs
+
+@pytest.mark.parametrize("tolerance", [-1.0, np.nan, np.inf, -np.inf, True])
+def test_dynamics_rejects_invalid_tolerance(tolerance):
+    with pytest.raises(ValueError):
+        validate_dynamics(np.zeros((1, 2)), np.zeros((1, 2)), None, 1.0,
+                          DynamicsBounds(np.ones(1), np.ones(1)), tolerance=tolerance)
+
+
+def test_dynamics_accepts_numpy_integer_object_count():
+    validate_model_bounds(DynamicsBounds(np.ones(2), np.ones(2)), np.int64(2))
