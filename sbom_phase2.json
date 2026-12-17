@@ -161,7 +161,7 @@
     },
     {
       "name": "production_pipeline.py",
-      "sha256": "6a86de09182a17fa332c7e1e8d1789f989d6dabe993d45acfabc13937a16cfdd",
+      "sha256": "4bfdc425ba14472d9a959367ccf3d6e19bfe6d3c4fbd7015e1a68677d9ba942d",
       "type": "file"
     },
     {
@@ -247,6 +247,11 @@
     {
       "name": "test_integration.py",
       "sha256": "53ad4ecb7ec8b950684a04a898cf0407bbb48bf71e3df0e64000f7470090ba79",
+      "type": "file"
+    },
+    {
+      "name": "test_mutation_regressions.py",
+      "sha256": "65c4f3210afc6a4e5c63f1d64e8e15dbe359bae9de96d04c302d99fc1b52b566",
       "type": "file"
     },
     {
