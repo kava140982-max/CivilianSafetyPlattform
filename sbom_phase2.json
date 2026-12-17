@@ -217,7 +217,7 @@
     {
       "type": "file",
       "name": "scripts/check_mutation_triage.py",
-      "sha256": "55c28554daab088768bc56338708cccec9855b1af861efc79c39c503c23e5e7d"
+      "sha256": "8efb6c08c9c87399af8950e0fa38ea2bc80f6a018118a4cbcdb255feacbd94d0"
     },
     {
       "name": "scripts/release_checks.py",
