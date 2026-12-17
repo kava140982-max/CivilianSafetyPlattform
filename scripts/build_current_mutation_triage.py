@@ -33,6 +33,10 @@ def main() -> int:
         return 2
     raw = RESULTS.read_text(encoding="utf-8")
     names = sorted(set(SURVIVOR_RE.findall(raw)))
+    not_checked = re.findall(r"^\\s*(.+): not checked\\s*$", raw, flags=re.MULTILINE)
+    if not_checked:
+        print(f"CURRENT TRIAGE: BLOCKED — {len(not_checked)} mutants were not checked")
+        return 2
     if not names and raw.strip():
         print("CURRENT TRIAGE: BLOCKED — no parseable survivor records")
         return 2
