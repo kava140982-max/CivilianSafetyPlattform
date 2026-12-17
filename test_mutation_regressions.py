@@ -339,3 +339,49 @@ def test_pipeline_sweeps_at_least_the_largest_forecast_layer_gap():
     assert decision.state is DecisionState.PASS
     assert sweep.call_count >= 2
     assert all(call.args[3] == pytest.approx(0.5) for call in sweep.call_args_list)
+
+
+def test_pipeline_model_invalid_decision_preserves_complete_diagnostic_contract():
+    p, v, cov, previous, bounds = demo_inputs(2)
+    v[0] = [bounds.max_speed_mps[0] + 1.0, 0.0]
+    decision = run_pipeline(p, v, cov, previous, np.array([0.0]), bounds, 0.1)
+    assert decision.state is DecisionState.MODEL_INVALID
+    assert decision.human_review_required is True
+    assert decision.actuator_command is None
+    assert decision.reasons == ["DYNAMIC_BOUND_VIOLATION", "reachability_model_not_trusted"]
+    assert decision.checked_pairs == 0
+    assert decision.solver_unknown_pairs == 0
+    assert decision.model_invalid_objects == [0]
+    assert decision.proof_records == []
+
+
+def test_pipeline_timeout_and_validation_error_keep_stable_fail_closed_diagnostics():
+    p, v, cov, previous, bounds = demo_inputs(2)
+    timeout = run_pipeline(p, v, cov, previous, np.array([0.0]), bounds, 0.1, z3_timeout_ms=True)
+    assert timeout.state is DecisionState.FAIL_CLOSED
+    assert timeout.reasons == ["INVALID_SOLVER_TIMEOUT"]
+    assert timeout.checked_pairs == timeout.solver_unknown_pairs == 0
+    assert timeout.actuator_command is None
+
+    invalid_previous = np.zeros((3, 2))
+    invalid = run_pipeline(p, v, cov, invalid_previous, np.array([0.0]), bounds, 0.1)
+    assert invalid.state is DecisionState.FAIL_CLOSED
+    assert invalid.reasons == ["INPUT_OR_MODEL_VALIDATION_ERROR", "error=ValueError"]
+    assert invalid.checked_pairs == invalid.solver_unknown_pairs == 0
+    assert invalid.actuator_command is None
+
+
+def test_pipeline_sweep_uses_two_layer_gap_and_preserves_single_layer_dt():
+    p, v, cov, previous, bounds = demo_inputs(2)
+    p[1] = p[0] + np.array([1.0, 0.0])
+    for times, expected_step in (
+        (np.array([0.0, 0.5]), 0.5),
+        (np.array([0.0]), 0.1),
+        (np.array(["0.0", "0.5"]), 0.5),
+    ):
+        with patch("production_pipeline.swept_polygon", side_effect=lambda polygon, speed, accel, step: polygon) as sweep, \
+             patch("production_pipeline.prove_disjoint", return_value="PROVED_DISJOINT"):
+            decision = run_pipeline(p, v, cov, previous, times, bounds, dt_s=0.1)
+        assert decision.state is DecisionState.PASS
+        assert sweep.call_count >= 2
+        assert all(call.args[3] == pytest.approx(expected_step) for call in sweep.call_args_list)
