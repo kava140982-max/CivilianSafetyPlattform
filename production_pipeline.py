@@ -80,8 +80,8 @@ def _fail_closed(reason: str, **details: Any) -> SafetyDecision:
 
 
 def validate_model_bounds(bounds: DynamicsBounds, n: int) -> None:
-    if n <= 0:
-        raise ValueError("at least one tracked object is required")
+    if isinstance(n, bool) or not isinstance(n, (int, np.integer)) or n <= 0:
+        raise ValueError("n must be a positive integer object count")
     for name, value in (("max_speed_mps", bounds.max_speed_mps),
                         ("max_acceleration_mps2", bounds.max_acceleration_mps2)):
         arr = np.asarray(value, dtype=float)
@@ -102,6 +102,9 @@ def validate_dynamics(
     tolerance: float = 1e-9,
 ) -> List[int]:
     """Return object IDs violating declared speed/acceleration assumptions."""
+    if (isinstance(tolerance, bool) or not isinstance(tolerance, (int, float, np.integer, np.floating))
+            or not math.isfinite(float(tolerance)) or tolerance < 0):
+        raise ValueError("tolerance must be finite and non-negative")
     p = np.asarray(positions, dtype=float)
     v = np.asarray(velocities, dtype=float)
     if p.ndim != 2 or p.shape[1] != 2 or v.shape != p.shape:
