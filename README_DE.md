@@ -1,5 +1,7 @@
 # Civilian Family Safety Monitoring Platform
 
+[![validation](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/workflows/ci.yml)
+
 ## Kurz gesagt
 
 Dieses Repository enthält eine zivile, passive Multi-Agent-Simulationsplattform. Sie untersucht, wie mehrere autonome Beobachtungsagenten unter Kommunikationsstörungen, Agentenausfällen, widersprüchlichen Beobachtungen und dynamischen Menschenzonen kooperieren können.
@@ -134,6 +136,8 @@ Die Härtung erzwingt Fail-Closed-Verhalten für leere, mehrdimensionale oder ni
 
 Die Python-Suite wird lokal und in der CI mit `pytest` ausgeführt. Die Julia-Suite und der deterministische Fuzz-Lauf werden in der CI mit Julia 1.10 ausgeführt. Der Workflow reagiert auf Pushes, Pull Requests und manuelle Starts.
 
+**Status:** `PASS_WITH_LIMITATIONS` für den verifizierten Forschungs-/Simulationsprototyp. Das ist weder eine Zertifizierung noch ein Produktionssicherheits- oder Compliance-Nachweis. Der jüngste öffentliche Actions-Lauf für den Ausgangscommit [`1a4d6e2`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) war am 17.12.2026 in allen drei Jobs erfolgreich: [Run 50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678). Die technische Gesamtfreigabe bleibt **BLOCKED**, weil 299 Mutation-Survivors noch ungeklärt sind und weitere Release-Gates offenstehen. Der grüne CI-Lauf klassifiziert diese Survivors nicht einzeln.
+
 ```bash
 python3 -m pip install -r requirements-production.txt -r requirements-test.txt
 python3 -m pytest -q
@@ -197,6 +201,10 @@ Empfohlene Namensnennung:
 > Civilian Family Safety Monitoring Platform — Apophis-Systems, Apache License 2.0. Änderungen gegenüber dem Original sind kenntlich zu machen.
 
 Der vollständige Lizenztext befindet sich in `LICENSE`.
+
+## Unterstützung
+
+*Buy me a coffee*: `bc1qwa3tajvd04lza05r87ft7mlt7w4pkq66pja69j`
 
 ## Veröffentlichung auf Hugging Face
 

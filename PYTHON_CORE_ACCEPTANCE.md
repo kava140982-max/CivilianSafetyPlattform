@@ -6,9 +6,11 @@
 
 ## Abnahmegrenze und CI-Trennung
 
-Der Workflow `.github/workflows/ci.yml` trennt `python-core-validation` von `julia-research-validation`. Der Python-Job installiert Python-Abhängigkeiten und führt Python-Tests, Mutmut und Coverage aus; er installiert oder startet Julia nicht. Die lokale Ausführung bestätigt diese Julia-Unabhängigkeit durch die vorhandene Sandbox, in der Julia nicht installiert ist. Ein tatsächlicher GitHub-Actions-Lauf wurde nicht gestartet; CI-Verhalten jenseits der YAML-Struktur ist daher nicht lokal belegt.
+Der Workflow `.github/workflows/ci.yml` trennt `python-core-validation` von `julia-research-validation`. Der Python-Job installiert Python-Abhängigkeiten und führt Python-Tests, Mutmut und Coverage aus; er installiert oder startet Julia nicht. Die lokale Ausführung bestätigt diese Julia-Unabhängigkeit durch die damalige Sandbox, in der Julia nicht installiert war.
 
-`actionlint` 1.7.7 und `python -m compileall -q .` liefen lokal ohne Fehler. Das ist keine Bestätigung eines grünen Remote-CI-Laufs.
+**Nachtrag zum Remote-CI:** Der öffentliche [GitHub-Actions-Lauf 50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678) auf Baseline-Commit [`1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) endete am 17.12.2026 in allen drei Jobs (`python-core-validation`, `julia-research-validation`, `workflow-lint`) erfolgreich. Das bestätigt den Remote-Workflow für genau diesen Commit, nicht für spätere Änderungen und nicht den Abschluss der offenen Survivors.
+
+`actionlint` 1.7.7 und `python -m compileall -q .` liefen lokal ohne Fehler. Diese lokalen Kontrollen sind vom oben genannten Remote-Lauf getrennte Nachweise.
 
 ## Ausgeführte Python-Prüfungen
 
@@ -68,7 +70,7 @@ Der Mutationstest sollte in einer frischen Arbeitskopie ohne vorhandenes `.mutan
 
 - Gesamt-Branch-Coverage 77,9 % und Statement-Coverage 92,1 % erreichen die Schwellen. Die CI prüft beide Mindestwerte blockierend.
 - 299 Mutation-Survivors bleiben offen. Die aktuelle Liste und Gruppierung erlauben gezielte Triage; Survivors dürfen nicht ungeprüft als äquivalent markiert werden.
-- Remote-CI wurde nicht ausgeführt. Der Python-Core-Job ist lokal durch `actionlint` geprüft, aber kein GitHub-Run belegt.
+- Der Remote-CI-Lauf für Baseline-Commit `1a4d6e2` ist erfolgreich (Run `50046082678`). Für spätere Commits ist jeweils ein eigener grüner Lauf erforderlich.
 - Julia 1.10, Julia-Tests, Julia-Fuzzing, Sensitivitäts-/Statistikauswertung und reproduziertes Benchmark-Doppelreplay sind hier `NOT TESTED`. Der separate Julia-Job und offene Fahrplankriterien verhindern die Gesamtfreigabe.
 - Unabhängiger Safety-/Security-Review, Lieferkettenreview und externe fachliche Freigaben sind `NOT TESTED`.
 

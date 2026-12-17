@@ -68,3 +68,9 @@ go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/ci.ym
 ## Rücknahme
 
 Die Ausgangsdateien wurden vor den Änderungen gehasht. Für einen vollständigen Rückbau die geänderten Dateien anhand von `BASELINE-SHA256SUMS.txt` mit dem unveränderten Quellarchiv vergleichen und den Ausgangsstand aus dem Archiv neu entpacken. Das Manifest kann mit `python scripts/release_checks.py --write-manifest` neu berechnet werden, nachdem SBOM und Report konsistent vorliegen.
+
+## Nachtrag – Remote-CI-Nachweis für den Git-Baseline-Commit
+
+Am 17. Dezember 2026 wurde der öffentliche GitHub-Actions-Run [50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678) für Commit [`1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) verifiziert. Der Lauf endete erfolgreich; `python-core-validation`, `julia-research-validation` und `workflow-lint` meldeten jeweils `success`. Die Artefakte `python-core-diagnostics` und `julia-research-diagnostics` wurden hochgeladen und waren zum Prüfzeitpunkt nicht abgelaufen.
+
+Dieser Nachweis aktualisiert die damalige Feststellung, dass in der Archiv-Ausführung kein echter Remote-CI-Lauf vorlag. Er ändert nicht die dort dokumentierten lokalen Testergebnisse und schließt weder die 299 Mutation-Survivors noch andere offene Release-Gates. Der angemessene Status des Forschungs-/Simulationsprototyps lautet `PASS_WITH_LIMITATIONS`; eine technische Gesamtfreigabe bzw. ein Release bleibt **BLOCKED**.

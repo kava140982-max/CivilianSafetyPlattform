@@ -1,5 +1,7 @@
 # Civilian Family Safety Monitoring Platform
 
+[![validation](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/workflows/ci.yml)
+
 ## What this project is
 
 This repository contains a civilian, passive multi-agent simulation platform. It studies how autonomous observation agents coordinate when communication is delayed or lost, agents fail, observations conflict, and protected civilian zones change over time.
@@ -50,11 +52,11 @@ The standard report contains three strategies, 17 scenarios, and 10 deterministi
 
 The executed report contains 389 `full` runs, 115 `degraded` runs, and 6 `failed` runs. Failed tiers remain in the report. They are not removed or smoothed.
 
-The local validation completed with 25/25 Julia tests and 6,000/6,000 deterministic fuzz assertions. The report uses schema version 2.0. It contains raw runs, cell aggregates, seed metadata, bootstrap intervals, and a provenance block.
+The report uses schema version 2.0. It contains raw runs, cell aggregates, seed metadata, bootstrap intervals, and a provenance block. The latest public GitHub Actions run for baseline commit [`1a4d6e2`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) succeeded in all three jobs on 2026-12-17: [run 50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678).
 
 These results support descriptive statements about this model, this code version, this configuration, and seeds 1–10. They do not establish real-world superiority of one strategy. The repository does not report statistical significance, because it does not implement a complete paired Wilcoxon/Holm pipeline or a formal scenario-by-strategy interaction test.
 
-The timing values are deterministic simulation assumptions. They are not empirical flight or human-factors measurements. Formal line and branch coverage targets are documented, but no coverage percentage is claimed because coverage tooling was not installed in the execution environment.
+The timing values are deterministic simulation assumptions. They are not empirical flight or human-factors measurements. Python coverage gates (85% statements, 75% branches) are enforced in CI; their passing does not resolve mutation survivors or establish a safety claim. The 299 mutation survivors remain individually unresolved. The project status is `PASS_WITH_LIMITATIONS` as a research/simulation prototype; the technical release remains **BLOCKED** pending survivor triage and other open release gates.
 
 ## Metrics
 
@@ -109,6 +111,10 @@ Suggested attribution:
 > Civilian Family Safety Monitoring Platform — Apophis-Systems, licensed under Apache License 2.0. Adapted material and changes must be indicated.
 
 See `LICENSE` for the full license notice.
+
+## Support
+
+*Buy me a coffee*: `bc1qwa3tajvd04lza05r87ft7mlt7w4pkq66pja69j`
 
 ## Responsible publication note
 

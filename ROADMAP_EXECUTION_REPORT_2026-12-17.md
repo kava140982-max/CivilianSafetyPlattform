@@ -62,3 +62,7 @@ Ein vorab versionierter Analyseplan liegt in `ANALYSIS_PLAN.md`. Die inferenziel
 ## 6. Sicherheitsgrenze
 
 Dieser Bericht ist kein Zertifizierungs-, Compliance-, Produktions- oder Missionssicherheitsnachweis. Der Code erzeugt keine Freigabe für reale Flug-, Überwachungs-, Alarmierungs-, Evakuierungs- oder KRITIS-Nutzung. Eine technische Gesamtfreigabe bleibt bis zum Abschluss der genannten Gates **BLOCKED**.
+
+## Nachtrag – GitHub Actions auf dem Baseline-Commit
+
+Der öffentliche Actions-Run [50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678) für [`1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) wurde am 17. Dezember 2026 nachträglich verifiziert. Alle drei Jobs (`python-core-validation`, `julia-research-validation`, `workflow-lint`) endeten mit `success`; die Diagnoseartefakte für Python und Julia wurden hochgeladen. Damit ist das frühere Fehlen eines echten Remote-CI-Nachweises für diesen Commit behoben. Die 299 Survivor bleiben `UNRESOLVED`; der Prototypstatus ist `PASS_WITH_LIMITATIONS`, die technische Gesamtfreigabe bleibt **BLOCKED**.
