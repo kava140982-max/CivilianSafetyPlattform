@@ -426,3 +426,86 @@ def test_pipeline_reachability_error_preserves_exact_diagnostic():
     assert decision.reasons == ["REACHABILITY_COMPUTATION_ERROR", "error=ValueError"]
     assert decision.human_review_required is True
     assert decision.actuator_command is None
+
+
+def overlapping_pipeline_inputs():
+    p, v, cov, previous, bounds = demo_inputs(2)
+    p[1] = p[0] + np.array([1.0, 0.0])
+    return p, v, cov, previous, bounds
+
+
+def test_pipeline_collision_result_preserves_solver_inputs_and_exact_decision():
+    from unittest.mock import patch
+
+    p, v, cov, previous, bounds = overlapping_pipeline_inputs()
+    with patch("production_pipeline.prove_disjoint", return_value="COLLISION_POSSIBLE") as solver:
+        decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert solver.call_count == 1
+    args, kwargs = solver.call_args
+    assert len(args) == 2
+    assert args[0] is not None and args[1] is not None
+    assert np.asarray(args[0]).shape == (4, 2)
+    assert np.asarray(args[1]).shape == (4, 2)
+    assert kwargs == {"timeout_ms": 100}
+    assert decision.state is DecisionState.COLLISION_POSSIBLE
+    assert decision.reasons == ["Z3_FOUND_INTERSECTION_OF_CONSERVATIVE_SWEPT_SETS"]
+    assert decision.checked_pairs > 0
+    assert decision.solver_unknown_pairs == 0
+    assert decision.model_invalid_objects == []
+    assert decision.proof_records == [{
+        "time_index": 0, "object_a": 0, "object_b": 1, "status": "COLLISION_POSSIBLE"
+    }]
+
+
+def test_pipeline_solver_exception_records_exact_unknown_evidence():
+    from unittest.mock import patch
+
+    p, v, cov, previous, bounds = overlapping_pipeline_inputs()
+    with patch("production_pipeline.prove_disjoint", side_effect=RuntimeError("solver unavailable")):
+        decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert decision.state is DecisionState.REVIEW
+    assert decision.reasons == ["Z3_UNKNOWN_OR_TIMEOUT", "no_automatic_clearance"]
+    assert decision.checked_pairs > 0
+    assert decision.solver_unknown_pairs == decision.checked_pairs
+    assert decision.model_invalid_objects == []
+    assert len(decision.proof_records) == decision.checked_pairs
+    for record in decision.proof_records:
+        assert set(record) == {"time_index", "object_a", "object_b", "status", "error"}
+        assert record["status"] == "UNKNOWN"
+        assert record["error"] == "RuntimeError"
+
+
+def test_pipeline_unrecognized_solver_status_records_exact_review_evidence():
+    from unittest.mock import patch
+
+    p, v, cov, previous, bounds = overlapping_pipeline_inputs()
+    with patch("production_pipeline.prove_disjoint", return_value="UNRECOGNIZED"):
+        decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert decision.state is DecisionState.REVIEW
+    assert decision.reasons == ["Z3_UNKNOWN_OR_TIMEOUT", "no_automatic_clearance"]
+    assert decision.checked_pairs > 0
+    assert decision.solver_unknown_pairs == decision.checked_pairs
+    assert decision.model_invalid_objects == []
+    assert len(decision.proof_records) == decision.checked_pairs
+    for record in decision.proof_records:
+        assert set(record) == {"time_index", "object_a", "object_b", "status"}
+        assert record["status"] == "UNRECOGNIZED"
+
+
+def test_pipeline_proved_disjoint_records_exact_success_evidence():
+    from unittest.mock import patch
+
+    p, v, cov, previous, bounds = overlapping_pipeline_inputs()
+    with patch("production_pipeline.prove_disjoint", return_value="PROVED_DISJOINT"):
+        decision = run_pipeline(p, v, cov, previous, np.array([0.0, 0.5]), bounds, 0.1)
+    assert decision.state is DecisionState.PASS
+    assert decision.reasons == ["ALL_CHECKED_CONSERVATIVE_SETS_DISJOINT"]
+    assert decision.human_review_required is False
+    assert decision.actuator_command is None
+    assert decision.checked_pairs > 0
+    assert decision.solver_unknown_pairs == 0
+    assert decision.model_invalid_objects == []
+    assert len(decision.proof_records) == decision.checked_pairs
+    for record in decision.proof_records:
+        assert set(record) == {"time_index", "object_a", "object_b", "status"}
+        assert record["status"] == "PROVED_DISJOINT"
