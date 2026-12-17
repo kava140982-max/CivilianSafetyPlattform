@@ -30,7 +30,7 @@ jobs:
       - name: Check report and SBOM integrity
         run: python scripts/release_checks.py
       - name: Run Python Core regression and 30,000 generated property examples
-        run: python -m pytest -q test_python_core_adversarial.py test_core_branch_hardening.py test_production_pipeline.py test_phase1_safety_properties.py
+        run: python -m pytest -q test_python_core_adversarial.py test_core_branch_hardening.py test_production_pipeline.py test_phase1_safety_properties.py test_mutation_regressions.py
       - name: Run targeted mutation testing
         run: mutmut run --max-children 2
       - name: Export mutation survivors for triage
