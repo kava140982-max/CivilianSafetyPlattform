@@ -121,7 +121,7 @@
     },
     {
       "name": "phase2_security.py",
-      "sha256": "babd80e78d5397f1022881040e5ef270affb4e7ae37ab604b4fa8bd7441c0efe",
+      "sha256": "ae6d4e740aaf943e61855b26b64d3d4703cfe891c67cf976d541d9bf1ec15434",
       "type": "file"
     },
     {
@@ -316,7 +316,7 @@
     },
     {
       "name": "test_release_checks.py",
-      "sha256": "1ec39d9fb63f4b1d2a5a1dbd3310ea150e9f1ecd87330a1265bf822797a1638d",
+      "sha256": "60affaeaaf6c3cc2d169ebc02e2ab048b23ea60f79aa3c90de50ef03d2877f43",
       "type": "file"
     },
     {
