@@ -36,6 +36,9 @@ jobs:
       - name: Export mutation survivors for triage
         if: always()
         run: mutmut results > mutation-results.txt || true
+      - name: Export bounded mutation diffs for triage
+        if: always()
+        run: python scripts/export_mutation_diffs.py
       - name: Run full Python test suite with branch coverage
         run: coverage run --branch -m pytest -q
       - name: Enforce statement and branch coverage thresholds
@@ -70,6 +73,7 @@ jobs:
             coverage.json
             .coverage
             mutation-results.txt
+            mutation-diffs.jsonl
             report.json
             sbom_phase2.json
 
