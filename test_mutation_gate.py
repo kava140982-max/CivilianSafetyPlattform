@@ -109,7 +109,7 @@ def test_gate_rejects_missing_or_unparseable_current_results(tmp_path):
 
 
 def test_gate_rejects_any_mutant_not_checked(tmp_path):
-    result = run_gate(tmp_path, [], "module.fn__mutmut_3: not checked\\n")
+    result = run_gate(tmp_path, [], "module.fn__mutmut_3: not checked\n")
     assert result.returncode == 2
     assert "1 mutants were not checked" in result.stdout
 
@@ -121,7 +121,7 @@ def test_current_inventory_builder_is_commit_bound_and_prioritizes_safety_paths(
         "realtime_reachability.x_broad_phase_grid__mutmut_3: survived",
         "new_module.x_new_safety_function__mutmut_4: survived",
     ]
-    (tmp_path / "mutation-results.txt").write_text("\\n".join(names) + "\\n", encoding="utf-8")
+    (tmp_path / "mutation-results.txt").write_text("\n".join(names) + "\n", encoding="utf-8")
     env = os.environ.copy()
     env["GITHUB_SHA"] = "test-commit"
     result = subprocess.run(
