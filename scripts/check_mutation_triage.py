@@ -40,7 +40,7 @@ def main() -> int:
         print(f"MUTATION GATE: BLOCKED — {len(invalid)} malformed or unclassified triage records")
         return 2
 
-    current = set(re.findall(r"^\\s*(.+): survived\\s*$", results_text, flags=re.MULTILINE))
+    current = set(re.findall(r"^\s*(.+): survived\s*$", results_text, flags=re.MULTILINE))
     if not current and results_text.strip():
         print("MUTATION GATE: BLOCKED — mutation result file has no parseable survivor records")
         return 2
