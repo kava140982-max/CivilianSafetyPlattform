@@ -10,7 +10,7 @@ import subprocess
 
 RESULTS = Path("mutation-results.txt")
 OUTPUT = Path("mutation-diffs.jsonl")
-TARGET_FUNCTIONS = ("x_validate_model_bounds", "x_validate_dynamics")
+TARGET_FUNCTIONS = ("x_run_pipeline", "x_batch_reachability")
 MAX_MUTANTS = 25
 
 
