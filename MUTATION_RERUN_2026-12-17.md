@@ -3,9 +3,9 @@
 ## Revision and evidence
 
 - Branch: `docs/roadmap-ci-status-donation`
-- Tested revision: `58f107fb71156a0044898f16df509af1f1a70a2d`
-- CI push run: https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50061039450
-- CI pull-request run: https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50061031357
+- Tested revision: `fcdffe8de9ddf32961d290159570213f256a0741`
+- CI push run: https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50062476405
+- CI pull-request run: https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50062466705
 
 ## Results
 
@@ -15,6 +15,8 @@
 | Focused Python regression/property suite, including `test_mutation_regressions.py` | PASS |
 | Mutmut execution step | PASS (process completed) |
 | Current survivor export | 286 survivors |
+| Full Python test suite | 164 passed |
+| Statement / branch coverage | 92.96% / 79.67% (both thresholds passed) |
 | Previous recorded survivor baseline | 299 survivors |
 | Net survivor reduction | 13 |
 | Julia test suite | PASS |
