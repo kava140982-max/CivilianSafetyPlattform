@@ -216,13 +216,18 @@
     },
     {
       "type": "file",
+      "name": "scripts/build_current_mutation_triage.py",
+      "sha256": "406bedb76bd6953be361c6874086df9807769ea3a51c3adc8d25c986b0809170"
+    },
+    {
+      "type": "file",
       "name": "scripts/check_mutation_triage.py",
-      "sha256": "634aff9ea1ac90878c32b5ea4fc8fe20e705d2eb6c73b6a9d5546e2d22522d0d"
+      "sha256": "afb614d1eab2b91212a6fc59f2397d04131c707ef138171592acb99b7c0b24af"
     },
     {
       "type": "file",
       "name": "scripts/export_mutation_diffs.py",
-      "sha256": "4a08b38e94c873ec7e4b6f88cb122c82d3201d89c28204881200871999228de9"
+      "sha256": "ce053f68d0eab7d455d3777602538eb89e715932a2822341862138e05f7ec38b"
     },
     {
       "name": "scripts/release_checks.py",
@@ -262,7 +267,7 @@
     {
       "type": "file",
       "name": "test_mutation_gate.py",
-      "sha256": "73eb09322627bb5c464fee77f9eee7428e5fcb8c38549e430b365c37083ef7a8"
+      "sha256": "e2dfd10bd7b3c8fd13dda268776b377e0ac8ba2ea12040176fd8b1aa8f56154c"
     },
     {
       "type": "file",
