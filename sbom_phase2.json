@@ -217,7 +217,7 @@
     {
       "type": "file",
       "name": "scripts/build_current_mutation_triage.py",
-      "sha256": "851776b9ca20920d2da5f62c68dea7105a41f9a6342e9fbb21b4d74cc0572c05"
+      "sha256": "20fe86111af96fedc4cf09889e65e2fa02bb4265e170b7bde57b9aff42fe83b1"
     },
     {
       "type": "file",
@@ -267,7 +267,7 @@
     {
       "type": "file",
       "name": "test_mutation_gate.py",
-      "sha256": "cf69b91807e656eeeddb48756fb6d06cf35ab2d85cb1bb51963f9f137610b4e9"
+      "sha256": "e315613bc818bef5e32a054e4b3056a101e71bd3b6f77b14c5bed03f54a2ac8a"
     },
     {
       "type": "file",
