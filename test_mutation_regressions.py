@@ -261,3 +261,69 @@ def test_dynamics_threshold_equality_is_not_a_violation():
         np.zeros((1, 2)), np.array([[1.25, 0.0]]),
         np.zeros((1, 2)), 1.0, bounds, tolerance=0.25,
     ) == []
+
+
+def test_dynamics_accepts_zero_tolerance_and_numeric_string_arrays():
+    p = np.array([["0.0", "0.0"]])
+    v = np.array([["0.0", "0.0"]])
+    previous = np.array([["0.0", "0.0"]])
+    bounds = DynamicsBounds(np.array(["1.0"]), np.array(["1.0"]))
+    assert validate_dynamics(p, v, previous, 1.0, bounds, tolerance=0.0) == []
+
+
+def test_dynamics_invalid_tolerance_has_stable_diagnostic():
+    with pytest.raises(ValueError, match="^tolerance must be finite and non-negative$"):
+        validate_dynamics(
+            np.zeros((1, 2)), np.zeros((1, 2)), None, 1.0,
+            DynamicsBounds(np.ones(1), np.ones(1)), tolerance=-1.0,
+        )
+
+
+@pytest.mark.parametrize("positions,velocities", [
+    (np.array([0.0, 0.0]), np.zeros((1, 2))),
+    (np.zeros((1, 3)), np.zeros((1, 3))),
+    (np.zeros((1, 2)), np.zeros((2, 2))),
+])
+def test_dynamics_rejects_malformed_state_shapes_with_stable_diagnostic(positions, velocities):
+    with pytest.raises(ValueError, match=r"^positions/velocities must be \(N,2\)$"):
+        validate_dynamics(
+            positions, velocities, None, 1.0,
+            DynamicsBounds(np.ones(1), np.ones(1)),
+        )
+
+
+@pytest.mark.parametrize("positions,velocities", [
+    (np.array([[np.nan, 0.0]]), np.zeros((1, 2))),
+    (np.zeros((1, 2)), np.array([[np.inf, 0.0]])),
+])
+def test_dynamics_rejects_nonfinite_current_state_with_stable_diagnostic(positions, velocities):
+    with pytest.raises(ValueError, match="^non-finite state or invalid dt$"):
+        validate_dynamics(
+            positions, velocities, None, 1.0,
+            DynamicsBounds(np.ones(1), np.ones(1)),
+        )
+
+
+def test_dynamics_accepts_exact_speed_and_acceleration_thresholds():
+    bounds = DynamicsBounds(np.array([1.0]), np.array([1.0]))
+    assert validate_dynamics(
+        np.zeros((1, 2)), np.array([[1.0, 0.0]]),
+        np.array([[1.0, 0.0]]), 1.0, bounds, tolerance=0.0,
+    ) == []
+    assert validate_dynamics(
+        np.zeros((1, 2)), np.array([[0.0, 0.0]]),
+        np.array([[-1.0, 0.0]]), 1.0, bounds, tolerance=0.0,
+    ) == []
+
+
+def test_dynamics_previous_velocity_conversion_and_diagnostic():
+    bounds = DynamicsBounds(np.ones(1), np.ones(1))
+    assert validate_dynamics(
+        np.zeros((1, 2)), np.zeros((1, 2)),
+        np.array([["0.0", "0.0"]]), 1.0, bounds,
+    ) == []
+    with pytest.raises(ValueError, match="^invalid previous velocities$"):
+        validate_dynamics(
+            np.zeros((1, 2)), np.zeros((1, 2)),
+            np.zeros((2, 2)), 1.0, bounds,
+        )
