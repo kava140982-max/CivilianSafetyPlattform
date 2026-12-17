@@ -49,7 +49,7 @@ def main() -> int:
         print(f"MUTATION GATE: BLOCKED — {len(invalid)} malformed or unclassified records")
         return 2
 
-    not_checked = re.findall(r"^\\s*(.+): not checked\\s*$", results_text, flags=re.MULTILINE)
+    not_checked = re.findall(r"^\s*(.+): not checked\s*$", results_text, flags=re.MULTILINE)
     if not_checked:
         print(f"MUTATION GATE: BLOCKED — {len(not_checked)} mutants were not checked")
         return 2
