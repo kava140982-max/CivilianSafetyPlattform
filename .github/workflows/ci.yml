@@ -36,6 +36,8 @@ jobs:
       - name: Export mutation survivors for triage
         if: always()
         run: mutmut results > mutation-results.txt || true
+      - name: Block unresolved high-priority mutation survivors
+        run: python scripts/check_mutation_triage.py
       - name: Run full Python test suite with branch coverage
         run: coverage run --branch -m pytest -q
       - name: Enforce statement and branch coverage thresholds
