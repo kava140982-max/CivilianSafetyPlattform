@@ -75,6 +75,7 @@ jobs:
             coverage.json
             .coverage
             mutation-results.txt
+            MUTATION_TRIAGE_CURRENT.json
             mutation-diffs.jsonl
             MUTATION_TRIAGE_CURRENT.json
             report.json
