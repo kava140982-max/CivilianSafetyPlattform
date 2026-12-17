@@ -245,6 +245,11 @@
       "sha256": "a18c86ef9093e5603dec509e3226eed963b8a72fd684c41157b2f6cf9c1ccad1"
     },
     {
+      "type": "file",
+      "name": "test_mutation_regressions.py",
+      "sha256": "d9dfee6e008326a231ff9a948ac447f369b5ba999d24f689e13f4accf171976b"
+    },
+    {
       "name": "test_phase1_orchestrator.py",
       "sha256": "8f3cb683ae7c3c434f6c2835d64991b164149816b7170750c350bad0d64f2106",
       "type": "file"
