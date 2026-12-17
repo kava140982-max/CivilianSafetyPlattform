@@ -62,8 +62,7 @@ def main() -> int:
     equivalent_without_evidence = sorted(
         name for name, item in triaged.items()
         if item["classification"] == "EQUIVALENT"
-        and not item.get("verification_artifact")
-        and not item.get("evidence")
+        and not item.get("equivalence_argument")
     )
 
     print(
