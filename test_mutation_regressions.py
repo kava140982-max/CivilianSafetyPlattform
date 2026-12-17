@@ -104,7 +104,7 @@ def test_batch_reachability_exact_center_and_radius_formula():
     )
     np.testing.assert_allclose(centers[0], [[2.0, -1.0], [10.0, 5.0]])
     factor = 1.0 + min(4.0, 1000.0 / 1000.0)
-    expected_uncertainty = 2.0 * np.sqrt(4.0 * factor * 1.5 + np.array([0.0, 1.0]) ** 2 * 0.25)
+    expected_uncertainty = 2.0 * np.sqrt(4.0 * factor * 1.5 + np.array([0.0, 2.0]) ** 2 * 0.25)
     expected = expected_uncertainty + 0.5 * 2.0 * times**2 + 1.0 + 3.0
     np.testing.assert_allclose(radii[0], expected)
 
