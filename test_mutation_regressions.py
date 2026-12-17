@@ -327,3 +327,15 @@ def test_dynamics_previous_velocity_conversion_and_diagnostic():
             np.zeros((1, 2)), np.zeros((1, 2)),
             np.zeros((2, 2)), 1.0, bounds,
         )
+
+
+def test_pipeline_sweeps_at_least_the_largest_forecast_layer_gap():
+    p, v, cov, previous, bounds = demo_inputs(2)
+    p[1] = p[0] + np.array([1.0, 0.0])
+    times = np.array([0.0, 0.5, 0.75])
+    with patch("production_pipeline.swept_polygon", side_effect=lambda polygon, speed, accel, step: polygon) as sweep, \
+         patch("production_pipeline.prove_disjoint", return_value="PROVED_DISJOINT"):
+        decision = run_pipeline(p, v, cov, previous, times, bounds, dt_s=0.1)
+    assert decision.state is DecisionState.PASS
+    assert sweep.call_count >= 2
+    assert all(call.args[3] == pytest.approx(0.5) for call in sweep.call_args_list)
