@@ -172,6 +172,12 @@ def run_pipeline(
             p, v, cov, times, bounds.max_acceleration_mps2,
         )
         candidates = broad_phase_pairs(centers, radii)
+        # The continuous sweep must cover the largest gap between forecast
+        # layers, not merely the nominal integration step. Otherwise a gap
+        # wider than dt_s could remain unchecked between sampled layers.
+        time_grid = np.asarray(times, dtype=float)
+        largest_layer_gap_s = float(np.max(np.diff(time_grid))) if time_grid.size > 1 else 0.0
+        sweep_dt_s = max(float(dt_s), largest_layer_gap_s)
     except (TypeError, ValueError, FloatingPointError, np.linalg.LinAlgError, MemoryError) as exc:
         return _fail_closed("REACHABILITY_COMPUTATION_ERROR", error=type(exc).__name__)
 
@@ -182,8 +188,8 @@ def run_pipeline(
         poly_i = _square_outer_polygon(centers[i, ti], radii[i, ti])
         poly_j = _square_outer_polygon(centers[j, ti], radii[j, ti])
         try:
-            swept_i = swept_polygon(poly_i, bounds.max_speed_mps[i], bounds.max_acceleration_mps2[i], dt_s)
-            swept_j = swept_polygon(poly_j, bounds.max_speed_mps[j], bounds.max_acceleration_mps2[j], dt_s)
+            swept_i = swept_polygon(poly_i, bounds.max_speed_mps[i], bounds.max_acceleration_mps2[i], sweep_dt_s)
+            swept_j = swept_polygon(poly_j, bounds.max_speed_mps[j], bounds.max_acceleration_mps2[j], sweep_dt_s)
             status = prove_disjoint(swept_i, swept_j, timeout_ms=z3_timeout_ms)
         except (RuntimeError, ValueError, TypeError, FloatingPointError, MemoryError, np.linalg.LinAlgError) as exc:
             status = "UNKNOWN"
