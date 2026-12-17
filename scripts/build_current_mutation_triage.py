@@ -19,12 +19,21 @@ HIGH_FUNCTIONS = (
     "x_validate_model_bounds",
     "x_validate_dynamics",
 )
+MEDIUM_FUNCTIONS = (
+    "x_broad_phase_grid",
+    "x_broad_phase_pairs",
+    "x_demo_inputs",
+    "x__square_outer_polygon",
+    "xǁSafetyDecisionǁto_json",
+)
 
 
 def priority_for(mutant: str) -> tuple[str, str]:
     if any(name in mutant for name in HIGH_FUNCTIONS):
         return "HIGH", "safety-critical pipeline, model bounds, dynamics, or reachability path"
-    return "MEDIUM", "supporting validation, geometry, serialization, or demo-input path"
+    if any(name in mutant for name in MEDIUM_FUNCTIONS):
+        return "MEDIUM", "supporting geometry, demo-input, or serialization path"
+    return "HIGH", "unknown function conservatively treated as high risk"
 
 
 def main() -> int:
