@@ -225,3 +225,39 @@ def test_model_bounds_accept_numeric_string_jerk_and_zero_limits():
         np.array(["0.0"]),
     )
     validate_model_bounds(bounds, 1)
+
+
+def test_dynamics_rejects_nonfinite_positions_and_velocities_independently():
+    bounds = DynamicsBounds(np.array([2.0]), np.array([2.0]))
+    with pytest.raises(ValueError, match="^non-finite state or invalid dt$"):
+        validate_dynamics(np.array([[np.nan, 0.0]]), np.zeros((1, 2)), None, 1.0, bounds)
+    with pytest.raises(ValueError, match="^non-finite state or invalid dt$"):
+        validate_dynamics(np.zeros((1, 2)), np.array([[0.0, np.inf]]), None, 1.0, bounds)
+
+
+def test_dynamics_rejects_shape_mismatch_even_when_both_arrays_share_wrong_shape():
+    bounds = DynamicsBounds(np.array([2.0]), np.array([2.0]))
+    with pytest.raises(ValueError, match="^positions/velocities must be \\(N,2\\)$"):
+        validate_dynamics(np.zeros((1, 1)), np.zeros((1, 1)), None, 1.0, bounds)
+
+
+def test_dynamics_numeric_string_inputs_are_normalized_to_float():
+    bounds = DynamicsBounds(np.array([2.0]), np.array([2.0]))
+    invalid = validate_dynamics(
+        np.array([["0.0", "0.0"]]),
+        np.array([["1.0", "0.0"]]),
+        np.array([["0.0", "0.0"]]),
+        1.0,
+        bounds,
+    )
+    assert invalid == []
+
+
+def test_dynamics_threshold_equality_is_not_a_violation():
+    bounds = DynamicsBounds(np.array([1.0]), np.array([1.0]))
+    # The documented comparison is strictly greater-than; equality at the
+    # configured tolerance boundary remains within the accepted envelope.
+    assert validate_dynamics(
+        np.zeros((1, 2)), np.array([[1.25, 0.0]]),
+        np.zeros((1, 2)), 1.0, bounds, tolerance=0.25,
+    ) == []
