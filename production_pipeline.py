@@ -110,16 +110,24 @@ def validate_dynamics(
         raise ValueError("positions/velocities must be (N,2)")
     n = len(p)
     validate_model_bounds(bounds, n)
+    if isinstance(tolerance, (bool, np.bool_)):
+        raise ValueError("tolerance must be finite and non-negative")
+    try:
+        tolerance_value = float(tolerance)
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("tolerance must be finite and non-negative") from exc
+    if not math.isfinite(tolerance_value) or tolerance_value < 0:
+        raise ValueError("tolerance must be finite and non-negative")
     if (not np.all(np.isfinite(p)) or not np.all(np.isfinite(v)) or
             not math.isfinite(float(dt_s)) or dt_s <= 0):
         raise ValueError("non-finite state or invalid dt")
-    invalid = set(np.where(np.linalg.norm(v, axis=1) > bounds.max_speed_mps + tolerance)[0].tolist())
+    invalid = set(np.where(np.linalg.norm(v, axis=1) > bounds.max_speed_mps + tolerance_value)[0].tolist())
     if previous_velocities is not None:
         previous = np.asarray(previous_velocities, dtype=float)
         if previous.shape != v.shape or not np.all(np.isfinite(previous)):
             raise ValueError("invalid previous velocities")
         estimated_acceleration = np.linalg.norm((v - previous) / dt_s, axis=1)
-        invalid.update(np.where(estimated_acceleration > bounds.max_acceleration_mps2 + tolerance)[0].tolist())
+        invalid.update(np.where(estimated_acceleration > bounds.max_acceleration_mps2 + tolerance_value)[0].tolist())
     return sorted(invalid)
 
 
