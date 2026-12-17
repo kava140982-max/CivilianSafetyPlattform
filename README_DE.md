@@ -136,7 +136,7 @@ Die Härtung erzwingt Fail-Closed-Verhalten für leere, mehrdimensionale oder ni
 
 Die Python-Suite wird lokal und in der CI mit `pytest` ausgeführt. Die Julia-Suite und der deterministische Fuzz-Lauf werden in der CI mit Julia 1.10 ausgeführt. Der Workflow reagiert auf Pushes, Pull Requests und manuelle Starts.
 
-**Status:** `PASS_WITH_LIMITATIONS` für den verifizierten Forschungs-/Simulationsprototyp. Das ist weder eine Zertifizierung noch ein Produktionssicherheits- oder Compliance-Nachweis. Der jüngste öffentliche Actions-Lauf für den Ausgangscommit [`1a4d6e2`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) war am 17.12.2026 in allen drei Jobs erfolgreich: [Run 50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678). Die technische Gesamtfreigabe bleibt **BLOCKED**, weil 299 Mutation-Survivors noch ungeklärt sind und weitere Release-Gates offenstehen. Der grüne CI-Lauf klassifiziert diese Survivors nicht einzeln.
+**Status:** `PASS_WITH_LIMITATIONS` für den verifizierten Forschungs-/Simulationsprototyp. Das ist weder eine Zertifizierung noch ein Produktionssicherheits- oder Compliance-Nachweis. Der jüngste öffentliche Actions-Lauf für den Ausgangscommit [`1a4d6e2`](https://github.com/kava140982-max/CivilianSafetyPlattform/commit/1a4d6e2ffc69ae0fc28073c32843c2c7dfaa413c) war am 17.12.2026 in allen drei Jobs erfolgreich: [Run 50046082678](https://github.com/kava140982-max/CivilianSafetyPlattform/actions/runs/50046082678). Ein fokussierter Nachtest tötete 20 der ursprünglichen 299 Survivor. Die übrigen 279 wurden nicht einzeln analysiert; ein neuer vollständiger Mutmut-Lauf fand nicht statt. Die technische Gesamtfreigabe bleibt **BLOCKED**.
 
 ```bash
 python3 -m pip install -r requirements-production.txt -r requirements-test.txt
@@ -178,7 +178,7 @@ julia --startup-file=no --project=. test/fuzz.jl
 
 Die methodischen Grenzen und offenen Punkte stehen in `ADVERSARIAL_AUDIT.md`. Weitere Details finden sich in `STATISTICAL_HARDENING.md`, `MODEL_HARDENING.md`, `TEST_HARDENING.md`, `ROBUSTNESS.md`, `REPRODUCIBILITY.md`, `DECISIONS.md` und `GLOSSARY.md`.
 
-Der priorisierte nächste Umsetzungsschritt steht in [`FAHRPLAN.md`](FAHRPLAN.md).
+Der technische Fahrplan steht in [`FAHRPLAN.md`](FAHRPLAN.md). Die neue [Einzelanalyse der 20 Survivor](MUTATION_SURVIVOR_ANALYSIS_2026-12-17.md) und der [Maßnahmenplan für offene Release-Gates](RELEASE_GATE_REMEDIATION_PLAN_2026-12-17.md) grenzen den noch offenen Umfang ab.
 
 ## Lizenz- und Einsatzhinweis
 
@@ -201,6 +201,7 @@ Empfohlene Namensnennung:
 > Civilian Family Safety Monitoring Platform — Apophis-Systems, Apache License 2.0. Änderungen gegenüber dem Original sind kenntlich zu machen.
 
 Der vollständige Lizenztext befindet sich in `LICENSE`.
+Der vom Rechteinhaber gelieferte [Angebotsentwurf](COMMERCIAL_OFFERINGS.md) ist noch nicht unabhängig verifiziert und ändert die Apache-Lizenz nicht.
 
 ## Unterstützung
 

@@ -56,7 +56,7 @@ The report uses schema version 2.0. It contains raw runs, cell aggregates, seed 
 
 These results support descriptive statements about this model, this code version, this configuration, and seeds 1–10. They do not establish real-world superiority of one strategy. The repository does not report statistical significance, because it does not implement a complete paired Wilcoxon/Holm pipeline or a formal scenario-by-strategy interaction test.
 
-The timing values are deterministic simulation assumptions. They are not empirical flight or human-factors measurements. Python coverage gates (85% statements, 75% branches) are enforced in CI; their passing does not resolve mutation survivors or establish a safety claim. The 299 mutation survivors remain individually unresolved. The project status is `PASS_WITH_LIMITATIONS` as a research/simulation prototype; the technical release remains **BLOCKED** pending survivor triage and other open release gates.
+The timing values are deterministic simulation assumptions. They are not empirical flight or human-factors measurements. Python coverage gates (85% statements, 75% branches) are enforced in CI; their passing does not resolve mutation survivors or establish a safety claim. A focused follow-up killed 20 of the original 299 survivors; the other 279 were not individually analyzed, and the full campaign was not rerun. The project status is `PASS_WITH_LIMITATIONS` as a research/simulation prototype; the technical release remains **BLOCKED** pending survivor triage and other open release gates.
 
 ## Metrics
 
@@ -93,6 +93,8 @@ The central configuration is in `config.json`. The current configuration request
 `scripts/reproduce.jl` regenerates the report. `test/runtests.jl` contains unit, integration, and regression checks. `test/fuzz.jl` checks deterministic properties over 1,000 generated cases per property loop. `examples/` contains additional configurations.
 
 `STATISTICAL_HARDENING.md`, `MODEL_HARDENING.md`, `TEST_HARDENING.md`, `ROBUSTNESS.md`, `REPRODUCIBILITY.md`, `ADVERSARIAL_AUDIT.md`, `DECISIONS.md`, and `GLOSSARY.md` document methodology, assumptions, limits, and metrics.
+
+The [20-case mutation triage](MUTATION_SURVIVOR_ANALYSIS_2026-12-17.md) and [remaining release-gate plan](RELEASE_GATE_REMEDIATION_PLAN_2026-12-17.md) record the current follow-up. The [commercial-offering page](COMMERCIAL_OFFERINGS.md) is an owner-supplied draft whose certification and service claims have not been independently verified.
 
 ## Reproducibility and provenance
 

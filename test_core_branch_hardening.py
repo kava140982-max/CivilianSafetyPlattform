@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from copy import deepcopy
 from unittest.mock import patch
 
@@ -26,8 +27,26 @@ from sweep_and_broadphase import (
 
 
 def test_pipeline_helpers_and_exact_timeout_boundary():
-    assert _safe_review("reason", key=3).reasons == ["reason", "key=3"]
-    assert _fail_closed("bad", key=4).reasons == ["bad", "key=4"]
+    review = _safe_review("reason", key=3)
+    failed_closed = _fail_closed("bad", key=4)
+    assert review.reasons == ["reason", "key=3"]
+    assert failed_closed.reasons == ["bad", "key=4"]
+    for decision, expected_state in (
+        (review, DecisionState.REVIEW),
+        (failed_closed, DecisionState.FAIL_CLOSED),
+    ):
+        assert decision.state is expected_state
+        assert decision.human_review_required is True
+        assert decision.actuator_command is None
+        assert decision.checked_pairs == 0
+        assert decision.solver_unknown_pairs == 0
+        assert decision.model_invalid_objects == []
+        assert decision.proof_records == []
+        serialized = json.loads(decision.to_json())
+        assert serialized["checked_pairs"] == 0
+        assert serialized["solver_unknown_pairs"] == 0
+        assert serialized["model_invalid_objects"] == []
+        assert serialized["proof_records"] == []
     p, v, cov, previous, bounds = demo_inputs(1)
     assert p.shape == v.shape == previous.shape == (1, 2)
     assert cov.shape == (1, 2, 2)
@@ -45,6 +64,7 @@ def test_pipeline_rejects_coercion_and_reachability_and_solver_failures_closed()
     malformed = run_pipeline(object(), v, cov, previous, np.array([0.0]), bounds, 0.1)
     assert malformed.state is DecisionState.FAIL_CLOSED
     assert malformed.reasons[0] == "INPUT_NORMALIZATION_ERROR"
+    assert malformed.reasons[1] == "error=TypeError"
 
     with patch("production_pipeline.batch_reachability", side_effect=MemoryError("synthetic")):
         failed = run_pipeline(p, v, cov, previous, np.array([0.0]), bounds, 0.1)
@@ -58,6 +78,33 @@ def test_pipeline_rejects_coercion_and_reachability_and_solver_failures_closed()
     assert review.proof_records[0]["error"] == "RuntimeError"
     assert review.solver_unknown_pairs == review.checked_pairs
     assert review.actuator_command is None
+
+
+@pytest.mark.parametrize("field", ["positions", "velocities", "covariances"])
+def test_pipeline_numeric_arrays_are_normalized_at_the_input_boundary(field):
+    p, v, cov, previous, bounds = demo_inputs(2)
+    if field == "positions":
+        p = np.array([["not-a-number", "0"], ["1", "2"]], dtype=object)
+    elif field == "velocities":
+        v = np.array([["not-a-number", "0"], ["0", "0"]], dtype=object)
+    else:
+        cov = cov.astype(object)
+        cov[0, 0, 0] = "not-a-number"
+
+    result = run_pipeline(p, v, cov, previous, np.array([0.0]), bounds, 0.1)
+    assert result.state is DecisionState.FAIL_CLOSED
+    assert result.human_review_required is True
+    assert result.actuator_command is None
+    assert result.reasons == ["INPUT_NORMALIZATION_ERROR", "error=ValueError"]
+
+
+def test_pipeline_scalar_positions_fail_during_input_normalization():
+    _, v, cov, previous, bounds = demo_inputs(2)
+    result = run_pipeline(np.array(1.0), v, cov, previous, np.array([0.0]), bounds, 0.1)
+    assert result.state is DecisionState.FAIL_CLOSED
+    assert result.human_review_required is True
+    assert result.actuator_command is None
+    assert result.reasons == ["INPUT_NORMALIZATION_ERROR", "error=TypeError"]
 
 
 def test_pipeline_validates_solver_results_and_cancels_on_first_collision():
