@@ -121,7 +121,7 @@
     },
     {
       "name": "phase2_security.py",
-      "sha256": "e393714123699841a241ff1719aa4709fbcc11ac8d3dfb9d06db3bb62fed2b80",
+      "sha256": "babd80e78d5397f1022881040e5ef270affb4e7ae37ab604b4fa8bd7441c0efe",
       "type": "file"
     },
     {
@@ -182,11 +182,6 @@
     {
       "name": "realtime_reachability.py",
       "sha256": "8b0c1885f1e5dd144d62cdb7dcb0f56ccafd71a8d701e74cd693e502a7137b0a",
-      "type": "file"
-    },
-    {
-      "name": "report.json",
-      "sha256": "c056c15767aee83b64023fc14405756b0eae314a1cf0cabbf40870df9a2873f3",
       "type": "file"
     },
     {
@@ -296,7 +291,7 @@
     },
     {
       "name": "test_release_checks.py",
-      "sha256": "a64ca5d1a79b4b2f7ce2693175498beb14d262b401ec5c107dbd13804c0098f7",
+      "sha256": "1ec39d9fb63f4b1d2a5a1dbd3310ea150e9f1ecd87330a1265bf822797a1638d",
       "type": "file"
     },
     {

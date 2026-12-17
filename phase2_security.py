@@ -129,7 +129,10 @@ def build_sbom(root: str | Path, requirements_file: str | Path = "requirements-p
         if not path.is_file() or path.suffix.lower() not in tracked_suffixes:
             continue
         relative_name = path.relative_to(root_path).as_posix()
-        if relative_name in {"sbom_phase2.json", "release_manifest.json", "coverage.json"}:
+        if relative_name in {
+            "sbom_phase2.json", "release_manifest.json", "coverage.json",
+            "report.json", "report-first.json",
+        }:
             continue
         source_files.append({"type": "file", "name": relative_name, "sha256": sha256_file(path)})
     return {

@@ -52,3 +52,14 @@ def test_sbom_excludes_ephemeral_venv(tmp_path):
     (tmp_path / ".venv" / "noise.py").write_text("not a project dependency")
     inventory = build_sbom(tmp_path)
     assert all(".venv/" not in item["name"] for item in inventory["source_artifacts"])
+
+
+def test_sbom_excludes_generated_report_replay_artifacts(tmp_path):
+    (tmp_path / "report.json").write_text('{"run": 1}')
+    (tmp_path / "report-first.json").write_text('{"run": 1}')
+    (tmp_path / "stable.json").write_text('{"stable": true}')
+    inventory = build_sbom(tmp_path)
+    names = {item["name"] for item in inventory["source_artifacts"]}
+    assert "report.json" not in names
+    assert "report-first.json" not in names
+    assert "stable.json" in names
