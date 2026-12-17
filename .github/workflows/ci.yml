@@ -35,7 +35,7 @@ jobs:
         run: mutmut run --max-children 2
       - name: Export mutation survivors for triage
         if: always()
-        run: mutmut results > mutation-results.txt || true
+        run: mutmut results > mutation-results.txt
       - name: Build current commit-bound mutation triage inventory
         run: python scripts/build_current_mutation_triage.py
       - name: Export bounded mutation diffs for triage
@@ -77,7 +77,6 @@ jobs:
             mutation-results.txt
             MUTATION_TRIAGE_CURRENT.json
             mutation-diffs.jsonl
-            MUTATION_TRIAGE_CURRENT.json
             report.json
             sbom_phase2.json
 
