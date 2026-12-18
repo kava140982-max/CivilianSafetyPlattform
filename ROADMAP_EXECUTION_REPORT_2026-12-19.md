@@ -16,16 +16,20 @@ Der lokal ausführbare Release-/Provenienz-Teil des Fahrplans sowie M2 bis M5 de
 - M4: Fail-Closed-Qualitätsgate für Freshness, Confidence, Quellenzuverlässigkeit, fehlende Flächen und Bewölkung ergänzt (`implemented`).
 - M5: Read-only-Adapter-SDK mit lokalem Fixture-Adapter, STAC-Metadatenadapter, CLI, Dokumentation und blockierendem CI-Test ergänzt (`implemented`; keine Live-Daten und keine operativen Aktionen).
 - M5-Hardwarepfad: transportneutrale M5Stack-GO-NDJSON-Brücke mit Sequenz-/Wertevalidierung, lokalem Replay und Geo-Observation-Konvertierung ergänzt (`implemented`; konkrete Firmware-/Sensor-Kalibrierung bleibt hardwareabhängig).
-- Lokaler metadata-only Open-Data-Katalog für Sentinel-1/2, NASA FIRMS, Copernicus DEM/EMS und OpenStreetMap ergänzt (`planned` für spätere eingefrorene Fixtures; noch keine Daten heruntergeladen).
+- Lokaler metadata-only Open-Data-Katalog für Sentinel-1/2, NASA FIRMS, Copernicus DEM/EMS und OpenStreetMap ergänzt (`implemented` als Katalog; noch keine Live-Daten heruntergeladen).
+- Content-addressed Offline-Cache mit SHA-256, Atomic-Write, Hash-/Größenprüfung, Path-Traversal-Schutz, Staleness-Gate und deterministischer CLI-Verifikation ergänzt (`implemented`; nur lokale Fixtures).
+- Cache-Manifest-Schema, Quellenledger, synthetische Geo-/STAC-Fixtures und blockierender CI-Test ergänzt; Lizenz-/Attributionshinweise bleiben im Manifest sichtbar.
 
 ## Nachweise
 
 | Prüfung | Ergebnis |
 |---|---:|
-| Vollständige Python-Suite | 468 bestanden, 2 Subtests bestanden |
+| Vollständige Python-Suite | 473 bestanden, 2 Subtests bestanden |
 | M5Stack-/Geo-Regressionen | 14 gezielte Tests bestanden |
+| Offline-Cache-Regressionen | 5 gezielte Tests bestanden |
 | Release-Check-Regressionen | 10 bestanden |
 | Report-/SBOM-/Schema-Check | bestanden; Integritäts-/Formatprüfung בלבד |
+| Cache-CLI-Verifikation | `PASS` für beide lokalen Fixtures |
 | Julia-Test/Fuzz/Replay | `not_executed` in dieser Arbeitsumgebung |
 | GitHub-Actions-Remote-Lauf | `not_executed` |
 | Unabhängige fachliche, Safety-, Datenschutz- und Lizenzprüfung | `not_executed` |
@@ -42,4 +46,4 @@ Diese Punkte wurden nicht als erledigt markiert, weil sie in der aktuellen Arbei
 
 ## Externe Aktion
 
-Die M2-M5-Erweiterung ist lokal vorbereitet und noch nicht in GitHub veröffentlicht. Vor ihrem Push ist der exakte Diff einschließlich CI-, SBOM- und Manifeständerungen zu prüfen und freizugeben.
+Die M2-M5- und Cache-Erweiterung ist lokal vorbereitet und noch nicht in GitHub veröffentlicht. Vor ihrem Push ist der exakte Diff einschließlich CI-, SBOM- und Manifeständerungen zu prüfen und für den konkreten Commit freizugeben.

@@ -1,5 +1,12 @@
 # Changelog
 
+## Offline content-addressed cache (2026-12-19)
+
+- Offline-only Cache-Schicht mit SHA-256-Content-Addressing, Atomic-Write, Hash-/Größenprüfung und fail-closed Pfadschutz ergänzt.
+- Versioniertes Cache-Manifest mit Quelle, Lizenz/Attribution, Evidenzklasse, Zeitstempel und lokaler Replay-/Staleness-Prüfung ergänzt.
+- Kleine synthetische Geo-/STAC-Fixtures, Quellenledger, CLI, Schema-Gate und blockierende Cache-Regressionen ergänzt; es werden keine Live-Daten geladen.
+- Lokaler Nachweis: 473 Python-Tests und 2 Subtests bestanden, Release-Check, Kompilierung und Diff-Prüfung bestanden.
+
 ## M5Stack GO local telemetry bridge and data catalog (2026-12-19)
 
 - NDJSON-Protokoll, Sequenzprüfung, Offline-Replay und Geo-Observation-Konvertierung für einen M5Stack-GO-Knoten ergänzt.

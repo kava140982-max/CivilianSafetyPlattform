@@ -165,6 +165,11 @@
       "type": "file"
     },
     {
+      "name": "data_catalog/cache_fixture_manifest.json",
+      "sha256": "f19b697b6c5824047ea191b562355b052456e496a5cacbd7c21aae9086781164",
+      "type": "file"
+    },
+    {
       "name": "data_catalog/open_data_catalog.json",
       "sha256": "807a23252714d9b22755e23e7dc895d8ba9703394d01a72ff839804a27a8d75c",
       "type": "file"
@@ -265,6 +270,11 @@
       "type": "file"
     },
     {
+      "name": "offline_cache.py",
+      "sha256": "304b9a9fad529ea1ebe48a0e34edd4e0336208c5185f74ea43fad5444c1bea18",
+      "type": "file"
+    },
+    {
       "name": "phase0_status.json",
       "sha256": "707b9e3258dbcf80096940a3be334400117af8778bc05c17dfbf9c5c8ada9a2e",
       "type": "file"
@@ -331,7 +341,7 @@
     },
     {
       "name": "pyproject.toml",
-      "sha256": "0e395c23218d1b1a25db63ed1fd80e1913b7f5e34a4c0b64d1f9fd049bb2954e",
+      "sha256": "184dd3a70e67bd06fccc794ccb6f9bdc8d7c18c5a8c3fe413862a1d2aadfae30",
       "type": "file"
     },
     {
@@ -377,6 +387,11 @@
     {
       "name": "schemas/civilian-assurance-module-manifest-1.0.schema.json",
       "sha256": "6b1ab5e9d8bb9e7574910ad62bc5ebba45adeb2d74586add3790f0c0e0261d01",
+      "type": "file"
+    },
+    {
+      "name": "schemas/civilian-safety-cache-manifest-1.0.schema.json",
+      "sha256": "a05bab89788a514009f3ba43e86d78b3d255fd106560b602c713fdb01e6567c9",
       "type": "file"
     },
     {
@@ -490,13 +505,18 @@
       "type": "file"
     },
     {
+      "name": "scripts/offline_cache.py",
+      "sha256": "a304e64c99814d2e973dd3d87aba656e9987bb596e6e13cbda5263057529d6ae",
+      "type": "file"
+    },
+    {
       "name": "scripts/python_trace.py",
       "sha256": "f316860ebf15c302df71fffcb608404fd2ee6dce1e08d0022e3ecafe94010286",
       "type": "file"
     },
     {
       "name": "scripts/release_checks.py",
-      "sha256": "5380926c6cf0a3b08ae36b809b02314a221f5747a36bd8a9214194635fb882f7",
+      "sha256": "9723a6556c47d9e4d346e3aaa1de0e5f9ccb50a329b871838f3147e8b023ef3d",
       "type": "file"
     },
     {
@@ -592,6 +612,11 @@
     {
       "name": "test_mutation_regressions.py",
       "sha256": "2132803621c0a3a6fe4d00995c1e39c3ebc5b0b58fff63bde0466d7aded13227",
+      "type": "file"
+    },
+    {
+      "name": "test_offline_cache.py",
+      "sha256": "8c2b6d3c5d34458572f272d460b52cfd25b8d73a54ed7dce3259d9b169fd95a8",
       "type": "file"
     },
     {

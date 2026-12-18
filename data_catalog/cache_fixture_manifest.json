@@ -1,0 +1,32 @@
+{
+  "cache_id": "offline-fixtures-2026-12-19",
+  "created_at": "2026-12-19T00:45:00Z",
+  "entries": [
+    {
+      "acquired_at": "2026-12-19T00:45:00Z",
+      "asset_id": "geo-observations-fixture",
+      "bytes": 4709,
+      "dataset_id": "civilian-safety-synthetic-observations",
+      "evidence_class": "simulated",
+      "license": "CC0-1.0 synthetic fixture",
+      "media_type": "application/json",
+      "relative_path": "examples/geo_observations.json",
+      "sha256": "ba25ef3c9817009bcd63d28512455082747add062c035839e396b0bbddaa0d0b",
+      "source_uri": "fixture://civilian-safety/geo-observations"
+    },
+    {
+      "acquired_at": "2026-12-19T00:45:00Z",
+      "asset_id": "stac-item-fixture",
+      "bytes": 429,
+      "dataset_id": "civilian-safety-synthetic-stac",
+      "evidence_class": "simulated",
+      "license": "CC0-1.0 synthetic fixture",
+      "media_type": "application/geo+json",
+      "relative_path": "examples/stac_item_fixture.json",
+      "sha256": "55aa48fc548e7039c3e4502cb64d7eb87d608d836420d4ef277d0f0298da70ba",
+      "source_uri": "fixture://civilian-safety/stac-item"
+    }
+  ],
+  "root": "repository",
+  "schema": "civilian-safety-cache-manifest/1.0"
+}
