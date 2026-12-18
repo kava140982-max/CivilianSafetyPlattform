@@ -305,6 +305,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/cross_engine_trace_parity.py",
+      "sha256": "b051c7b076f62ae55c53ded657a1c6e93950902cb83f1d20cdb4c918799e6468",
+      "type": "file"
+    },
+    {
       "name": "scripts/cross_replay_contract.py",
       "sha256": "11dda843a451876f93d5bcdd8c0019952b6bd92219f897e1f6b159f329c9ce83",
       "type": "file"

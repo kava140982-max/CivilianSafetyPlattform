@@ -120,6 +120,13 @@ jobs:
           }
           Path("julia-trace-provenance.json").write_text(json.dumps(provenance, sort_keys=True, indent=2) + "\n")
           PY
+      - name: Run multi-scenario multi-seed Python/Julia parity gate
+        shell: bash
+        run: |
+          python scripts/cross_engine_trace_parity.py \
+            --julia julia \
+            --seeds 1 2 3 \
+            --output cross-engine-parity.json
       - name: Run deterministic fuzz suite
         shell: bash
         run: set -o pipefail; julia --startup-file=no --project=. test/fuzz.jl 2>&1 | tee julia-fuzz.log
@@ -147,6 +154,7 @@ jobs:
             python-trace.json
             julia-python-deviation.json
             julia-trace-provenance.json
+            cross-engine-parity.json
             report.json
             sbom_phase2.json
             cross_replay.json

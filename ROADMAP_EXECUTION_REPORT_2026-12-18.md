@@ -1,5 +1,11 @@
 # Fahrplan-Ausführung – 18. Dezember 2026
 
+## Nachtrag nach Paritäts- und Lasttestabschluss
+
+Der Commit `0c6ee06` behebt die Kommunikations- und Julia-Risikoabweichungen. Die Python-/Julia-Traces sind für das kanonische und das minimierte Szenario feldgleich. Lokal bestanden 342 Python-Tests, 28 Julia-Plattformtests, 11 Julia-Trace-Tests, 2 deterministische Paritätsvektortests und 6.000 Fuzzfälle. Der Worker-Stresstest mit 1, 2 und 4 persistenten Julia-Workern erreichte auf der 6-CPU-/11-GiB-Umgebung 1.632, 3.360 und 6.436 Requests/s bei ungefähr 373, 746 und 1.469 MiB Peak-RSS.
+
+Der nächste Nachweis ist ein CI-Multi-Szenario-/Multi-Seed-Gate; Backpressure-/Dauerlastprofil, Allokationsprofil und unabhängige Bewertung bleiben offen.
+
 ## Ergebnis
 
 Julia 1.10.10 ist in der Arbeitsumgebung installiert. Der Julia-Trace-Adapter ist implementiert und erzeugt das Format `civilian-safety-trace/1.0`. Der Adapter wurde doppelt ausgeführt; seine Ausgaben waren byteidentisch. Der Python-Validator akzeptiert beide Traces.

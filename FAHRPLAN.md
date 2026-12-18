@@ -1,5 +1,11 @@
 # Technischer Fahrplan nach der Härtung
 
+## Aktualisierter Stand – 18.12.2026
+
+Die zuvor offenen Julia-/Trace-Gates wurden im Commit `0c6ee06` lokal geschlossen: Python und Julia liefern für die geprüften kanonischen und minimierten Szenarien feldgleiche normalisierte Traces. Die Kommunikationssemantik verwendet einen gemeinsamen deterministischen Zufallsstrom; ausgefallene Agenten werden in beiden Risikoauswertungen identisch ausgeschlossen. Die lokale Verifikation umfasst 342 Python-Tests, Julia-Plattform-/Trace-Tests, 6.000 Fuzzfälle und Worker-Lasttests mit 1, 2 und 4 persistenten Julia-Workern.
+
+Das nächste Gate ist die reproduzierbare CI-Ausführung der Multi-Szenario-/Multi-Seed-Paritätsmatrix. Die technische Gesamtfreigabe bleibt bis zum Remote-CI-Nachweis, Backpressure-/Dauerlastprofilen und unabhängigen Reviews `BLOCKED`.
+
 ## Ausführungsstand 17.12.2026
 
 Teilweise ausgeführt; technische Gesamtfreigabe bleibt `BLOCKED`. Python-Core-Abnahme läuft als separater CI-Job ohne Julia. Die vollständige Python-Suite besteht mit 109 Tests und zwei Subtests, darunter 30.000 deterministische Hypothesis-Beispiele. Coverage: 92,1 % Statements und 77,9 % Branches; beide Ziele sind erreicht und als CI-Schwellenwerte verankert. Der frische Mutmut-Lauf tötete 637 von 936 Mutanten; 299 Survivors verbleiben und sind noch nicht einzeln triagiert. Julia, Git-Metadaten, Julia-Tests/Fuzzing und Report-Doppelreplay waren in der Arbeitsumgebung nicht verfügbar. Julia-Abnahme, P3.2/P3.3 und externe Betriebs-/Behördengates bleiben offen. Einzelheiten: `AUSFUEHRUNGSBERICHT.md` und `PYTHON_CORE_ACCEPTANCE.md`.

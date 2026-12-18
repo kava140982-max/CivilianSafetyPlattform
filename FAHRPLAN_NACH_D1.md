@@ -5,6 +5,10 @@
 **Ziel:** geprüfter, reproduzierbarer Offline-Forschungsbenchmark
 **Technische Gesamtfreigabe:** bleibt bis zum Abschluss der Gates `BLOCKED`
 
+## Aktualisierter Stand – 18.12.2026
+
+D2/D3-Kommunikations- und Trace-Parität ist lokal für das kanonische und das minimierte Szenario erreicht und im Commit `0c6ee06` veröffentlicht. Der nächste Schritt ist ein CI-Gate über mehrere Szenarien und Seeds; verbleibende F-/G-Gates (Backpressure, Speicherprofil, Mutationstiefe und unabhängige Bewertung) bleiben offen.
+
 ## Leitentscheidung
 
 Die nächste Arbeit dient der Vergleichbarkeit der Forschungsmodelle. Eine Freigabe für reale Flug-, Überwachungs-, Alarmierungs-, Evakuierungs- oder KRITIS-Nutzung ist nicht Bestandteil dieses Fahrplans.
