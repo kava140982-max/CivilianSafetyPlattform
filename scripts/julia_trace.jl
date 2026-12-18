@@ -90,11 +90,12 @@ function run_trace(scenario)
     crowd=T.CrowdZone(v(crowd0["center"]),Float64(crowd0["radius"]),Float64(get(crowd0,"density",1.0)))
     nofly=T.NoFlyZone[T.NoFlyZone(v(z["center"]),Float64(z["radius"]),Float64(get(z,"altitude_min",0.0)),Float64(get(z,"altitude_max",0.0))) for z in init["no_fly_zones"]]
     world=T.World(Float64(tm["start_s"]),Float64(tm["dt_s"]),agents,T.AerialObject(v(o["position"]),v(o["velocity"]),Float64(o["radius"]),Bool(o["monitored"])),crowd,nofly,T.SafeZone[],0,0.0)
-    model=C.CommsModel(Float64(comm["packet_loss"]),Float64(comm["latency_min_s"]),Float64(comm["latency_max_s"]),Int(scenario["seed"]))
+    model=C.CommsModel(Float64(comm["packet_loss"]),Float64(comm["latency_min_s"]),Float64(comm["latency_max_s"]),Int(scenario["seed"]); deterministic_trace=true)
     horizon=Float64(tm["horizon_s"]); params=get(scenario,"parameters",Dict())
     minsep=Float64(get(params,"minimum_agent_separation_m",18.0)); safe=Float64(get(params,"safe_distance_m",35.0))
     events=scenario["failure_events"]; ei=1; steps=Any[]; sent_total=0; delivered_total=0; dropped_total=0; blocks=0; brakes=0; n=0
     while world.time < horizon - 1e-9
+        C.set_round!(model,n)
         while ei <= length(events) && Float64(events[ei]["time_s"]) <= world.time + 1e-9
             e=events[ei]; a=only(filter(x->x.id==Int(e["agent_id"]),world.agents)); a.status=T.FAILED; a.failure_time=world.time; ei+=1
         end

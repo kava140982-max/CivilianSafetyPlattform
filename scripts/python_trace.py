@@ -233,6 +233,7 @@ def run_trace(scenario: Mapping[str, Any]) -> dict[str, Any]:
         communication["latency_min_s"],
         communication["latency_max_s"],
         scenario["seed"],
+        deterministic_trace=True,
     )
     horizon = scenario["time"]["horizon_s"]
     minimum_separation = float(scenario.get("parameters", {}).get("minimum_agent_separation_m", 18.0))
@@ -244,6 +245,7 @@ def run_trace(scenario: Mapping[str, Any]) -> dict[str, Any]:
     blocks_total = brakes_total = 0
     step_number = 0
     while world.time < horizon - 1e-9:
+        comms.set_round(step_number)
         while event_index < len(events) and events[event_index]["time_s"] <= world.time + 1e-9:
             event = events[event_index]
             target = next(agent for agent in world.agents if agent.agent_id == event["agent_id"])

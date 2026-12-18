@@ -5,7 +5,8 @@ export evaluate_safety, compute_risk
 
 function compute_risk(w::World)
     object_risk = predicted_risk(w.object,w.crowd,3.0)
-    drone_risk = isempty(w.agents) ? 0.0 : maximum(crowd_risk(a.position,w.crowd) for a in w.agents)
+    active = [a for a in w.agents if a.status != SafeTypes.FAILED]
+    drone_risk = isempty(active) ? 0.0 : maximum(crowd_risk(a.position,w.crowd) for a in active)
     clamp(max(object_risk,drone_risk),0.0,1.0)
 end
 

@@ -109,18 +109,43 @@ class Metrics:
 
 
 class CommsModel:
-    def __init__(self, packet_loss: float, latency_min: float, latency_max: float, seed: int):
+    def __init__(self, packet_loss: float, latency_min: float, latency_max: float, seed: int,
+                 deterministic_trace: bool = False):
         self.packet_loss = packet_loss
         self.latency_min = latency_min
         self.latency_max = latency_max
         self.queue: List[Message] = []
         self.rng = random.Random(seed)
+        self.seed = seed
+        self.deterministic_trace = deterministic_trace
+        self.round_index = 0
+
+    def set_round(self, round_index: int) -> None:
+        self.round_index = round_index
+
+    def _trace_uniform(self, sender: int, receiver: int, draw: int) -> float:
+        """Return the shared Python/Julia trace PRNG value in [0, 1)."""
+        mask = (1 << 64) - 1
+        value = self.seed & mask
+        for component in (self.round_index, sender, receiver, draw):
+            value = (value ^ ((component & mask) * 0x9E3779B97F4A7C15)) & mask
+            value = (value + 0x9E3779B97F4A7C15) & mask
+            value = ((value ^ (value >> 30)) * 0xBF58476D1CE4E5B9) & mask
+            value = ((value ^ (value >> 27)) * 0x94D049BB133111EB) & mask
+            value ^= value >> 31
+        return (value & mask) / float(1 << 64)
 
     def enqueue_observation(self, world: World, sender: int) -> None:
         for receiver in self.active_ids(world):
-            if receiver == sender or self.rng.random() < self.packet_loss:
+            if receiver == sender:
                 continue
-            latency = self.rng.uniform(self.latency_min, self.latency_max)
+            loss_draw = (self._trace_uniform(sender, receiver, 0)
+                         if self.deterministic_trace else self.rng.random())
+            if loss_draw < self.packet_loss:
+                continue
+            latency_draw = (self._trace_uniform(sender, receiver, 1)
+                            if self.deterministic_trace else self.rng.random())
+            latency = self.latency_min + latency_draw * (self.latency_max - self.latency_min)
             self.queue.append(Message(sender, receiver, world.time,
                                       world.time + latency, "observation",
                                       world.aerial_object.position))

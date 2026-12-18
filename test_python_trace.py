@@ -7,6 +7,7 @@ import pytest
 
 from scripts.python_trace import load_scenario, run_trace, validate_scenario
 from scripts.trace_contract import validate_trace
+from safety_benchmark import CommsModel
 
 
 ROOT = Path(__file__).parent
@@ -36,6 +37,13 @@ def test_trace_communication_counters_remain_consistent() -> None:
         assert counters["delivered"] + counters["dropped"] <= counters["sent"]
         assert counters["pending"] >= 0
     assert trace["steps"][-1]["failed_agents"] == [3]
+
+
+def test_trace_communication_draws_are_stable_for_python_julia_replay() -> None:
+    model = CommsModel(0.2, 0.01, 0.2, 1, deterministic_trace=True)
+    model.set_round(0)
+    assert model._trace_uniform(1, 2, 0) == pytest.approx(0.29119026848507173, abs=1e-15)
+    assert model._trace_uniform(1, 2, 1) == pytest.approx(0.24042076856692846, abs=1e-15)
 
 
 @pytest.mark.parametrize(
