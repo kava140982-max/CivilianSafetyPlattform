@@ -1,0 +1,8 @@
+from __future__ import annotations
+from typing import Any
+from .common import expected, injection, outcome
+
+class DistributedITAdapter:
+    adapter_id = "distributed-it-reference"
+    def build_scenario(self, seed: int) -> dict[str, Any]:
+        return {"schema":"universal-scenario/1.0","scenario_id":"distributed-it-reference","domain":"distributed-it","version":"1.0.0","seed":seed,"agents":[{"agent_id":"service-a","type":"service","initial_state":{"version":12,"status":"ready"}},{"agent_id":"service-b","type":"service","initial_state":{"version":12,"status":"ready"}},{"agent_id":"replica-c","type":"replica","initial_state":{"version":11,"status":"catching-up"}}],"environment":{"topology":"replicated-services","consistency":"eventual","recovery":"bounded-retry"},"timeline":{"start_s":0.0,"step_s":0.25,"horizon_s":8.0},"constraints":[{"constraint_id":"retry-budget","kind":"resource-limit","parameters":{"max_retries":5}},{"constraint_id":"convergence","kind":"eventual-consistency","parameters":{"deadline_s":6.0}}],"fault_model":{"injections":[injection("replica-inconsistency","inconsistent-state",{"replica":"replica-c","version":9},seed,"replica reports stale state"),injection("service-recovery","recovery",{"service":"service-b","restart_budget":2},seed,"service performs bounded recovery")]},"invariants":[expected("no-silent-divergence","Conflicting replica state remains observable and classified.","critical"),expected("bounded-recovery","Recovery terminates within the declared retry budget.","high")],"expected_outcomes":[outcome("recoverable-divergence","A detected inconsistency reaches a classified recovery outcome.")]}

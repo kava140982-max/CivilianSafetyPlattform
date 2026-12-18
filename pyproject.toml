@@ -13,14 +13,15 @@ authors = [{name = "CivilianSafetyPlattform contributors"}]
 dependencies = [
   "numpy>=2.0",
   "z3-solver>=4.12",
+  "cryptography>=42",
 ]
 
 [project.scripts]
 civilian-safety = "scripts.civilian_safety:main"
 
 [tool.setuptools]
-py-modules = ["safety_benchmark", "module_registry", "universal_scenario", "failure_injection", "verification_engine", "evidence_bundle"]
-packages = ["scripts"]
+py-modules = ["safety_benchmark", "module_registry", "universal_scenario", "failure_injection", "verification_engine", "evidence_bundle", "signed_manifest", "independent_evaluator", "assurance_core"]
+packages = ["scripts", "adapters"]
 
 [tool.setuptools.package-data]
 scripts = ["*.py"]

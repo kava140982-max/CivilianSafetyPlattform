@@ -1,0 +1,10 @@
+{
+  "schema": "civilian-assurance-module-manifest/1.0",
+  "module_id": "distributed-it-reference",
+  "version": "1.0.0",
+  "domain": "distributed-it",
+  "capabilities": ["scenario-generation", "failure-injection"],
+  "entrypoint": "adapters.distributed_it:DistributedITAdapter",
+  "input_contract": {"schema": "universal-scenario-request/1.0.0", "version": "1.0.0"},
+  "output_contract": {"schema": "universal-scenario/1.0", "version": "1.0.0"}
+}

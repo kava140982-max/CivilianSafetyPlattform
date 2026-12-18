@@ -31,6 +31,14 @@ jobs:
         run: python -m pytest -q test_module_registry.py
       - name: Validate universal scenarios, failure injections and evidence
         run: python -m pytest -q test_universal_assurance.py
+      - name: Run Sprint 5 cross-domain assurance gate
+        run: python -m pytest -q test_cross_domain_assurance.py
+      - name: Run Sprint 4 adversarial assurance and independent evaluation
+        run: python -m pytest -q test_sprint4_adversarial.py
+      - name: Run independent evaluator process gate
+        run: |
+          printf '%s\n' '{"schema":"evidence-bundle/1.0","run_id":"ci-run-1","created_at":"ci","artifacts":[],"verification_results":[]}' \
+            | python independent_evaluator.py && exit 1 || test $? -eq 1
       - name: Check report and SBOM integrity
         run: python scripts/release_checks.py
       - name: Run Python Core regression and 30,000 generated property examples

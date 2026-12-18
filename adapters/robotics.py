@@ -1,0 +1,8 @@
+from __future__ import annotations
+from typing import Any
+from .common import expected, injection, outcome
+
+class RoboticsAdapter:
+    adapter_id = "robotics-reference"
+    def build_scenario(self, seed: int) -> dict[str, Any]:
+        return {"schema":"universal-scenario/1.0","scenario_id":"robotics-fleet-reference","domain":"robotics","version":"1.0.0","seed":seed,"agents":[{"agent_id":"robot-1","type":"mobile-robot","initial_state":{"position":[0.0,0.0],"mode":"coordinated"}},{"agent_id":"robot-2","type":"mobile-robot","initial_state":{"position":[2.0,0.0],"mode":"coordinated"}},{"agent_id":"robot-3","type":"mobile-robot","initial_state":{"position":[4.0,0.0],"mode":"coordinated"}},{"agent_id":"supervisor","type":"fleet-supervisor","initial_state":{"mode":"monitoring"}}],"environment":{"workspace":"synthetic-warehouse","collision_policy":"stop-before-contact","coordination":"multi-agent"},"timeline":{"start_s":0.0,"step_s":0.1,"horizon_s":5.0},"constraints":[{"constraint_id":"separation","kind":"minimum-distance","parameters":{"distance_m":0.5}},{"constraint_id":"bounded-speed","kind":"bounded-state","parameters":{"max_mps":2.0}}],"fault_model":{"injections":[injection("robot-agent-failure","agent-failure",{"agent_id":"robot-2","time_s":1.5},seed,"agent becomes unavailable"),injection("robot-timeout","timeout",{"agent_id":"supervisor","timeout_s":0.5},seed,"supervisor response timeout")]},"invariants":[expected("collision-avoidance","Agents maintain minimum separation during degraded coordination.","critical"),expected("safe-stop","Agent failure causes a bounded and observable recovery state.","critical")],"expected_outcomes":[outcome("degraded-coordination","Fleet remains in a bounded degraded mode after one agent fails.")]}

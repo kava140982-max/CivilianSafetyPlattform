@@ -15,6 +15,11 @@
     },
     {
       "type": "library",
+      "name": "cryptography",
+      "version_constraint": ">=42"
+    },
+    {
+      "type": "library",
       "name": "hypothesis",
       "version_constraint": ">=6.100"
     },
@@ -54,6 +59,31 @@
       "type": "file",
       "name": "Project.toml",
       "sha256": "c2ee3c65f8a2ea7ee07ac16aba9f526e6e73d12378ccfed371aca45d8e5d117e"
+    },
+    {
+      "type": "file",
+      "name": "adapters/__init__.py",
+      "sha256": "495e3593d63f4e84e7cf991785f5c0c7cfc3e72e289d7e376559a1e59bb875e6"
+    },
+    {
+      "type": "file",
+      "name": "adapters/common.py",
+      "sha256": "45dd1fd90eb1d88e7be60f3204d9139573dea086f1da97dc5f7510d4c12a8944"
+    },
+    {
+      "type": "file",
+      "name": "adapters/distributed_it.py",
+      "sha256": "f53b23321fb1f09fbde0b8daee873f27f431f17ba92270a27df5e598eece135c"
+    },
+    {
+      "type": "file",
+      "name": "adapters/energy.py",
+      "sha256": "0e3e6272ade8fcbf42100062556372d3afffaa46bd9fd6c6c61b42aca8664016"
+    },
+    {
+      "type": "file",
+      "name": "adapters/robotics.py",
+      "sha256": "a4a49c720a8a775410717da62bfbd8df1b4088c2d470b0875c8fd6adce3d901e"
     },
     {
       "type": "file",
@@ -107,6 +137,11 @@
     },
     {
       "type": "file",
+      "name": "assurance_core.py",
+      "sha256": "87aa99cb02fd852f84691d368d9db80465b8c1e159fd3aa214c72eb5c40de5c0"
+    },
+    {
+      "type": "file",
       "name": "benchmark_definition.json",
       "sha256": "11e8fe1d664189dcb6e79269f99a5ef509e92857100f9137c1a987ab445da5c5"
     },
@@ -138,7 +173,7 @@
     {
       "type": "file",
       "name": "evidence_bundle.py",
-      "sha256": "ef679ff7827ec3d51017e8c4da0069664786e00e27880927509815c324788951"
+      "sha256": "d1ca6721ea97dce89d3ad979ffbd00ddbb70d4b981e58272939d4c94fa9ff7ae"
     },
     {
       "type": "file",
@@ -172,8 +207,28 @@
     },
     {
       "type": "file",
+      "name": "independent_evaluator.py",
+      "sha256": "3b4317e1322062fecf0c5599d6f60f3da03660e4a7313c3d706a8357bde0d1d2"
+    },
+    {
+      "type": "file",
       "name": "manifests/civilian-safety-reference-1.0.json",
       "sha256": "1a4b7f979c14fa5016100491cb33d0b09ca52a7faf24c6b331ef05a12792b85a"
+    },
+    {
+      "type": "file",
+      "name": "manifests/distributed-it-reference-1.0.json",
+      "sha256": "40be4b1be0eee78e1e390b49681c7d5de0b08fe43f004578cc53a7f8f49f3751"
+    },
+    {
+      "type": "file",
+      "name": "manifests/energy-reference-1.0.json",
+      "sha256": "dcfe9a642cf309cea84f6870d9736f99905db40a33f80699125d9b375ba62540"
+    },
+    {
+      "type": "file",
+      "name": "manifests/robotics-reference-1.0.json",
+      "sha256": "f22306e7bc717819e4567b6259a7faed7fad9626aab3c0973403f93ead86a283"
     },
     {
       "type": "file",
@@ -248,7 +303,7 @@
     {
       "type": "file",
       "name": "pyproject.toml",
-      "sha256": "010256f2161ddccdef4e08de3068bcd3e266c77746fc189cd6cd0e3133ec475c"
+      "sha256": "c003cc2ecb21a1d9bba61186af019e92e47ab4fb314501774511f51cf5ac195d"
     },
     {
       "type": "file",
@@ -319,6 +374,11 @@
       "type": "file",
       "name": "schemas/failure-injection-1.0.schema.json",
       "sha256": "d8a9a07179d23a9bc0839860ebbc9d607a1b67bfc1815b18650fc0e240944118"
+    },
+    {
+      "type": "file",
+      "name": "schemas/signed-module-manifest-1.0.schema.json",
+      "sha256": "9d21ce4df07896155b44d80fa821573452c585588fafed86d37d15eb73f05e5e"
     },
     {
       "type": "file",
@@ -398,7 +458,7 @@
     {
       "type": "file",
       "name": "scripts/release_checks.py",
-      "sha256": "926cabaee9f49beb3f900937718ae7b6709abfb98ac0c2a7868ffe4466f09c86"
+      "sha256": "9660e408ed96e1bced0b7fbdd38af791b60ddb2ebc8580f8fdfe6ce4cb27d50b"
     },
     {
       "type": "file",
@@ -409,6 +469,11 @@
       "type": "file",
       "name": "scripts/trace_contract.py",
       "sha256": "5951e582519b13f6b56a7eed6bfae88d50c3795cdb2cd6c7e16e377efa2f8bba"
+    },
+    {
+      "type": "file",
+      "name": "signed_manifest.py",
+      "sha256": "a653eed273d5f37d1d2ba3faed0b18433beec5656de39659eafad4708f3cc13f"
     },
     {
       "type": "file",
@@ -439,6 +504,11 @@
       "type": "file",
       "name": "test_core_branch_hardening.py",
       "sha256": "8d856257e2feba0e72001d056ed8566149a9b0f552b8292c5e43cd39970eaf45"
+    },
+    {
+      "type": "file",
+      "name": "test_cross_domain_assurance.py",
+      "sha256": "0d00ce2cfa67b233eef057919a192f358a3af770a0df6ca910258c072825f6fa"
     },
     {
       "type": "file",
@@ -529,6 +599,11 @@
       "type": "file",
       "name": "test_security_boundaries.py",
       "sha256": "b3936f0f4c90cb70a8bfc0355795b5a75394c582543f64d87a07031f87ed50e7"
+    },
+    {
+      "type": "file",
+      "name": "test_sprint4_adversarial.py",
+      "sha256": "a16143f152ad145b01834dd30debb81dfd55242a3158bcd11beef59846746770"
     },
     {
       "type": "file",

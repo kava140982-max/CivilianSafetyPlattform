@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilian-safety.invalid/schemas/signed-module-manifest-1.0.schema.json",
+  "title": "Signed Module Manifest Envelope 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "manifest", "manifest_sha256", "key_id", "release_id", "signature"],
+  "properties": {
+    "schema": {"const": "signed-module-manifest/1.0"},
+    "manifest": {"type": "object", "required": ["schema", "module_id", "version", "domain", "capabilities", "entrypoint", "input_contract", "output_contract"]},
+    "manifest_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "key_id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$"},
+    "release_id": {"type": "string", "minLength": 1, "maxLength": 128},
+    "signature": {"type": "string", "minLength": 1}
+  }
+}

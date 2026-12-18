@@ -1,0 +1,10 @@
+{
+  "schema": "civilian-assurance-module-manifest/1.0",
+  "module_id": "energy-reference",
+  "version": "1.0.0",
+  "domain": "energy",
+  "capabilities": ["scenario-generation", "failure-injection"],
+  "entrypoint": "adapters.energy:EnergyAdapter",
+  "input_contract": {"schema": "universal-scenario-request/1.0.0", "version": "1.0.0"},
+  "output_contract": {"schema": "universal-scenario/1.0", "version": "1.0.0"}
+}

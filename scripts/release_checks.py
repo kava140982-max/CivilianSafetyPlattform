@@ -20,6 +20,7 @@ from phase2_security import build_sbom, canonical_json  # noqa: E402
 
 SCHEMA_FILES = {
     "civilian-assurance-module-manifest/1.0": ROOT / "schemas/civilian-assurance-module-manifest-1.0.schema.json",
+    "signed-module-manifest/1.0": ROOT / "schemas/signed-module-manifest-1.0.schema.json",
     "universal-scenario/1.0": ROOT / "schemas/universal-scenario-1.0.schema.json",
     "failure-injection/1.0": ROOT / "schemas/failure-injection-1.0.schema.json",
     "verification-result/1.0": ROOT / "schemas/verification-result-1.0.schema.json",
