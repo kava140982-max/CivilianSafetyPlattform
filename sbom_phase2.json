@@ -181,7 +181,7 @@
     },
     {
       "name": "pyproject.toml",
-      "sha256": "b869dfe0eb35a4c8eab2ac45030545b7eea6a304c9383e1b2f4d13f95cfd5bd3",
+      "sha256": "e42b12ed31577ff8ea0a890fcf6cda3435cdef2ca46a672029d09aaa7f0b0d59",
       "type": "file"
     },
     {
@@ -225,8 +225,28 @@
       "type": "file"
     },
     {
+      "name": "schemas/civilian-safety-deviation-1.0.schema.json",
+      "sha256": "afbd3148479971398db6647d4cdcb96b2dafdf9c273d4b572d68da7b452ec628",
+      "type": "file"
+    },
+    {
+      "name": "schemas/civilian-safety-report-1.0.schema.json",
+      "sha256": "f2d28213d201ef1b724b918701537b860831db51702e1abec51303c7a3486582",
+      "type": "file"
+    },
+    {
+      "name": "schemas/civilian-safety-trace-1.0.schema.json",
+      "sha256": "6027803de6be5b152de3e732502bb791cf2d0842f08aff691ee37122e218bee9",
+      "type": "file"
+    },
+    {
       "name": "scout_scenario_schema.json",
       "sha256": "fce881344832db0819a7d8d34634ecb423902215f37bd6757c29fb63d90fd081",
+      "type": "file"
+    },
+    {
+      "name": "scripts/__init__.py",
+      "sha256": "3dfcb9fdb1cd557bb4e880022c8351cbe181314aba939312ce8b571d86504b82",
       "type": "file"
     },
     {
@@ -241,7 +261,7 @@
     },
     {
       "name": "scripts/civilian_safety.py",
-      "sha256": "3de822a4ce72d4ea214030680aa0079b7e6adf2ef681467f17d481ad64b5603f",
+      "sha256": "1b9bbc5bb6a0eca4ab97b04016a4c7dd10b363d1c0e856091741cabf0658b292",
       "type": "file"
     },
     {
@@ -261,7 +281,7 @@
     },
     {
       "name": "scripts/release_checks.py",
-      "sha256": "ae779d68c81938cb72dfaa616f1a7ff96f0a265a8fb153daa7d6b515d6ed3d96",
+      "sha256": "649fb18d2e75d5cf207bf809b15fde4a31d6a693606e4e247f84fa92461323c8",
       "type": "file"
     },
     {
@@ -291,7 +311,7 @@
     },
     {
       "name": "test_cli.py",
-      "sha256": "7cd167968bb0c6ef840070d4f34e8ef74ca4f40d8837530bfce3af2d0d081f50",
+      "sha256": "91b31e082fe8ac1459eb050781c7f85d4ccc5109c5485de7bd989c1e7c1d283b",
       "type": "file"
     },
     {
@@ -366,7 +386,7 @@
     },
     {
       "name": "test_release_checks.py",
-      "sha256": "1ec39d9fb63f4b1d2a5a1dbd3310ea150e9f1ecd87330a1265bf822797a1638d",
+      "sha256": "e3234dcaabcd8a1512d42080d5e09d45ee6800af19b431cd5cb5e499996772d4",
       "type": "file"
     },
     {

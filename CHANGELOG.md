@@ -1,5 +1,11 @@
 # Changelog
 
+## E1 packaging and release gates (2026-12-18)
+
+- Installierbares Python-Paket mit `civilian-safety`-Entry-Point und reproduzierbaren Projektmetadaten ergänzt.
+- Öffentliche JSON-Schemas für Benchmark-, Trace- und D3-Abweichungsreports ergänzt.
+- HTML-Report um deterministische Metrikgrafik und optionale D3-Abweichungsübersicht erweitert; Release-Checks prüfen die veröffentlichten Schemas.
+
 ## D3 deviation classification (2026-12-18)
 
 - Versionierten Abweichungsreport-Vertrag `civilian-safety-deviation/1.0` ergänzt.

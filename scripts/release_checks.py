@@ -18,6 +18,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from phase2_security import build_sbom, canonical_json  # noqa: E402
 
+SCHEMA_FILES = {
+    "civilian-safety-report/1.0": ROOT / "schemas/civilian-safety-report-1.0.schema.json",
+    "civilian-safety-trace/1.0": ROOT / "schemas/civilian-safety-trace-1.0.schema.json",
+    "civilian-safety-deviation/1.0": ROOT / "schemas/civilian-safety-deviation-1.0.schema.json",
+}
+
 
 def _unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
     out: dict[str, Any] = {}
@@ -133,6 +139,26 @@ def validate_sbom(sbom_path: Path) -> list[str]:
     return []
 
 
+def validate_public_schemas() -> list[str]:
+    errors: list[str] = []
+    for schema_name, path in SCHEMA_FILES.items():
+        if not path.is_file():
+            errors.append(f"missing public JSON schema: {path.relative_to(ROOT)}")
+            continue
+        try:
+            schema = load_json(path)
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid public JSON schema {path.name}: {exc}")
+            continue
+        if schema.get("$schema") != "https://json-schema.org/draft/2020-12/schema":
+            errors.append(f"{path.name} has unsupported JSON Schema dialect")
+        if schema.get("title") is None:
+            errors.append(f"{path.name} is missing title")
+        if schema.get("properties", {}).get("schema", {}).get("const") != schema_name:
+            errors.append(f"{path.name} does not declare {schema_name}")
+    return errors
+
+
 def make_manifest(report_path: Path, config_path: Path, sbom_path: Path) -> dict[str, Any]:
     try:
         julia_version = subprocess.run(
@@ -174,7 +200,7 @@ def main() -> int:
     parser.add_argument("--sbom", type=Path, default=ROOT / "sbom_phase2.json")
     parser.add_argument("--write-manifest", action="store_true")
     args = parser.parse_args()
-    errors = validate_report(args.report, args.config) + validate_sbom(args.sbom)
+    errors = validate_report(args.report, args.config) + validate_sbom(args.sbom) + validate_public_schemas()
     if errors:
         print("RELEASE CHECK FAILED")
         for error in errors:

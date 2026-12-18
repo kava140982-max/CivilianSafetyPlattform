@@ -29,4 +29,10 @@ def test_report_command_writes_html(tmp_path: Path) -> None:
     output = tmp_path / "report.html"
     assert main(["benchmark", "--output", str(source), "--html", str(tmp_path / "initial.html")]) == 0
     assert main(["report", str(source), "--output", str(output)]) == 0
-    assert "Civilian Safety Benchmark" in output.read_text(encoding="utf-8")
+    html = output.read_text(encoding="utf-8")
+    assert "Civilian Safety Benchmark" in html
+    assert "Normalized metric chart" in html
+    deviations = tmp_path / "deviations.json"
+    deviations.write_text(json.dumps({"status": "DEVIATION_RECORDED", "deviation_count": 1, "first_deviation": {"step": 2, "field": "risk_values.aggregate_risk"}}), encoding="utf-8")
+    assert main(["report", str(source), "--output", str(output), "--deviations", str(deviations)]) == 0
+    assert "Deviation overview" in output.read_text(encoding="utf-8")

@@ -25,6 +25,8 @@ Der bereits eingeführte Vertrag `civilian-safety-trace/1.0` ist die verbindlich
 | Julia-Trace-Adapter | offen | Julia-Runtime nicht verfügbar |
 | Numerische Python-/Julia-Parität | offen | D2-Julia und D3 erforderlich |
 | D3-Abweichungsreport und Klassifikation | Python-Seite abgeschlossen | `scripts/deviation_classification.py` |
+| Installierbares CLI und öffentliche Schemas | abgeschlossen | `pyproject.toml`, `schemas/` |
+| HTML-Report und Release-Schema-Gate | abgeschlossen | `scripts/civilian_safety.py`, `scripts/release_checks.py` |
 | Technische Gesamtfreigabe | blockiert | Auditbefund D1-005 |
 
 ## M1 – D2: Adapter auf den gemeinsamen Trace bringen
@@ -84,6 +86,8 @@ Der Python-seitige Diagnosekern ist umgesetzt. Der vollständige D3-Gate bleibt 
 ## M3 – E1: Paketierung und Release-Gates
 
 **Ziel:** Aus dem Forschungsstand wird ein reproduzierbar installierbares Benchmark-Paket.
+
+Die Python-Seite von E1 ist umgesetzt. Das Julia-Release-Gate und ein echter CI-Lauf bleiben offen, bis Julia und die externe CI-Ausführung verfügbar sind.
 
 ### Arbeitspakete
 

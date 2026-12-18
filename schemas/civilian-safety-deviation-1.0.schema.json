@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/civilian-safety-deviation/1.0.schema.json",
+  "title": "Civilian Safety Deviation Report 1.0",
+  "type": "object",
+  "required": ["schema", "status", "parity_claim", "trace_key", "first_deviation", "deviation_count", "deviations", "tolerances"],
+  "properties": {
+    "schema": {"const": "civilian-safety-deviation/1.0"},
+    "status": {"enum": ["MATCH_WITHIN_TOLERANCE", "DEVIATION_RECORDED"]},
+    "parity_claim": {"const": "none"},
+    "trace_key": {"type": "object", "required": ["scenario_id", "seed"], "properties": {"scenario_id": {"type": "string"}, "seed": {"type": "integer"}}, "additionalProperties": false},
+    "first_deviation": {"type": ["object", "null"]},
+    "deviation_count": {"type": "integer", "minimum": 0},
+    "deviations": {"type": "array", "items": {"$ref": "#/$defs/deviation"}},
+    "tolerances": {"type": "object"}
+  },
+  "$defs": {
+    "deviation": {
+      "type": "object",
+      "required": ["step", "field", "left", "right", "classification"],
+      "properties": {
+        "step": {"type": ["integer", "null"], "minimum": 0},
+        "field": {"type": "string", "minLength": 1},
+        "left": {},
+        "right": {},
+        "delta": {"type": "number"},
+        "tolerance": {"type": "object"},
+        "classification": {"enum": ["numerisch", "sortierung", "zeitmodell", "failure_injection", "kommunikation", "safety_semantik", "offen"]}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

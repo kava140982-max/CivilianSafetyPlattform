@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/civilian-safety-trace/1.0.schema.json",
+  "title": "Civilian Safety Trace 1.0",
+  "type": "object",
+  "required": ["schema", "scenario_id", "seed", "engine", "steps"],
+  "properties": {
+    "schema": {"const": "civilian-safety-trace/1.0"},
+    "scenario_id": {"type": "string", "minLength": 1},
+    "seed": {"type": "integer"},
+    "engine": {"enum": ["python", "julia"]},
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/step"}
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": ["step", "time_s", "status", "active_agents", "failed_agents", "safety_blocks", "emergency_brakes", "candidate_count", "solver_status", "risk_values", "communication_counters"],
+      "properties": {
+        "step": {"type": "integer", "minimum": 0},
+        "time_s": {"type": "number", "minimum": 0},
+        "status": {"enum": ["RUNNING", "PASS", "REVIEW", "FAILED", "BLOCKED"]},
+        "active_agents": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "failed_agents": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+        "safety_blocks": {"type": "integer", "minimum": 0},
+        "emergency_brakes": {"type": "integer", "minimum": 0},
+        "candidate_count": {"type": "integer", "minimum": 0},
+        "solver_status": {"enum": ["NOT_APPLICABLE", "OPTIMAL", "FEASIBLE", "INFEASIBLE", "UNKNOWN", "ERROR"]},
+        "risk_values": {
+          "type": "object",
+          "required": ["civilian_risk", "coordination_risk", "aggregate_risk"],
+          "properties": {
+            "civilian_risk": {"type": "number", "minimum": 0, "maximum": 1},
+            "coordination_risk": {"type": "number", "minimum": 0, "maximum": 1},
+            "aggregate_risk": {"type": "number", "minimum": 0, "maximum": 1}
+          },
+          "additionalProperties": false
+        },
+        "communication_counters": {
+          "type": "object",
+          "required": ["sent", "delivered", "dropped", "pending"],
+          "properties": {
+            "sent": {"type": "integer", "minimum": 0},
+            "delivered": {"type": "integer", "minimum": 0},
+            "dropped": {"type": "integer", "minimum": 0},
+            "pending": {"type": "integer", "minimum": 0}
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

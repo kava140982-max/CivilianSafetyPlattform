@@ -4,7 +4,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from release_checks import validate_report, validate_sbom  # noqa: E402
+from release_checks import validate_public_schemas, validate_report, validate_sbom  # noqa: E402
 from phase2_security import build_sbom  # noqa: E402
 
 
@@ -44,6 +44,10 @@ def test_report_rejects_non_finite_values(tmp_path):
 
 def test_sbom_matches_current_source_tree():
     assert validate_sbom(ROOT / "sbom_phase2.json") == []
+
+
+def test_public_json_schemas_are_versioned_and_valid():
+    assert validate_public_schemas() == []
 
 
 def test_sbom_excludes_ephemeral_venv(tmp_path):

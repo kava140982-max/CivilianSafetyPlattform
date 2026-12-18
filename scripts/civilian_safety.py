@@ -98,7 +98,25 @@ def validate_report(report: Any) -> list[str]:
     return errors
 
 
-def render_html(report: dict[str, Any]) -> str:
+def _metric_chart(metrics: dict[str, Any]) -> str:
+    chart_metrics = [
+        ("civilian_risk_score", float(metrics.get("civilian_risk_score", 0.0))),
+        ("coordination_stability", float(metrics.get("coordination_stability", 0.0))),
+        ("resilience_score", float(metrics.get("resilience_score", 0.0))),
+    ]
+    bars = []
+    for index, (name, value) in enumerate(chart_metrics):
+        width = max(0.0, min(100.0, value * 100.0))
+        y = 24 + index * 34
+        bars.append(
+            f'<text x="0" y="{y + 13}" font-size="12">{html.escape(name)}</text>'
+            f'<rect x="190" y="{y}" width="{width:.6f}" height="18" fill="#26733b"/>'
+            f'<text x="300" y="{y + 13}" font-size="12">{value:.6f}</text>'
+        )
+    return '<svg role="img" aria-label="Benchmark metric chart" viewBox="0 0 380 130" width="100%" height="130">' + "".join(bars) + "</svg>"
+
+
+def render_html(report: dict[str, Any], deviation: dict[str, Any] | None = None) -> str:
     run = report["run"]
     metrics = run["metrics"]
     rows = "\n".join(
@@ -107,15 +125,21 @@ def render_html(report: dict[str, Any]) -> str:
     )
     limitations = "".join(f"<li>{html.escape(item)}</li>" for item in report["limitations"])
     status = "PASS" if metrics.get("mission_success") else "REVIEW / NOT SUCCESSFUL"
+    deviation_block = ""
+    if deviation is not None:
+        first = deviation.get("first_deviation")
+        first_text = "none" if first is None else html.escape(json.dumps(first, sort_keys=True))
+        deviation_block = f"<h2>Deviation overview</h2><p><strong>Status:</strong> {html.escape(str(deviation.get('status')))} · <strong>Count:</strong> {deviation.get('deviation_count', 0)}</p><pre>{first_text}</pre>"
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>Civilian Safety Benchmark Report</title>
-<style>body{{font:16px system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#17202a}} table{{border-collapse:collapse;width:100%;margin:1rem 0}}th,td{{border:1px solid #ccd;padding:.55rem;text-align:left}}th{{background:#eef2f5}} .status{{padding:.7rem 1rem;background:#eef6ee;border-left:4px solid #26733b}} .notice{{background:#fff8e5;padding:1rem}}</style>
+<style>body{{font:16px system-ui,sans-serif;max-width:850px;margin:2rem auto;padding:0 1rem;color:#17202a}} table{{border-collapse:collapse;width:100%;margin:1rem 0}}th,td{{border:1px solid #ccd;padding:.55rem;text-align:left}}th{{background:#eef2f5}} .status{{padding:.7rem 1rem;background:#eef6ee;border-left:4px solid #26733b}} .notice{{background:#fff8e5;padding:1rem}} pre{{white-space:pre-wrap;background:#f4f6f7;padding:1rem}}</style>
 </head><body><h1>Civilian Safety Benchmark</h1>
 <p class="status"><strong>Result:</strong> {html.escape(status)}</p>
 <p><strong>Schema:</strong> {html.escape(report['schema'])} · <strong>CLI:</strong> {html.escape(report['cli_version'])} · <strong>Evidence:</strong> {html.escape(report['evidence'])}</p>
 <p><strong>Seed:</strong> {run['seed']} · <strong>Duration:</strong> {run['duration_s']} s · <strong>Source:</strong> {html.escape(str(run['source']))}</p>
-<h2>Metrics</h2><table><tbody>{rows}</tbody></table>
+<h2>Metrics</h2><table><tbody>{rows}</tbody></table><h3>Normalized metric chart</h3>{_metric_chart(metrics)}
+{deviation_block}
 <div class="notice"><strong>Scope and limitations</strong><ul>{limitations}</ul></div>
 </body></html>
 """
@@ -157,6 +181,7 @@ def build_parser() -> argparse.ArgumentParser:
     report = sub.add_parser("report", help="render an existing JSON report as HTML")
     report.add_argument("input", type=Path)
     report.add_argument("--output", type=Path, required=True)
+    report.add_argument("--deviations", type=Path, help="optional D3 deviation report")
     report.set_defaults(handler=lambda args: render_command(args))
     validate = sub.add_parser("validate", help="validate a generated JSON report")
     validate.add_argument("input", type=Path)
@@ -170,8 +195,11 @@ def render_command(args: argparse.Namespace) -> int:
     if errors:
         print("INVALID: " + "; ".join(errors), file=sys.stderr)
         return 1
+    deviation = None
+    if args.deviations:
+        deviation = json.loads(args.deviations.read_text(encoding="utf-8"))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(render_html(report), encoding="utf-8")
+    args.output.write_text(render_html(report, deviation), encoding="utf-8")
     print(f"HTML report: {args.output}")
     return 0
 
