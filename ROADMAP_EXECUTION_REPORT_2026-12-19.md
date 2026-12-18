@@ -15,12 +15,15 @@ Der lokal ausführbare Release-/Provenienz-Teil des Fahrplans sowie M2 bis M5 de
 - M3: Fünf offline reproduzierbare synthetische Fallstudien für Hochwasser, Feuer, Stromausfall, Kommunikationsausfall und Quellenkonflikte ergänzt (`implemented`).
 - M4: Fail-Closed-Qualitätsgate für Freshness, Confidence, Quellenzuverlässigkeit, fehlende Flächen und Bewölkung ergänzt (`implemented`).
 - M5: Read-only-Adapter-SDK mit lokalem Fixture-Adapter, STAC-Metadatenadapter, CLI, Dokumentation und blockierendem CI-Test ergänzt (`implemented`; keine Live-Daten und keine operativen Aktionen).
+- M5-Hardwarepfad: transportneutrale M5Stack-GO-NDJSON-Brücke mit Sequenz-/Wertevalidierung, lokalem Replay und Geo-Observation-Konvertierung ergänzt (`implemented`; konkrete Firmware-/Sensor-Kalibrierung bleibt hardwareabhängig).
+- Lokaler metadata-only Open-Data-Katalog für Sentinel-1/2, NASA FIRMS, Copernicus DEM/EMS und OpenStreetMap ergänzt (`planned` für spätere eingefrorene Fixtures; noch keine Daten heruntergeladen).
 
 ## Nachweise
 
 | Prüfung | Ergebnis |
 |---|---:|
-| Vollständige Python-Suite | 461 bestanden, 2 Subtests bestanden |
+| Vollständige Python-Suite | 468 bestanden, 2 Subtests bestanden |
+| M5Stack-/Geo-Regressionen | 14 gezielte Tests bestanden |
 | Release-Check-Regressionen | 10 bestanden |
 | Report-/SBOM-/Schema-Check | bestanden; Integritäts-/Formatprüfung בלבד |
 | Julia-Test/Fuzz/Replay | `not_executed` in dieser Arbeitsumgebung |

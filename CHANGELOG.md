@@ -1,5 +1,11 @@
 # Changelog
 
+## M5Stack GO local telemetry bridge and data catalog (2026-12-19)
+
+- NDJSON-Protokoll, Sequenzprüfung, Offline-Replay und Geo-Observation-Konvertierung für einen M5Stack-GO-Knoten ergänzt.
+- Lokaler metadata-only Katalog für Copernicus Sentinel, NASA FIRMS, Copernicus DEM/EMS und OpenStreetMap ergänzt; es werden keine Live-Feeds oder Credentials eingebunden.
+- M5Stack- und Kataloggrenzen in `M5STACK_GO_INTEGRATION.md` dokumentiert und als CI-Regressionen abgesichert.
+
 ## Geo-observation assurance layer M2-M5 (2026-12-19)
 
 - Versioniertes Offline-Schema für GeoJSON-Beobachtungen mit Datenalter, Auflösung, Confidence, Quellenqualität und SHA-256-Provenienz ergänzt.

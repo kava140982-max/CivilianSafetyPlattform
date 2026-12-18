@@ -1,0 +1,67 @@
+{
+  "schema": "civilian-safety-open-data-catalog/1.0",
+  "mode": "metadata_only_no_download",
+  "license_policy": "Verify upstream terms and attribution before caching or redistribution.",
+  "sources": [
+    {
+      "dataset_id": "copernicus-sentinel-1-grd",
+      "category": "satellite-radar",
+      "provider": "Copernicus Data Space Ecosystem",
+      "catalog_url": "https://stac.dataspace.copernicus.eu/v1/",
+      "suggested_fixture": "STAC Item plus small derived geometry",
+      "use_cases": ["flood_extent", "surface_change"],
+      "cache_policy": "metadata_and_small_derived_fixture",
+      "license_note": "Check the current Copernicus Data Space terms for the selected collection."
+    },
+    {
+      "dataset_id": "copernicus-sentinel-2-l2a",
+      "category": "satellite-optical",
+      "provider": "Copernicus Data Space Ecosystem",
+      "catalog_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a",
+      "suggested_fixture": "STAC Item plus cloud-cover and land-cover summary",
+      "use_cases": ["vegetation_stress", "burn_scar", "surface_water"],
+      "cache_policy": "metadata_and_small_derived_fixture",
+      "license_note": "Check the current Copernicus Data Space terms for the selected collection."
+    },
+    {
+      "dataset_id": "nasa-firms-viirs",
+      "category": "satellite-fire",
+      "provider": "NASA FIRMS / Earthdata",
+      "catalog_url": "https://www.earthdata.nasa.gov/data/tools/firms",
+      "suggested_fixture": "CSV or GeoJSON hotspot subset with acquisition timestamp",
+      "use_cases": ["wildfire_hotspots"],
+      "cache_policy": "small_attributed_subset",
+      "license_note": "NASA open-data acknowledgement and FIRMS disclaimer must travel with the fixture."
+    },
+    {
+      "dataset_id": "copernicus-dem",
+      "category": "elevation",
+      "provider": "Copernicus Data Space Ecosystem",
+      "catalog_url": "https://documentation.dataspace.copernicus.eu/APIs/STAC.html",
+      "suggested_fixture": "small elevation tile summary and slope statistics",
+      "use_cases": ["flood_flow_proxy", "terrain_accessibility"],
+      "cache_policy": "small_derived_statistics",
+      "license_note": "Check the current product terms and attribution requirements."
+    },
+    {
+      "dataset_id": "openstreetmap-geofabrik",
+      "category": "open-geodata",
+      "provider": "OpenStreetMap contributors / Geofabrik extracts",
+      "catalog_url": "https://download.geofabrik.de/",
+      "suggested_fixture": "small GeoJSON extract of roads, buildings and critical points",
+      "use_cases": ["route_context", "infrastructure_context"],
+      "cache_policy": "small_geographic_extract",
+      "license_note": "ODbL attribution and share-alike obligations must be preserved."
+    },
+    {
+      "dataset_id": "copernicus-ems-mapping",
+      "category": "emergency-mapping",
+      "provider": "Copernicus Emergency Management Service",
+      "catalog_url": "https://emergency.copernicus.eu/mapping/",
+      "suggested_fixture": "event metadata and generalized damage/flood geometry",
+      "use_cases": ["post_event_comparison", "flood_extent", "damage_proxy"],
+      "cache_policy": "metadata_and_generalized_geometry",
+      "license_note": "Verify product-specific reuse conditions before redistribution."
+    }
+  ]
+}

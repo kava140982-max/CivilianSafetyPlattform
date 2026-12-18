@@ -165,6 +165,11 @@
       "type": "file"
     },
     {
+      "name": "data_catalog/open_data_catalog.json",
+      "sha256": "807a23252714d9b22755e23e7dc895d8ba9703394d01a72ff839804a27a8d75c",
+      "type": "file"
+    },
+    {
       "name": "deviation_contract.json",
       "sha256": "8ce09f9c57b0a54175ec2667f20aa0da2e04bd2a09981434f7f764f0921a534b",
       "type": "file"
@@ -217,6 +222,16 @@
     {
       "name": "geo_observations.py",
       "sha256": "2ce5c8847ed129fa889789d454d44633aa62eac0f9110645883dd6296b1e9d76",
+      "type": "file"
+    },
+    {
+      "name": "hardware/__init__.py",
+      "sha256": "943d395a072996f9e7c8c7d542224f79c0233f27264de75cf261040afd3c30ac",
+      "type": "file"
+    },
+    {
+      "name": "hardware/m5stack_go_bridge.py",
+      "sha256": "9b230b37b3a794b2fded116278990dc0d04f4d1c0063e8ada03c553cbc96f491",
       "type": "file"
     },
     {
@@ -316,7 +331,7 @@
     },
     {
       "name": "pyproject.toml",
-      "sha256": "f9cebbe859537e7e7e6a37e1e6049879bd6a9b85b938e740f1266bf658ba6abc",
+      "sha256": "0e395c23218d1b1a25db63ed1fd80e1913b7f5e34a4c0b64d1f9fd049bb2954e",
       "type": "file"
     },
     {
@@ -562,6 +577,11 @@
     {
       "name": "test_llm_policy_fuzz.py",
       "sha256": "e284e9ff7d46348adffdc52e0c67e7cf3fd2dbec550adc280f9fc55438c4c6fa",
+      "type": "file"
+    },
+    {
+      "name": "test_m5stack_go_bridge.py",
+      "sha256": "c61fd73b024ae5bea436b8662f886ef3668cfc7aa9dabc301df8ee76af8e6f1c",
       "type": "file"
     },
     {
