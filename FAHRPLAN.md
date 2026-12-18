@@ -4,7 +4,7 @@
 
 Die zuvor offenen Julia-/Trace-Gates wurden im Commit `0c6ee06` lokal geschlossen: Python und Julia liefern für die geprüften kanonischen und minimierten Szenarien feldgleiche normalisierte Traces. Die Kommunikationssemantik verwendet einen gemeinsamen deterministischen Zufallsstrom; ausgefallene Agenten werden in beiden Risikoauswertungen identisch ausgeschlossen. Die lokale Verifikation umfasst 342 Python-Tests, Julia-Plattform-/Trace-Tests, 6.000 Fuzzfälle und Worker-Lasttests mit 1, 2 und 4 persistenten Julia-Workern.
 
-Das nächste Gate ist die reproduzierbare CI-Ausführung der Multi-Szenario-/Multi-Seed-Paritätsmatrix. Die technische Gesamtfreigabe bleibt bis zum Remote-CI-Nachweis, Backpressure-/Dauerlastprofilen und unabhängigen Reviews `BLOCKED`.
+Das Multi-Szenario-/Multi-Seed-Paritätsgate ist in Commit `83ff81c` umgesetzt. Punkt 3 des Fahrplans ist ebenfalls umgesetzt: Der reproduzierbare Backpressure-/Dauerlastbenchmark mit begrenzter Queue, 12 Profilen und JSON-Artefakt zeigt die Sättigungsgrenzen der 1/2/4-Worker-Konfigurationen. Die technische Gesamtfreigabe bleibt wegen fehlendem Remote-CI-Nachweis, offener Allokationsanalyse und unabhängiger Reviews `BLOCKED`.
 
 ## Ausführungsstand 17.12.2026
 

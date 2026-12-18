@@ -100,6 +100,11 @@
       "type": "file"
     },
     {
+      "name": "artifacts/worker_backpressure_latest.json",
+      "sha256": "30873ef849a031fdd6f6276ea5136eea26db506a715ca2739a2dca3df82edf2a",
+      "type": "file"
+    },
+    {
       "name": "benchmark_definition.json",
       "sha256": "11e8fe1d664189dcb6e79269f99a5ef509e92857100f9137c1a987ab445da5c5",
       "type": "file"
@@ -300,6 +305,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/benchmark_worker_backpressure.py",
+      "sha256": "5890e69efdcc4978856e870af93650c3aebbe141a429aa12d969bed2b9cf892e",
+      "type": "file"
+    },
+    {
       "name": "scripts/civilian_safety.py",
       "sha256": "1b9bbc5bb6a0eca4ab97b04016a4c7dd10b363d1c0e856091741cabf0658b292",
       "type": "file"
@@ -322,6 +332,11 @@
     {
       "name": "scripts/hardening_checks.py",
       "sha256": "1026fbeac42a151f9c409056dd3ad61281b1a4ea6bc3eef8ba88446e0bb1c849",
+      "type": "file"
+    },
+    {
+      "name": "scripts/julia_persistent_trace_worker.jl",
+      "sha256": "150429070fd4bb1f4b52c7ec95cb4707cde8b5222e662731881cd2bb8585d702",
       "type": "file"
     },
     {

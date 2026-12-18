@@ -1,0 +1,263 @@
+{
+  "cases": [
+    {
+      "accepted": 2000,
+      "arrival_rate_req_s": 1000,
+      "completed": 2000,
+      "drop_rate": 0.0,
+      "dropped": 0,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 116.2996559999101,
+        "p50": 0.5094020000342425,
+        "p95": 0.6993512999883932,
+        "p99": 1.3525706799077846
+      },
+      "observed_completion_rate_req_s": 982.5376651207877,
+      "offered": 2000,
+      "peak_rss_mib_total": 370.58203125,
+      "queue_peak": 118,
+      "queue_size": 256,
+      "workers": 1
+    },
+    {
+      "accepted": 3634,
+      "arrival_rate_req_s": 2500,
+      "completed": 3634,
+      "drop_rate": 0.2732,
+      "dropped": 1366,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 116.7288820001886,
+        "p50": 0.47994600004130916,
+        "p95": 0.6429721501035601,
+        "p99": 1.1904813100841245
+      },
+      "observed_completion_rate_req_s": 1681.632047353959,
+      "offered": 5000,
+      "peak_rss_mib_total": 344.64453125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 1
+    },
+    {
+      "accepted": 3847,
+      "arrival_rate_req_s": 5000,
+      "completed": 3847,
+      "drop_rate": 0.6153,
+      "dropped": 6153,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 117.80528000008417,
+        "p50": 0.46976400017229025,
+        "p95": 0.5041541999844412,
+        "p99": 0.6529860998989534
+      },
+      "observed_completion_rate_req_s": 1780.4576043089976,
+      "offered": 10000,
+      "peak_rss_mib_total": 369.98828125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 1
+    },
+    {
+      "accepted": 3708,
+      "arrival_rate_req_s": 10000,
+      "completed": 3708,
+      "drop_rate": 0.8146,
+      "dropped": 16292,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 116.17643900012808,
+        "p50": 0.4850580000947957,
+        "p95": 0.5468064499382308,
+        "p99": 0.8425600999180308
+      },
+      "observed_completion_rate_req_s": 1716.2392634983532,
+      "offered": 20000,
+      "peak_rss_mib_total": 344.61328125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 1
+    },
+    {
+      "accepted": 2000,
+      "arrival_rate_req_s": 1000,
+      "completed": 2000,
+      "drop_rate": 0.0,
+      "dropped": 0,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 116.28487600000881,
+        "p50": 0.548471000115569,
+        "p95": 0.6919534999497045,
+        "p99": 1.2134584499040102
+      },
+      "observed_completion_rate_req_s": 984.091749456114,
+      "offered": 2000,
+      "peak_rss_mib_total": 741.38671875,
+      "queue_peak": 103,
+      "queue_size": 256,
+      "workers": 2
+    },
+    {
+      "accepted": 4897,
+      "arrival_rate_req_s": 2500,
+      "completed": 4897,
+      "drop_rate": 0.0206,
+      "dropped": 103,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 118.73839000008957,
+        "p50": 0.4929270000957331,
+        "p95": 0.5551364000439207,
+        "p99": 0.6562225999095971
+      },
+      "observed_completion_rate_req_s": 2404.6927231316126,
+      "offered": 5000,
+      "peak_rss_mib_total": 712.67578125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 2
+    },
+    {
+      "accepted": 6968,
+      "arrival_rate_req_s": 5000,
+      "completed": 6968,
+      "drop_rate": 0.3032,
+      "dropped": 3032,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 139.92531400003827,
+        "p50": 0.48512749992823956,
+        "p95": 0.5397538999432072,
+        "p99": 1.0022252200087651
+      },
+      "observed_completion_rate_req_s": 3324.8614070554154,
+      "offered": 10000,
+      "peak_rss_mib_total": 738.2890625,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 2
+    },
+    {
+      "accepted": 7179,
+      "arrival_rate_req_s": 10000,
+      "completed": 7179,
+      "drop_rate": 0.64105,
+      "dropped": 12821,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 115.51841300001797,
+        "p50": 0.4855580000366899,
+        "p95": 0.5318963000945587,
+        "p99": 0.6890993200750034
+      },
+      "observed_completion_rate_req_s": 3422.047542835854,
+      "offered": 20000,
+      "peak_rss_mib_total": 718.80078125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 2
+    },
+    {
+      "accepted": 2000,
+      "arrival_rate_req_s": 1000,
+      "completed": 2000,
+      "drop_rate": 0.0,
+      "dropped": 0,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 136.60943900003986,
+        "p50": 0.7313740001109181,
+        "p95": 1.4191683999001725,
+        "p99": 2.9453224500116444
+      },
+      "observed_completion_rate_req_s": 935.601917929149,
+      "offered": 2000,
+      "peak_rss_mib_total": 1426.1875,
+      "queue_peak": 81,
+      "queue_size": 256,
+      "workers": 4
+    },
+    {
+      "accepted": 5000,
+      "arrival_rate_req_s": 2500,
+      "completed": 5000,
+      "drop_rate": 0.0,
+      "dropped": 0,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 118.43346000000565,
+        "p50": 0.5201305000355205,
+        "p95": 0.6244330000413356,
+        "p99": 1.2076780199959105
+      },
+      "observed_completion_rate_req_s": 2457.1098924723315,
+      "offered": 5000,
+      "peak_rss_mib_total": 1431.9453125,
+      "queue_peak": 119,
+      "queue_size": 256,
+      "workers": 4
+    },
+    {
+      "accepted": 9637,
+      "arrival_rate_req_s": 5000,
+      "completed": 9637,
+      "drop_rate": 0.0363,
+      "dropped": 363,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 115.01420099989446,
+        "p50": 0.5070470001555805,
+        "p95": 0.610463799966965,
+        "p99": 1.1182490000010148
+      },
+      "observed_completion_rate_req_s": 4735.494600325455,
+      "offered": 10000,
+      "peak_rss_mib_total": 1408.33203125,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 4
+    },
+    {
+      "accepted": 13562,
+      "arrival_rate_req_s": 10000,
+      "completed": 13562,
+      "drop_rate": 0.3219,
+      "dropped": 6438,
+      "duration_s": 2.0,
+      "errors": 0,
+      "latency_ms": {
+        "max": 121.4714019999974,
+        "p50": 0.4921965000903583,
+        "p95": 0.6074583499867005,
+        "p99": 1.1375522100820477
+      },
+      "observed_completion_rate_req_s": 6545.408582367319,
+      "offered": 20000,
+      "peak_rss_mib_total": 1430.07421875,
+      "queue_peak": 256,
+      "queue_size": 256,
+      "workers": 4
+    }
+  ],
+  "hardware": {
+    "cpu_count": 6,
+    "cpu_model": "Neoverse-N1",
+    "memory_mib": 11264
+  },
+  "scenario": "examples/canonical_trace_scenario.json",
+  "schema": "civilian-safety-worker-backpressure/1.0"
+}

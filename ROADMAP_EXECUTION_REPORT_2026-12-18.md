@@ -4,7 +4,19 @@
 
 Der Commit `0c6ee06` behebt die Kommunikations- und Julia-Risikoabweichungen. Die Python-/Julia-Traces sind für das kanonische und das minimierte Szenario feldgleich. Lokal bestanden 342 Python-Tests, 28 Julia-Plattformtests, 11 Julia-Trace-Tests, 2 deterministische Paritätsvektortests und 6.000 Fuzzfälle. Der Worker-Stresstest mit 1, 2 und 4 persistenten Julia-Workern erreichte auf der 6-CPU-/11-GiB-Umgebung 1.632, 3.360 und 6.436 Requests/s bei ungefähr 373, 746 und 1.469 MiB Peak-RSS.
 
-Der nächste Nachweis ist ein CI-Multi-Szenario-/Multi-Seed-Gate; Backpressure-/Dauerlastprofil, Allokationsprofil und unabhängige Bewertung bleiben offen.
+Das CI-Multi-Szenario-/Multi-Seed-Gate ist umgesetzt. Das Backpressure-/Dauerlastprofil ist mit 12 Profilen dokumentiert; Allokationsprofil und unabhängige Bewertung bleiben offen.
+
+## Punkt 3 – Backpressure-/Dauerlastbenchmark
+
+Der begrenzte Queue-Benchmark wurde mit `scripts/benchmark_worker_backpressure.py` reproduzierbar ausgeführt. Verwendet wurden 256 Queue-Einträge, 2 Sekunden Messdauer je Profil, die Ankunftsraten 1.000/2.500/5.000/10.000 Req/s sowie 1/2/4 persistente Julia-Worker. Alle 12 Profile liefen ohne Workerfehler; das vollständige JSON-Ergebnis liegt unter `artifacts/worker_backpressure_latest.json`.
+
+| Worker | 1.000 Req/s Drop | 2.500 Req/s Drop | 5.000 Req/s Drop | 10.000 Req/s Drop | Peak-RSS ca. |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 0,00 % | 27,32 % | 61,53 % | 81,46 % | 371 MiB |
+| 2 | 0,00 % | 2,06 % | 30,32 % | 64,11 % | 741 MiB |
+| 4 | 0,00 % | 0,00 % | 3,63 % | 32,19 % | 1.432 MiB |
+
+Bei 4 Workern wurden bei 5.000 Req/s 9.637 von 10.000 Anfragen angenommen und abgeschlossen; bei 10.000 Req/s sättigt die Queue mit 13.562 angenommenen und 6.438 verworfenen Anfragen. Die Latenz-P95 der abgeschlossenen Worker-Aufrufe blieb in den Profilen überwiegend unter 0,7 ms; die Queue-Wartezeit ist in dieser ersten Messung nicht separat instrumentiert und darf daher nicht mit End-to-End-Anfragelatenz gleichgesetzt werden. Die Ergebnisse sind ein Offline-Forschungsbenchmark, keine Betriebs- oder Safety-Freigabe.
 
 ## Ergebnis
 
