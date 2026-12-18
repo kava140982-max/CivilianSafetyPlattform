@@ -1,0 +1,67 @@
+[
+  {
+    "schema": "civilian-safety-observation/1.0",
+    "observation_id": "flood-001",
+    "scenario_id": "flood_extent_offline",
+    "observed_at": "2026-01-01T10:00:00Z",
+    "evaluation_time": "2026-01-01T10:30:00Z",
+    "geometry": {"type": "Polygon", "coordinates": [[[8.50, 50.10], [8.51, 50.10], [8.51, 50.11], [8.50, 50.11], [8.50, 50.10]]]},
+    "source": {"kind": "synthetic-fixture", "dataset_id": "flood-reference-1", "license": "CC0-1.0", "uri": "fixture://flood-reference-1"},
+    "measurement": {"type": "flood_extent", "value": 0.8, "unit": "ratio", "confidence": 0.9},
+    "quality": {"spatial_resolution_m": 10.0, "freshness_s": 1800.0, "missing_area_ratio": 0.02, "cloud_cover_ratio": 0.0, "source_reliability": 0.8},
+    "provenance": {"content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "retrieved_at": "2026-01-01T10:05:00Z", "parent_uri": "fixture://flood-reference-1"},
+    "evidence_class": "simulated"
+  },
+  {
+    "schema": "civilian-safety-observation/1.0",
+    "observation_id": "fire-001",
+    "scenario_id": "wildfire_hotspot_offline",
+    "observed_at": "2026-01-02T12:00:00Z",
+    "evaluation_time": "2026-01-02T12:20:00Z",
+    "geometry": {"type": "Point", "coordinates": [8.60, 50.20]},
+    "source": {"kind": "synthetic-fixture", "dataset_id": "fire-reference-1", "license": "CC0-1.0", "uri": "fixture://fire-reference-1"},
+    "measurement": {"type": "hotspot_intensity", "value": 0.65, "unit": "normalized", "confidence": 0.78},
+    "quality": {"spatial_resolution_m": 375.0, "freshness_s": 1200.0, "missing_area_ratio": 0.1, "cloud_cover_ratio": 0.2, "source_reliability": 0.7},
+    "provenance": {"content_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "retrieved_at": "2026-01-02T12:05:00Z", "parent_uri": "fixture://fire-reference-1"},
+    "evidence_class": "simulated"
+  },
+  {
+    "schema": "civilian-safety-observation/1.0",
+    "observation_id": "power-001",
+    "scenario_id": "power_outage_offline",
+    "observed_at": "2026-01-03T08:00:00Z",
+    "evaluation_time": "2026-01-03T08:10:00Z",
+    "geometry": {"type": "Polygon", "coordinates": [[[8.40, 50.00], [8.42, 50.00], [8.42, 50.02], [8.40, 50.02], [8.40, 50.00]]]},
+    "source": {"kind": "synthetic-fixture", "dataset_id": "power-reference-1", "license": "CC0-1.0", "uri": "fixture://power-reference-1"},
+    "measurement": {"type": "service_availability", "value": 0.35, "unit": "ratio", "confidence": 0.82},
+    "quality": {"spatial_resolution_m": 50.0, "freshness_s": 600.0, "missing_area_ratio": 0.0, "cloud_cover_ratio": 0.0, "source_reliability": 0.75},
+    "provenance": {"content_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "retrieved_at": "2026-01-03T08:01:00Z", "parent_uri": "fixture://power-reference-1"},
+    "evidence_class": "simulated"
+  },
+  {
+    "schema": "civilian-safety-observation/1.0",
+    "observation_id": "comms-001",
+    "scenario_id": "communications_outage_offline",
+    "observed_at": "2026-01-04T14:00:00Z",
+    "evaluation_time": "2026-01-04T14:30:00Z",
+    "geometry": {"type": "Point", "coordinates": [8.70, 50.30]},
+    "source": {"kind": "synthetic-fixture", "dataset_id": "comms-reference-1", "license": "CC0-1.0", "uri": "fixture://comms-reference-1"},
+    "measurement": {"type": "link_availability", "value": 0.2, "unit": "ratio", "confidence": 0.88},
+    "quality": {"spatial_resolution_m": 100.0, "freshness_s": 1800.0, "missing_area_ratio": 0.05, "cloud_cover_ratio": 0.0, "source_reliability": 0.7},
+    "provenance": {"content_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "retrieved_at": "2026-01-04T14:05:00Z", "parent_uri": "fixture://comms-reference-1"},
+    "evidence_class": "simulated"
+  },
+  {
+    "schema": "civilian-safety-observation/1.0",
+    "observation_id": "conflict-001",
+    "scenario_id": "conflicting_sources_offline",
+    "observed_at": "2026-01-05T16:00:00Z",
+    "evaluation_time": "2026-01-06T20:00:00Z",
+    "geometry": {"type": "Point", "coordinates": [8.80, 50.40]},
+    "source": {"kind": "synthetic-fixture", "dataset_id": "conflict-reference-1", "license": "CC0-1.0", "uri": "fixture://conflict-reference-1"},
+    "measurement": {"type": "source_agreement", "value": 0.4, "unit": "ratio", "confidence": 0.45},
+    "quality": {"spatial_resolution_m": 1000.0, "freshness_s": 100800.0, "missing_area_ratio": 0.6, "cloud_cover_ratio": 0.9, "source_reliability": 0.3},
+    "provenance": {"content_sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "retrieved_at": "2026-01-05T16:05:00Z", "parent_uri": "fixture://conflict-reference-1"},
+    "evidence_class": "simulated"
+  }
+]

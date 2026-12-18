@@ -2,7 +2,7 @@
 
 ## Ergebnis
 
-Der lokal ausführbare Release-/Provenienz-Teil des Fahrplans wurde weiter abgearbeitet. Das Projekt bleibt ausdrücklich ein **Offline-Forschungsbenchmark mit synthetischen Daten**; daraus folgt keine Freigabe für Flug-, Überwachungs-, Alarmierungs-, Evakuierungs- oder sonstige operative Nutzung.
+Der lokal ausführbare Release-/Provenienz-Teil des Fahrplans sowie M2 bis M5 der Geo-Observation-Erweiterung wurden abgearbeitet. Das Projekt bleibt ausdrücklich ein **Offline-Forschungsbenchmark mit synthetischen Daten**; daraus folgt keine Freigabe für Flug-, Überwachungs-, Alarmierungs-, Evakuierungs- oder sonstige operative Nutzung.
 
 ## Umgesetzte Arbeitspakete
 
@@ -11,12 +11,16 @@ Der lokal ausführbare Release-/Provenienz-Teil des Fahrplans wurde weiter abgea
 - Regressionstests decken ein gültiges Manifest und einen manipulierten Artefakthash ab (`implemented`, 10 Release-Check-Tests bestanden).
 - Der Python-CI-Job führt das Manifest-Gate blockierend aus (`implemented` im Workflow, Remote-CI-Lauf noch nicht ausgeführt).
 - SBOM und Manifest wurden für den aktuellen Arbeitsbaum neu erzeugt (`implemented`, lokale Integritätsprüfung bestanden).
+- M2: Versioniertes Geo-Observation-Schema mit WGS84-GeoJSON, Messwert, Confidence, Datenalter, Auflösung, Qualitätsfeldern und SHA-256-Provenienz ergänzt (`implemented`).
+- M3: Fünf offline reproduzierbare synthetische Fallstudien für Hochwasser, Feuer, Stromausfall, Kommunikationsausfall und Quellenkonflikte ergänzt (`implemented`).
+- M4: Fail-Closed-Qualitätsgate für Freshness, Confidence, Quellenzuverlässigkeit, fehlende Flächen und Bewölkung ergänzt (`implemented`).
+- M5: Read-only-Adapter-SDK mit lokalem Fixture-Adapter, STAC-Metadatenadapter, CLI, Dokumentation und blockierendem CI-Test ergänzt (`implemented`; keine Live-Daten und keine operativen Aktionen).
 
 ## Nachweise
 
 | Prüfung | Ergebnis |
 |---|---:|
-| Vollständige Python-Suite | 452 bestanden, 2 Subtests bestanden |
+| Vollständige Python-Suite | 461 bestanden, 2 Subtests bestanden |
 | Release-Check-Regressionen | 10 bestanden |
 | Report-/SBOM-/Schema-Check | bestanden; Integritäts-/Formatprüfung בלבד |
 | Julia-Test/Fuzz/Replay | `not_executed` in dieser Arbeitsumgebung |
@@ -35,4 +39,4 @@ Diese Punkte wurden nicht als erledigt markiert, weil sie in der aktuellen Arbei
 
 ## Externe Aktion
 
-Es wurde kein Commit erstellt und nichts zu GitHub gepusht. Vor einem Push ist der exakte Diff einschließlich CI-, SBOM- und Manifeständerungen zu prüfen und freizugeben.
+Die M2-M5-Erweiterung ist lokal vorbereitet und noch nicht in GitHub veröffentlicht. Vor ihrem Push ist der exakte Diff einschließlich CI-, SBOM- und Manifeständerungen zu prüfen und freizugeben.

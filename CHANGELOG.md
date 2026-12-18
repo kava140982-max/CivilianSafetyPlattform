@@ -1,5 +1,12 @@
 # Changelog
 
+## Geo-observation assurance layer M2-M5 (2026-12-19)
+
+- Versioniertes Offline-Schema für GeoJSON-Beobachtungen mit Datenalter, Auflösung, Confidence, Quellenqualität und SHA-256-Provenienz ergänzt.
+- Fünf synthetische Fallstudien für Hochwasser, Feuer, Stromausfall, Kommunikationsausfall und widersprüchliche Quellen ergänzt.
+- Dependency-freie Qualitätsgates und ein read-only STAC-Metadatenadapter ergänzt; es werden keine Live-Daten geladen und keine operativen Entscheidungen autorisiert.
+- Architektur- und Nutzungsgrenzen in `GEO_OBSERVATIONS.md` dokumentiert; die Geo-Vertragsprüfungen laufen als blockierendes Python-CI-Gate.
+
 ## Release manifest provenance gate (2026-12-19)
 
 - `release_checks.py` validiert `release_manifest.json` gegen die aktuellen Artefakthashes und den geprüften Git-Commit.

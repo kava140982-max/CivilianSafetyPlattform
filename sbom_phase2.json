@@ -185,6 +185,11 @@
       "type": "file"
     },
     {
+      "name": "examples/geo_observations.json",
+      "sha256": "ba25ef3c9817009bcd63d28512455082747add062c035839e396b0bbddaa0d0b",
+      "type": "file"
+    },
+    {
       "name": "examples/high_loss.json",
       "sha256": "c4ed41fefc405c4e1a3aa0e8d224177b591a09cab8e68692779a7b2464aa4255",
       "type": "file"
@@ -195,6 +200,11 @@
       "type": "file"
     },
     {
+      "name": "examples/stac_item_fixture.json",
+      "sha256": "55aa48fc548e7039c3e4502cb64d7eb87d608d836420d4ef277d0f0298da70ba",
+      "type": "file"
+    },
+    {
       "name": "failure_injection.py",
       "sha256": "2ae91c55e1cdb4933b4a3d8081d8511095314574153c2354d3df77160f928e17",
       "type": "file"
@@ -202,6 +212,11 @@
     {
       "name": "formal_verifier.py",
       "sha256": "95851d24ba8afef714f98f4695db75625cc440c3927ef9049bd466dd084eb58e",
+      "type": "file"
+    },
+    {
+      "name": "geo_observations.py",
+      "sha256": "2ce5c8847ed129fa889789d454d44633aa62eac0f9110645883dd6296b1e9d76",
       "type": "file"
     },
     {
@@ -301,7 +316,7 @@
     },
     {
       "name": "pyproject.toml",
-      "sha256": "c003cc2ecb21a1d9bba61186af019e92e47ab4fb314501774511f51cf5ac195d",
+      "sha256": "f9cebbe859537e7e7e6a37e1e6049879bd6a9b85b938e740f1266bf658ba6abc",
       "type": "file"
     },
     {
@@ -352,6 +367,11 @@
     {
       "name": "schemas/civilian-safety-deviation-1.0.schema.json",
       "sha256": "afbd3148479971398db6647d4cdcb96b2dafdf9c273d4b572d68da7b452ec628",
+      "type": "file"
+    },
+    {
+      "name": "schemas/civilian-safety-observation-1.0.schema.json",
+      "sha256": "56ced8daab3e4c51309ddc5e98e78f4537261f675edde49bc1b8aaa31da3610b",
       "type": "file"
     },
     {
@@ -435,6 +455,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/geo_observation.py",
+      "sha256": "bcee1c7519f0fb511fda592adeebbfbfbfa2bfd71976385f57e0483c081d4333",
+      "type": "file"
+    },
+    {
       "name": "scripts/hardening_checks.py",
       "sha256": "1026fbeac42a151f9c409056dd3ad61281b1a4ea6bc3eef8ba88446e0bb1c849",
       "type": "file"
@@ -456,7 +481,7 @@
     },
     {
       "name": "scripts/release_checks.py",
-      "sha256": "384d86b836a126fd2943a4fa53df2df8a2d54e1b67486cad27a4ffb5c62ebaf6",
+      "sha256": "5380926c6cf0a3b08ae36b809b02314a221f5747a36bd8a9214194635fb882f7",
       "type": "file"
     },
     {
@@ -517,6 +542,11 @@
     {
       "name": "test_deviation_classification.py",
       "sha256": "8355ea1bb0b875ab1555d6e6a1b950d00a9623aba91395ac1fc814441a35b84a",
+      "type": "file"
+    },
+    {
+      "name": "test_geo_observations.py",
+      "sha256": "a23bc89797cade7e557b7bd5d2ccef3ed2febd57e40be79fd6bdb8a6256c602b",
       "type": "file"
     },
     {

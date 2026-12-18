@@ -29,6 +29,7 @@ SCHEMA_FILES = {
     "civilian-safety-report/1.0": ROOT / "schemas/civilian-safety-report-1.0.schema.json",
     "civilian-safety-trace/1.0": ROOT / "schemas/civilian-safety-trace-1.0.schema.json",
     "civilian-safety-deviation/1.0": ROOT / "schemas/civilian-safety-deviation-1.0.schema.json",
+    "civilian-safety-observation/1.0": ROOT / "schemas/civilian-safety-observation-1.0.schema.json",
 }
 
 

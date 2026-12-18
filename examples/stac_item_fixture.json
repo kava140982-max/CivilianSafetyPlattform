@@ -1,0 +1,11 @@
+{
+  "type": "Feature",
+  "stac_version": "1.0.0",
+  "id": "fixture-sentinel-scene-001",
+  "collection": "fixture-sentinel-2",
+  "license": "CC-BY-4.0",
+  "datetime": "2026-01-02T12:00:00Z",
+  "geometry": {"type": "Point", "coordinates": [8.60, 50.20]},
+  "properties": {"datetime": "2026-01-02T12:00:00Z", "eo:cloud_cover": 12.5},
+  "assets": {"thumbnail": {"href": "fixture://sentinel-2/thumbnail.jpg", "type": "image/jpeg"}}
+}
