@@ -1,0 +1,71 @@
+{
+  "schema": "civilian-safety-trace/1.0",
+  "contract_version": 1,
+  "purpose": "Language-independent per-timestep trace for Python/Julia replay comparison",
+  "status": "specification_only",
+  "parity_claim": "none",
+  "scenario": {
+    "required": [
+      "scenario_id",
+      "seed",
+      "initial_state",
+      "communication",
+      "time",
+      "failure_events",
+      "expected_safety_rules"
+    ],
+    "initial_state": {
+      "required": ["agents", "object", "crowd_zones", "no_fly_zones"],
+      "agent_required": ["agent_id", "position", "velocity", "status"],
+      "object_required": ["position", "velocity", "radius", "monitored"],
+      "zone_required": ["center", "radius"]
+    },
+    "communication_required": [
+      "packet_loss",
+      "latency_min_s",
+      "latency_max_s",
+      "communication_range_m"
+    ],
+    "time_required": ["start_s", "dt_s", "horizon_s"],
+    "failure_event_required": ["time_s", "agent_id", "kind"],
+    "expected_safety_rule_required": ["rule_id", "description", "severity"]
+  },
+  "trace": {
+    "required": ["schema", "scenario_id", "seed", "engine", "steps"],
+    "engine_values": ["python", "julia"],
+    "step_required": [
+      "step",
+      "time_s",
+      "status",
+      "active_agents",
+      "failed_agents",
+      "safety_blocks",
+      "emergency_brakes",
+      "candidate_count",
+      "solver_status",
+      "risk_values",
+      "communication_counters"
+    ],
+    "status_values": ["RUNNING", "PASS", "REVIEW", "FAILED", "BLOCKED"],
+    "solver_status_values": ["NOT_APPLICABLE", "OPTIMAL", "FEASIBLE", "INFEASIBLE", "UNKNOWN", "ERROR"],
+    "communication_counter_names": ["sent", "delivered", "dropped", "pending"],
+    "risk_value_names": ["civilian_risk", "coordination_risk", "aggregate_risk"]
+  },
+  "numeric_rules": {
+    "float_format": "IEEE-754 binary64",
+    "serialization": "JSON number rounded to 6 decimal places using round-half-even",
+    "ordering": "steps ascending by step; agents ascending by agent_id; object keys lexicographically sorted",
+    "non_finite": "forbidden; NaN and +/-Inf are validation errors",
+    "unknown": "use explicit UNKNOWN enum values; never omit a required field or encode uncertainty as null",
+    "tolerances": {
+      "default": {"absolute": 0.000001, "relative": 0.000001},
+      "risk_values": {"absolute": 0.000001, "relative": 0.000001},
+      "counters": {"absolute": 0.0, "relative": 0.0}
+    }
+  },
+  "limitations": [
+    "This contract defines a comparable trace shape; it does not make the Python and Julia engines equivalent.",
+    "Adapter semantics and engine-specific mappings must be reviewed in D2 before numerical comparison.",
+    "A valid trace is not evidence of operational safety, certification, or mission readiness."
+  ]
+}

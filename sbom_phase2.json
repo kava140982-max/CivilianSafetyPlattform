@@ -250,6 +250,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/trace_contract.py",
+      "sha256": "5951e582519b13f6b56a7eed6bfae88d50c3795cdb2cd6c7e16e377efa2f8bba",
+      "type": "file"
+    },
+    {
       "name": "sweep_and_broadphase.py",
       "sha256": "ec5a5b32df107e92ee74cc08649ed16e024e4899107563a1e2f3444d2236ac37",
       "type": "file"
@@ -337,6 +342,16 @@
     {
       "name": "test_stage_b.py",
       "sha256": "7e59221c60629c6cd838779d1de2e6d4d5556da1bfd83a604001706b79c106eb",
+      "type": "file"
+    },
+    {
+      "name": "test_trace_contract.py",
+      "sha256": "db7f25730a0cb38f850afde6a01450eb02ff0ded61ea230704823df3906b6b0f",
+      "type": "file"
+    },
+    {
+      "name": "trace_contract.json",
+      "sha256": "eeda6ad8160cb550dc3f1b694cb267672ac3793527098ab5993fcd2ae399c2ad",
       "type": "file"
     },
     {

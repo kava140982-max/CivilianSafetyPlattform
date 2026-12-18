@@ -1,5 +1,11 @@
 # Changelog
 
+## Versioned trace contract D1 (2026-12-18)
+
+- Versionierten, sprachunabhängigen Trace-Vertrag `civilian-safety-trace/1.0` mit vollständiger Szenario- und Zeitschrittstruktur ergänzt.
+- Fail-closed-Validator und deterministischer Normalizer für endliche Zahlen, Statuswerte, Agentenlisten und Kommunikationszähler ergänzt.
+- D1-Regressionstests, unabhängiger Auditbericht und Fahrplan für D2 bis G ergänzt; numerische Python-/Julia-Parität bleibt ausdrücklich offen.
+
 ## Python/Julia replay contract C (2026-12-18)
 
 - Kanonische Replay-Eingabe `replay_contract.json` mit gemeinsamen Szenarien, Seeds sowie absoluten und relativen Toleranzen ergänzt.
