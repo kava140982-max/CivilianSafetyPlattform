@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 from typing import Any
@@ -145,6 +146,44 @@ def validate_sbom(sbom_path: Path) -> list[str]:
     return []
 
 
+def validate_manifest(
+    manifest_path: Path,
+    report_path: Path,
+    config_path: Path,
+    sbom_path: Path,
+) -> list[str]:
+    """Validate the checked-in manifest against the exact local artifacts."""
+    manifest = load_json(manifest_path)
+    errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return ["release manifest root must be an object"]
+    if manifest.get("manifest_schema") != "1.0":
+        errors.append("unsupported release manifest schema")
+    expected = {
+        "config.json": config_path,
+        "report.json": report_path,
+        "sbom_phase2.json": sbom_path,
+    }
+    files = manifest.get("files")
+    if not isinstance(files, dict):
+        return errors + ["release manifest files must be an object"]
+    for name, path in expected.items():
+        if files.get(name) != sha256(path):
+            errors.append(f"release manifest hash mismatch: {name}")
+    for key, path, label in (
+        ("configuration", config_path, "configuration"),
+        ("report", report_path, "report"),
+        ("sbom", sbom_path, "SBOM"),
+    ):
+        expected_entry = {"path": path.name, "sha256": sha256(path)}
+        if manifest.get(key) != expected_entry:
+            errors.append(f"release manifest {label} entry is stale")
+    source_commit = manifest.get("source_commit")
+    if not isinstance(source_commit, str) or not re.fullmatch(r"[0-9a-f]{40}", source_commit):
+        errors.append("release manifest source_commit must be a 40-character Git object id")
+    return errors
+
+
 def validate_public_schemas() -> list[str]:
     errors: list[str] = []
     for schema_name, path in SCHEMA_FILES.items():
@@ -207,6 +246,12 @@ def main() -> int:
     parser.add_argument("--write-manifest", action="store_true")
     args = parser.parse_args()
     errors = validate_report(args.report, args.config) + validate_sbom(args.sbom) + validate_public_schemas()
+    manifest = ROOT / "release_manifest.json"
+    if args.write_manifest and not errors:
+        generated = make_manifest(args.report, args.config, args.sbom)
+        manifest.write_text(json.dumps(generated, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if manifest.is_file():
+        errors += validate_manifest(manifest, args.report, args.config, args.sbom)
     if errors:
         print("RELEASE CHECK FAILED")
         for error in errors:
@@ -214,10 +259,7 @@ def main() -> int:
         return 1
     print("Report structure/provenance and reproducible SBOM: PASS (integrity/format checks only)")
     if args.write_manifest:
-        manifest = make_manifest(args.report, args.config, args.sbom)
-        destination = ROOT / "release_manifest.json"
-        destination.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        print(f"Release manifest written: {destination.name}")
+        print(f"Release manifest written: {manifest.name}")
     return 0
 
 

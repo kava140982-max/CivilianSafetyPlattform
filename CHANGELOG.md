@@ -1,5 +1,11 @@
 # Changelog
 
+## Release manifest provenance gate (2026-12-19)
+
+- `release_checks.py` validiert `release_manifest.json` gegen die aktuellen Artefakthashes und den geprüften Git-Commit.
+- Das Manifest-Gate und die Manifest-Datei wurden in den Python-CI-Job aufgenommen; veraltete oder manipulierte Provenienz blockiert den Lauf.
+- Regressionstests und ein Ausführungsbericht dokumentieren den Nachweis sowie die weiterhin offenen Julia-, Remote-CI- und unabhängigen Review-Gates.
+
 ## F1 technical hardening (2026-12-18)
 
 - Deterministische Worst-Case-Probe für kollokierte Agenten, Kandidatenquote und Bucket-Peak ergänzt.

@@ -4,7 +4,12 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from release_checks import validate_public_schemas, validate_report, validate_sbom  # noqa: E402
+from release_checks import (  # noqa: E402
+    validate_manifest,
+    validate_public_schemas,
+    validate_report,
+    validate_sbom,
+)
 from phase2_security import build_sbom  # noqa: E402
 
 
@@ -48,6 +53,28 @@ def test_sbom_matches_current_source_tree():
 
 def test_public_json_schemas_are_versioned_and_valid():
     assert validate_public_schemas() == []
+
+
+def test_release_manifest_matches_current_artifacts_and_commit():
+    assert validate_manifest(
+        ROOT / "release_manifest.json",
+        ROOT / "report.json",
+        ROOT / "config.json",
+        ROOT / "sbom_phase2.json",
+    ) == []
+
+
+def test_release_manifest_rejects_stale_artifact_hash(tmp_path):
+    manifest = json.loads((ROOT / "release_manifest.json").read_text())
+    manifest["files"]["report.json"] = "0" * 64
+    altered = tmp_path / "release_manifest.json"
+    altered.write_text(json.dumps(manifest))
+    assert any(
+        "hash mismatch: report.json" in error
+        for error in validate_manifest(
+            altered, ROOT / "report.json", ROOT / "config.json", ROOT / "sbom_phase2.json"
+        )
+    )
 
 
 def test_sbom_excludes_ephemeral_venv(tmp_path):

@@ -41,6 +41,8 @@ jobs:
             | python independent_evaluator.py && exit 1 || test $? -eq 1
       - name: Check report and SBOM integrity
         run: python scripts/release_checks.py
+      - name: Check release manifest integrity and provenance
+        run: python scripts/release_checks.py
       - name: Run Python Core regression and 30,000 generated property examples
         run: python -m pytest -q test_python_core_adversarial.py test_core_branch_hardening.py test_production_pipeline.py test_phase1_safety_properties.py
       - name: Run targeted mutation testing
@@ -84,6 +86,7 @@ jobs:
             mutation-results.txt
             report.json
             sbom_phase2.json
+            release_manifest.json
 
   julia-research-validation:
     runs-on: ubuntu-latest
