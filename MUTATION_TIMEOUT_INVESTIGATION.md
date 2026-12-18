@@ -4,7 +4,7 @@
 
 Der einzige Timeout im aktuellen vollständigen Mutmut-Lauf ist `realtime_reachability.x_broad_phase_grid__mutmut_100`. Dieser Mutant ersetzt den zusammengesetzten Zellschlüssel `(gx, gy)` durch den konstanten Schlüssel `None`. Dadurch landen alle Agenten eines Zeitschritts im selben Bucket.
 
-Aktueller Kampagnenstand: Mutmut 3.10.0, Python 3.12, **970 Mutationen: 950 killed, 19 survived, 1 timeout, 0 suspicious**. Die unveränderte Produktionsfunktion verwendet weiterhin `buckets.setdefault((gx, gy), [])`. Die Gesamtsuite nach Regressionsergänzungen läuft mit **284 passed, 2 subtests passed**. Das Timeout ist ein Mutationsbefund und kein beobachteter Laufzeitfehler der Produktionsversion.
+Aktueller Kampagnenstand: Mutmut 3.10.0, Python 3.12, **970 Mutationen: 950 killed, 19 survived, 1 timeout, 0 suspicious**. Die unveränderte Produktionsfunktion verwendet weiterhin `buckets.setdefault((gx, gy), [])`. Die Gesamtsuite nach Regressionsergänzungen läuft mit **286 passed, 2 subtests passed**. Das Timeout ist ein Mutationsbefund und kein beobachteter Laufzeitfehler der Produktionsversion.
 
 ## Warum der Mutant langsam wird
 

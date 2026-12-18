@@ -8,7 +8,7 @@
 
 ## Ergebnis in Kürze
 
-Es gibt echte Lücken an Sicherheitsgrenzen und numerischen Verträgen: Eingabevalidierung für Broad-Phase-Funktionen (Form, Endlichkeit, negative Radien, Zellgröße), konservative Kandidatenvollständigkeit und Ausgabeform/-dtype. Zusätzlich fehlen schwache bis mittlere Assertions für genaue Diagnosen und Demo-Fixture-Werte. Einige Mutationen ändern nur Darstellung, äquivalente Eigenwert-/Indexschreibweisen oder fügen konservativ redundante Grid-Zellen hinzu; diese sind unter den jeweils genannten Annahmen semantisch äquivalent. Der Grid-Timeout verändert die Bucket-Schlüssel so, dass viele Agenten in denselben Bucket geraten; das ist ein deutlicher Laufzeit-/Skalierungsverdacht.
+Die Ausgangstriage identifizierte Lücken an Sicherheitsgrenzen, numerischen Verträgen, Ausgabeformen und Diagnosen. Nach GO ergänzte Tests töten die betreffenden Validierungs-, Kandidaten-, Ausgabeform-/Dtype-, JSON-, Toleranz- und Demo-Mutanten im aktuellen Nachlauf. Zwei spezifische Grid-Dtype-Grenzfälle bleiben offen. Unter den 19 Survivors sind die übrigen 17 als äquivalent oder wahrscheinlich äquivalent eingeordnet. Der einzige Timeout bleibt ein separates Performance-Gate: sein Mutant ersetzt räumliche Zellschlüssel durch einen gemeinsamen Bucket.
 
 Nach GO wurden Regressionstests für P0–P2 ergänzt. Sie töten 40 der ursprünglichen Survivor-Mutationen. Die verbliebenen Formatierungs-, dtype-Inferenz-, Demo-, Eigenwert-/Index- und konservativ redundanten Grid-Mutationen sind in den Einzelfalltabellen als äquivalent oder begrenzte offene Numerikfrage eingeordnet. Der alleinige aktuelle Timeout bleibt ein Performance-Gate.
 
@@ -102,18 +102,19 @@ Nach GO wurden Regressionstests für P0–P2 ergänzt. Sie töten 40 der ursprü
 | `...broad_phase_grid__mutmut_129` | `.reshape(-1,3)` → `.reshape(-2,3)` | Im geprüften NumPy 2.5.5 sind beide Shapes/Dtypes für empty und nonempty gleich. | **Äquivalent im gemessenen NumPy.** Versionen nicht vollständig geprüft. |
 | `...broad_phase_grid__mutmut_100` | `buckets.setdefault((gx,gy),[])` → `setdefault(None,[])` (**Timeout**) | Alle Objekte landen in einem gemeinsamen Bucket; dadurch werden viel mehr Paarvergleiche und Set-Zugriffe nötig. Der exakte Diskfilter schützt die Ergebnisinvariante, nicht jedoch Laufzeit/Realtime-Budget. | **Timeout / Performance-Blocker bis geprüft.** Separater reproduzierbarer Sparse-Cloud-Benchmark mit festen N/Zeitschichten, Laufzeitgrenze und Referenzvergleich nötig; keinen weiteren Vollrun als Ersatz für diesen Beleg werten. |
 
-## Priorisierte Regressionen / Folgearbeit
+## Status der Regressionen und verbleibende Arbeit
 
-1. **P0 – Broad-Phase fail-closed Grenzen:** Für beide Funktionen (`broad_phase_pairs`, `broad_phase_grid`) jeweils separat falsche Shapes, NaN/Inf in `centers`, NaN/Inf in `radii`, negative Radien; für Grid zusätzlich `cell_size=0`, negative, NaN, Inf. Exakte Resultate: definierte `ValueError`, keine Index-/Type-/Overflow-Exception.
-2. **P0 – Kein verlorener Kandidat:** Gegen unabhängigen paarweisen Brute-Force-Oracle mit seeded Fällen, negativen Koordinaten, Zellenkanten, Tangentialkontakt, heterogenen/Nullradien und variabler Zellgröße. Für Grid muss `exact_pairs ⊆ grid_pairs` gelten.
-3. **P1 – Dtype/Shape-Vertrag:** Leere und nichtleere Kandidatenarrays explizit `(M,3)` und `int64`; Radii-Konvertierung für Integer- und Grenzwerte; ebenso leere Ergebnisse bei beiden Algorithmen.
-4. **P1 – Timeout-Mutant:** Sparse, skalierter Datensatz und endliche Laufzeit-/Speichergrenze. Nachweis, dass Mutant 100 die Grenze überschreitet oder klar langsam ist; Produktionscode nicht anhand eines einzelnen Mutmut-Timeouts ändern.
-5. **P2 – Ausgabe/Diagnose/Demo:** Exakte JSON-Schlüssel; Typfehler bei `tolerance`; Diagnosen nur dann verankern, wenn sie API-Vertrag sind; Demo-Fixturewerte nur einfrieren, falls beabsichtigt.
+1. **P0 – Broad-Phase-Eingabegrenzen: ergänzt.** `test_broad_phase_rejects_each_invalid_shape_or_radius_with_exact_diagnostic` prüft getrennt ungültige Formen, nichtendliche Zentren und Radien sowie negative Radien. Grid-Zellgrößen `0`, negativ, `NaN` und `Inf` werden separat geprüft. Der Nachlauf tötet die dazugehörigen Mutationen.
+2. **P0 – Kandidatenvollständigkeit: ergänzt.** Seeded Paardaten werden gegen ein unabhängiges Brute-Force-Orakel geprüft; Grid-Kandidaten werden über fünf Zellgrößen auf Superset-Vollständigkeit verglichen. Der Nachlauf tötet die relevanten Form-/Validierungsmutanten. Weitere fachlich repräsentative Ziel-/Grenzfälle können ergänzen, sofern sie im Einsatzbereich liegen.
+3. **P1 – Ergebnisform und Dtype: ergänzt.** Leere und nichtleere Kandidatenarrays werden für beide Funktionen auf `(M,3)` und `int64` geprüft. Große Integer-Radien werden für `broad_phase_pairs` geprüft; der entsprechende Grid-Grenzfall bleibt offen.
+4. **P1 – Grid-Dtype-Grenzfall: offen.** Mutanten `broad_phase_grid__mutmut_8` und `_10` lassen die Float64-Normalisierung entfallen. Ein isolierter Test mit großem `cell_size` kann den Integer-Überlauf prüfen, ohne Milliarden Buckets zu erzeugen; der Eingabebereich ist fachlich zu spezifizieren und der Test gegen Original und Mutant zu bestätigen.
+5. **P1 – Timeout-Mutant: offenes Performance-Gate.** Für `_100` ist ein reproduzierbarer Sparse-Cloud-Benchmark mit festem `N/K`, Laufzeit-/Speichergrenze und Ergebnisoracle erforderlich. Produktionscode nicht anhand eines einzelnen Mutmut-Timeouts ändern.
+6. **P2 – Ausgabe, Diagnose und Demo: ergänzt.** Exakte JSON-Schlüssel/-Werte, nichtnumerische `tolerance`-Typen und Demo-Fixturewerte werden geprüft. Bytegenaue JSON-Formatierung bleibt absichtlich ungebunden, solange kein Verbraucher sie verlangt.
 
 ## Baseline und Grenzen
 
 - Vollständiger Baseline-Testsatz auf sauberem `e1685d4`: **253 passed, 2 subtests passed**.
-- Aktuelle Gesamtsuite nach Regressionsergänzungen: **284 passed, 2 subtests passed**.
+- Aktuelle Gesamtsuite nach Regressionsergänzungen: **286 passed, 2 subtests passed**.
 - Aktueller Mutmut-Voll-Lauf: **970 total, 950 killed, 19 survived, 1 timeout, 0 suspicious**. Der ursprüngliche Voll-Lauf lag bei 910/59/1.
 - Die gezielten Zehnergruppenläufe waren Vorab-Triage und sind nicht mit dem aktuellen vollständigen Mutationsergebnis gleichzusetzen.
 - Die kleine NumPy-Semantikprobe wurde mit NumPy 2.5.5 ausgeführt; frühere/andere unterstützte NumPy-Versionen wurden nicht getestet.
@@ -139,4 +140,4 @@ Die nachstehenden 19 Mutationen überleben die aktuelle Testsuite. Die Klassifik
 | `...x_broad_phase_grid__mutmut_129` | **Survived, äquivalent im geprüften NumPy 2.5.5:** `reshape(-2,3)` gegenüber `reshape(-1,3)`; andere unterstützte NumPy-Versionen nicht geprüft. |
 | `realtime_reachability.x_broad_phase_grid__mutmut_100` | **Timeout, offenes Performance-Gate:** gemeinsamer Bucket für alle Objekte steigert Paarvergleiche und Set-Zugriffe. Kandidatenkorrektheit wird separat gefiltert; Realtime-/Skalierungsbudget bleibt unbewiesen. Erforderlich ist ein reproduzierbarer Sparse-Cloud-Benchmark mit fester Größe, Laufzeitgrenze und Referenzvergleich. |
 
-Release-Checks meldeten `PASS` für Struktur/Provenienz und reproduzierbare SBOM; sie prüfen Format und Integrität, nicht Sicherheit oder Produktionsreife. Der Checkout bleibt ohne Commit oder Push. Es wurden keine Produktionslogikänderungen vorgenommen.
+Release-Checks meldeten `PASS` für Struktur/Provenienz und reproduzierbare SBOM; sie prüfen Format und Integrität, nicht Sicherheit oder Produktionsreife. Die Regressionserweiterungen wurden in Commit `ffe7ccb` auf `main` veröffentlicht; diese Status- und Metadatenkorrekturen sind eine Folgeaktualisierung. Produktionslogik wurde nicht geändert.

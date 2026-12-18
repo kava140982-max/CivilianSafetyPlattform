@@ -548,6 +548,7 @@ def test_demo_inputs_default_fixture_values_are_stable():
     ("centers", "radii"),
     [
         (np.array([[[np.nan, 0.0]]]), np.ones((1, 1))),
+        (np.array([[[np.inf, 0.0]]]), np.ones((1, 1))),
         (np.zeros((1, 1, 2)), np.array([[np.nan]])),
         (np.zeros((1, 1, 2)), np.array([[np.inf]])),
         (np.zeros((1, 1, 2)), np.array([[-1.0]])),
