@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from unittest.mock import patch
 
 import numpy as np
@@ -505,3 +506,105 @@ def test_pipeline_collision_result_preserves_reason_counters_and_proof_record():
     assert decision.proof_records == [{
         "time_index": 0, "object_a": 0, "object_b": 1, "status": "COLLISION_POSSIBLE",
     }]
+
+
+def test_safety_decision_json_has_exact_schema_and_string_state():
+    payload = json.loads(_safe_review("synthetic").to_json())
+    assert set(payload) == {
+        "state", "human_review_required", "actuator_command", "reasons",
+        "checked_pairs", "solver_unknown_pairs", "model_invalid_objects",
+        "proof_records",
+    }
+    assert payload["state"] == "REVIEW"
+    assert payload["human_review_required"] is True
+    assert payload["actuator_command"] is None
+
+
+@pytest.mark.parametrize("bad_tolerance", ["1", None, True, object()])
+def test_dynamics_rejects_nonnumeric_tolerance_with_exact_diagnostic(bad_tolerance):
+    with pytest.raises(ValueError, match="^tolerance must be finite and non-negative$"):
+        validate_dynamics(
+            np.zeros((1, 2)), np.zeros((1, 2)), None, 1.0,
+            DynamicsBounds(np.ones(1), np.ones(1)), tolerance=bad_tolerance,
+        )
+
+
+def test_demo_inputs_default_fixture_values_are_stable():
+    positions, velocities, covariances, previous, bounds = demo_inputs()
+    np.testing.assert_array_equal(
+        positions,
+        np.array([[-100.0, 100.0], [-40.0, 100.0], [20.0, 100.0], [80.0, 100.0]]),
+    )
+    assert velocities.shape == previous.shape == (4, 2)
+    np.testing.assert_array_equal(velocities, np.zeros((4, 2)))
+    np.testing.assert_array_equal(previous, np.zeros((4, 2)))
+    np.testing.assert_array_equal(covariances, np.tile(np.eye(2), (4, 1, 1)))
+    np.testing.assert_array_equal(bounds.max_speed_mps, np.full(4, 25.0))
+    np.testing.assert_array_equal(bounds.max_acceleration_mps2, np.full(4, 5.0))
+
+
+@pytest.mark.parametrize("broad_phase", [broad_phase_pairs, broad_phase_grid])
+@pytest.mark.parametrize(
+    ("centers", "radii"),
+    [
+        (np.array([[[np.nan, 0.0]]]), np.ones((1, 1))),
+        (np.zeros((1, 1, 2)), np.array([[np.nan]])),
+        (np.zeros((1, 1, 2)), np.array([[np.inf]])),
+        (np.zeros((1, 1, 2)), np.array([[-1.0]])),
+        (np.zeros((1, 1, 3)), np.ones((1, 1))),
+        (np.zeros((2, 1, 2)), np.ones((1, 1))),
+    ],
+)
+def test_broad_phase_rejects_each_invalid_shape_or_radius_with_exact_diagnostic(
+    broad_phase, centers, radii,
+):
+    with pytest.raises(
+        ValueError,
+        match="^centers/radii have invalid shape or non-finite/negative values$",
+    ):
+        broad_phase(centers, radii)
+
+
+@pytest.mark.parametrize("broad_phase", [broad_phase_pairs, broad_phase_grid])
+def test_broad_phase_accepts_zero_radius_tangent_point_contact(broad_phase):
+    centers = np.array([[[0.0, 0.0]], [[0.0, 0.0]]])
+    radii = np.zeros((2, 1))
+    actual = broad_phase(centers, radii)
+    assert {tuple(row) for row in actual} == {(0, 0, 1)}
+
+
+def test_pair_broad_phase_normalizes_large_integer_radii_before_pair_arithmetic():
+    centers = np.array([[[0.0, 0.0]], [[1.0e10, 0.0]]])
+    radii = np.array([[2**62], [2**62]], dtype=np.int64)
+    assert {tuple(row) for row in broad_phase_pairs(centers, radii)} == {(0, 0, 1)}
+
+
+@pytest.mark.parametrize("broad_phase", [broad_phase_pairs, broad_phase_grid])
+@pytest.mark.parametrize("has_pair", [False, True])
+def test_broad_phase_result_is_always_shaped_int64_triplets(broad_phase, has_pair):
+    centers = np.array([[[0.0, 0.0]], [[0.0, 0.0]]])
+    radii = np.ones((2, 1)) if has_pair else np.ones((1, 1))
+    result = broad_phase(centers[:len(radii)], radii)
+    assert result.shape == ((1, 3) if has_pair else (0, 3))
+    assert result.dtype == np.dtype(np.int64)
+
+
+@pytest.mark.parametrize("cell_size", [0.0, -1.0, np.nan, np.inf])
+def test_grid_rejects_nonpositive_or_nonfinite_cell_size_with_exact_diagnostic(cell_size):
+    centers = np.zeros((1, 1, 2))
+    radii = np.ones((1, 1))
+    with pytest.raises(ValueError, match="^cell_size must be finite and positive$"):
+        broad_phase_grid(centers, radii, cell_size=cell_size)
+
+
+@pytest.mark.parametrize(
+    ("centers", "radii"),
+    [
+        (np.empty((0, 1, 2)), np.empty((0, 1))),
+        (np.empty((1, 0, 2)), np.empty((1, 0))),
+    ],
+)
+def test_grid_empty_input_returns_int64_triplets(centers, radii):
+    result = broad_phase_grid(centers, radii)
+    assert result.shape == (0, 3)
+    assert result.dtype == np.dtype(np.int64)
