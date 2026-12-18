@@ -1,0 +1,94 @@
+⠋ Generating mutants
+    done in 5083ms (2 files mutated, 0 ignored, 0 unmodified)
+⠙ Running stats     ⠹ Running stats⠸ Running stats⠼ Running stats⠴ Running stats
+    done
+⠦ Running clean tests⠧ Running clean tests⠇ Running clean tests
+    done
+⠏ Running forced fail test
+    done
+Running mutation testing
+⠋ 0/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠙ 1/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0⠹ 3/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 3  🔇 0  🧙 0⠸ 5/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 5  🔇 0  🧙 0⠼ 7/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 6  🔇 0  🧙 0⠴ 8/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 7  🔇 0  🧙 0⠦ 9/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 8  🔇 0  🧙 0⠧ 10/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 9  🔇 0  🧙 0⠇ 11/969  🎉 1 🫥 0  ⏰ 0  🤔 0  🙁 10  🔇 0  🧙 0⠏ 12/969  🎉 2 🫥 0  ⏰ 0  🤔 0  🙁 10  🔇 0  🧙 0⠋ 14/969  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0⠙ 15/969  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0⠹ 16/969  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 12  🔇 0  🧙 0⠸ 17/969  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 13  🔇 0  🧙 0⠼ 18/969  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 14  🔇 0  🧙 0⠴ 19/969  🎉 4 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0⠦ 20/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 15  🔇 0  🧙 0⠧ 22/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 17  🔇 0  🧙 0⠇ 24/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 19  🔇 0  🧙 0⠏ 26/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 21  🔇 0  🧙 0⠋ 28/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 23  🔇 0  🧙 0⠙ 30/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 25  🔇 0  🧙 0⠹ 32/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 27  🔇 0  🧙 0⠸ 34/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 29  🔇 0  🧙 0⠼ 36/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 31  🔇 0  🧙 0⠴ 38/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 33  🔇 0  🧙 0⠦ 40/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 35  🔇 0  🧙 0⠧ 42/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 37  🔇 0  🧙 0⠇ 44/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 39  🔇 0  🧙 0⠏ 46/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 41  🔇 0  🧙 0⠋ 48/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 43  🔇 0  🧙 0⠙ 50/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 45  🔇 0  🧙 0⠹ 52/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 47  🔇 0  🧙 0⠸ 54/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 49  🔇 0  🧙 0⠼ 56/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 51  🔇 0  🧙 0⠴ 58/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 53  🔇 0  🧙 0⠦ 60/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 55  🔇 0  🧙 0⠧ 62/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 57  🔇 0  🧙 0⠇ 64/969  🎉 5 🫥 0  ⏰ 0  🤔 0  🙁 59  🔇 0  🧙 0⠏ 66/969  🎉 6 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0⠋ 67/969  🎉 7 🫥 0  ⏰ 0  🤔 0  🙁 60  🔇 0  🧙 0⠙ 69/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 61  🔇 0  🧙 0⠹ 70/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 62  🔇 0  🧙 0⠸ 71/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 63  🔇 0  🧙 0⠼ 72/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 64  🔇 0  🧙 0⠴ 73/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 65  🔇 0  🧙 0⠦ 74/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 66  🔇 0  🧙 0⠧ 75/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 67  🔇 0  🧙 0⠇ 76/969  🎉 8 🫥 0  ⏰ 0  🤔 0  🙁 68  🔇 0  🧙 0⠏ 79/969  🎉 9 🫥 0  ⏰ 0  🤔 0  🙁 70  🔇 0  🧙 0
+7.31 mutations/second
+
+Mutant results
+--------------
+🙁 realtime_reachability.x_batch_reachability__mutmut_100
+🙁 realtime_reachability.x_batch_reachability__mutmut_101
+🙁 realtime_reachability.x_batch_reachability__mutmut_102
+🙁 realtime_reachability.x_batch_reachability__mutmut_103
+🙁 realtime_reachability.x_batch_reachability__mutmut_104
+🙁 realtime_reachability.x_batch_reachability__mutmut_105
+🙁 realtime_reachability.x_batch_reachability__mutmut_106
+🙁 realtime_reachability.x_batch_reachability__mutmut_107
+🙁 realtime_reachability.x_batch_reachability__mutmut_108
+🙁 realtime_reachability.x_batch_reachability__mutmut_109
+🙁 realtime_reachability.x_batch_reachability__mutmut_11
+🙁 realtime_reachability.x_batch_reachability__mutmut_110
+🙁 realtime_reachability.x_batch_reachability__mutmut_111
+🙁 realtime_reachability.x_batch_reachability__mutmut_112
+🙁 realtime_reachability.x_batch_reachability__mutmut_113
+🙁 realtime_reachability.x_batch_reachability__mutmut_116
+🙁 realtime_reachability.x_batch_reachability__mutmut_119
+🙁 realtime_reachability.x_batch_reachability__mutmut_122
+🙁 realtime_reachability.x_batch_reachability__mutmut_125
+🙁 realtime_reachability.x_batch_reachability__mutmut_132
+🙁 realtime_reachability.x_batch_reachability__mutmut_133
+🙁 realtime_reachability.x_batch_reachability__mutmut_134
+🙁 realtime_reachability.x_batch_reachability__mutmut_137
+🙁 realtime_reachability.x_batch_reachability__mutmut_14
+🙁 realtime_reachability.x_batch_reachability__mutmut_148
+🙁 realtime_reachability.x_batch_reachability__mutmut_151
+🙁 realtime_reachability.x_batch_reachability__mutmut_152
+🙁 realtime_reachability.x_batch_reachability__mutmut_153
+🎉 realtime_reachability.x_batch_reachability__mutmut_154
+🙁 realtime_reachability.x_batch_reachability__mutmut_16
+🎉 realtime_reachability.x_batch_reachability__mutmut_165
+🎉 realtime_reachability.x_batch_reachability__mutmut_169
+🙁 realtime_reachability.x_batch_reachability__mutmut_176
+🙁 realtime_reachability.x_batch_reachability__mutmut_182
+🙁 realtime_reachability.x_batch_reachability__mutmut_183
+🙁 realtime_reachability.x_batch_reachability__mutmut_184
+🙁 realtime_reachability.x_batch_reachability__mutmut_19
+🙁 realtime_reachability.x_batch_reachability__mutmut_192
+🙁 realtime_reachability.x_batch_reachability__mutmut_200
+🙁 realtime_reachability.x_batch_reachability__mutmut_21
+🙁 realtime_reachability.x_batch_reachability__mutmut_221
+🎉 realtime_reachability.x_batch_reachability__mutmut_237
+🙁 realtime_reachability.x_batch_reachability__mutmut_242
+🙁 realtime_reachability.x_batch_reachability__mutmut_258
+🎉 realtime_reachability.x_batch_reachability__mutmut_28
+🙁 realtime_reachability.x_batch_reachability__mutmut_30
+🙁 realtime_reachability.x_batch_reachability__mutmut_32
+🙁 realtime_reachability.x_batch_reachability__mutmut_34
+🙁 realtime_reachability.x_batch_reachability__mutmut_37
+🙁 realtime_reachability.x_batch_reachability__mutmut_39
+🎉 realtime_reachability.x_batch_reachability__mutmut_40
+🎉 realtime_reachability.x_batch_reachability__mutmut_41
+🙁 realtime_reachability.x_batch_reachability__mutmut_42
+🎉 realtime_reachability.x_batch_reachability__mutmut_48
+🙁 realtime_reachability.x_batch_reachability__mutmut_52
+🙁 realtime_reachability.x_batch_reachability__mutmut_53
+🙁 realtime_reachability.x_batch_reachability__mutmut_54
+🙁 realtime_reachability.x_batch_reachability__mutmut_55
+🎉 realtime_reachability.x_batch_reachability__mutmut_56
+🙁 realtime_reachability.x_batch_reachability__mutmut_63
+🙁 realtime_reachability.x_batch_reachability__mutmut_64
+🙁 realtime_reachability.x_batch_reachability__mutmut_65
+🙁 realtime_reachability.x_batch_reachability__mutmut_66
+🙁 realtime_reachability.x_batch_reachability__mutmut_76
+🙁 realtime_reachability.x_batch_reachability__mutmut_77
+🙁 realtime_reachability.x_batch_reachability__mutmut_78
+🙁 realtime_reachability.x_batch_reachability__mutmut_79
+🙁 realtime_reachability.x_batch_reachability__mutmut_81
+🙁 realtime_reachability.x_batch_reachability__mutmut_87
+🙁 realtime_reachability.x_batch_reachability__mutmut_88
+🙁 realtime_reachability.x_batch_reachability__mutmut_89
+🙁 realtime_reachability.x_batch_reachability__mutmut_9
+🙁 realtime_reachability.x_batch_reachability__mutmut_92
+🙁 realtime_reachability.x_batch_reachability__mutmut_93
+🙁 realtime_reachability.x_batch_reachability__mutmut_94
+🙁 realtime_reachability.x_batch_reachability__mutmut_96
+🙁 realtime_reachability.x_batch_reachability__mutmut_97
+🙁 realtime_reachability.x_batch_reachability__mutmut_98
+🙁 realtime_reachability.x_batch_reachability__mutmut_99
+

@@ -1,0 +1,34 @@
+Step 15 analysis of the final fifteen historical x_batch_reachability UNRESOLVED entries
+Date: 2026-12-18
+
+Twelve scalar-key mutants were killed after making the scalar field name observable in a precise validation diagnostic. Two covariance scaling mutants were killed by IEEE-754 boundary tests. The final reshape mutant was removed by replacing reshape(-1) with ravel(), preserving the flattening contract without classifying the mutant as killed.
+
+Historical mutant 137; current regenerated mutant 141
+# realtime_reachability.x_batch_reachability__mutmut_141: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -46,7 +46,7 @@
+     )
+     if invalid_scalar is not None:
+         raise ValueError(f"{invalid_scalar} must be finite")
+-    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
++    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) * 2.0) <= 0):
+         raise ValueError("all covariance matrices must be positive definite")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+
+
+Historical mutant 148; current regenerated mutant 152
+# realtime_reachability.x_batch_reachability__mutmut_152: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -46,7 +46,7 @@
+     )
+     if invalid_scalar is not None:
+         raise ValueError(f"{invalid_scalar} must be finite")
+-    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
++    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 3.0) <= 0):
+         raise ValueError("all covariance matrices must be positive definite")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+

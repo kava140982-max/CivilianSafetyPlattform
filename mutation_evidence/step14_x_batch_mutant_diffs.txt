@@ -1,0 +1,212 @@
+Step 14 exact diffs and survivor analysis for fourteen x_batch_reachability mutants
+Date: 2026-12-18
+
+realtime_reachability.x_batch_reachability__mutmut_149
+# realtime_reachability.x_batch_reachability__mutmut_149: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -41,7 +41,7 @@
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+-    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
++    if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) < 0):
+         raise ValueError("all covariance matrices must be positive definite")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+
+
+realtime_reachability.x_batch_reachability__mutmut_161
+# realtime_reachability.x_batch_reachability__mutmut_161: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -43,7 +43,7 @@
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+         raise ValueError("all covariance matrices must be positive definite")
+-    if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
++    if (np.any(t < 0) and np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+             object_radius_m < 0 or model_margin_m < 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_162
+# realtime_reachability.x_batch_reachability__mutmut_162: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -43,7 +43,7 @@
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+         raise ValueError("all covariance matrices must be positive definite")
+-    if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
++    if (np.any(None) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+             object_radius_m < 0 or model_margin_m < 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_205
+# realtime_reachability.x_batch_reachability__mutmut_205: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -50,7 +50,7 @@
+         raise ValueError("invalid time, acceleration or quantile")
+ 
+     visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
+-    interference_factor = 1.0 + 2.0 * float(interference)
++    interference_factor = 1.0 + 3.0 * float(interference)
+     eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -1]
+     # [N,K,2], [N,K]
+     centers = p[:, None, :] + (v + wind)[..., None, :] * t[None, :, None]
+
+
+realtime_reachability.x_batch_reachability__mutmut_222
+# realtime_reachability.x_batch_reachability__mutmut_222: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -51,7 +51,7 @@
+ 
+     visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
+     interference_factor = 1.0 + 2.0 * float(interference)
+-    eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -1]
++    eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -2]
+     # [N,K,2], [N,K]
+     centers = p[:, None, :] + (v + wind)[..., None, :] * t[None, :, None]
+     wind_sigma = float(wind_uncertainty_mps) * t[None, :]
+
+
+realtime_reachability.x_batch_reachability__mutmut_236
+# realtime_reachability.x_batch_reachability__mutmut_236: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -55,7 +55,7 @@
+     # [N,K,2], [N,K]
+     centers = p[:, None, :] + (v + wind)[..., None, :] * t[None, :, None]
+     wind_sigma = float(wind_uncertainty_mps) * t[None, :]
+-    uncertainty_radius = q * np.sqrt(eig_max[:, None] * visibility_factor * interference_factor + wind_sigma**2)
++    uncertainty_radius = q * np.sqrt(eig_max[:, None] * visibility_factor * interference_factor + wind_sigma * 2)
+     maneuver_radius = 0.5 * a[:, None] * t[None, :] ** 2
+     radii = uncertainty_radius + maneuver_radius + float(object_radius_m) + float(model_margin_m)
+     if not np.all(np.isfinite(centers)) or not np.all(np.isfinite(radii)):
+
+
+realtime_reachability.x_batch_reachability__mutmut_24
+# realtime_reachability.x_batch_reachability__mutmut_24: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -16,7 +16,7 @@
+     p = np.asarray(positions, dtype=np.float64)
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+-    t = np.asarray(times, dtype=np.float64)
++    t = np.asarray(times, dtype=None)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+
+
+realtime_reachability.x_batch_reachability__mutmut_26
+# realtime_reachability.x_batch_reachability__mutmut_26: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -16,7 +16,7 @@
+     p = np.asarray(positions, dtype=np.float64)
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+-    t = np.asarray(times, dtype=np.float64)
++    t = np.asarray(times, )
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+
+
+realtime_reachability.x_batch_reachability__mutmut_82
+# realtime_reachability.x_batch_reachability__mutmut_82: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -25,7 +25,7 @@
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+-    if t.size > 1 and np.any(np.diff(t) <= 0):
++    if t.size > 2 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_85
+# realtime_reachability.x_batch_reachability__mutmut_85: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -25,7 +25,7 @@
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+-    if t.size > 1 and np.any(np.diff(t) <= 0):
++    if t.size > 1 and np.any(np.diff(t) < 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_81
+# realtime_reachability.x_batch_reachability__mutmut_81: survived
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -25,7 +25,7 @@
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+-    if t.size > 1 and np.any(np.diff(t) <= 0):
++    if t.size >= 1 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_200
+# realtime_reachability.x_batch_reachability__mutmut_200: survived
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -49,7 +49,7 @@
+             object_radius_m < 0 or model_margin_m < 0):
+         raise ValueError("invalid time, acceleration or quantile")
+ 
+-    visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
++    visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 2.0))
+     interference_factor = 1.0 + 2.0 * float(interference)
+     eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -1]
+     # [N,K,2], [N,K]
+
+
+realtime_reachability.x_batch_reachability__mutmut_221
+# realtime_reachability.x_batch_reachability__mutmut_221: survived
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -51,7 +51,7 @@
+ 
+     visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
+     interference_factor = 1.0 + 2.0 * float(interference)
+-    eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -1]
++    eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, +1]
+     # [N,K,2], [N,K]
+     centers = p[:, None, :] + (v + wind)[..., None, :] * t[None, :, None]
+     wind_sigma = float(wind_uncertainty_mps) * t[None, :]
+
+
+realtime_reachability.x_batch_reachability__mutmut_34
+# realtime_reachability.x_batch_reachability__mutmut_34: survived
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -17,7 +17,7 @@
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+-    a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
++    a = np.asarray(max_acceleration, dtype=np.float64).reshape(-2)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+

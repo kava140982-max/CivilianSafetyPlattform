@@ -1,0 +1,24 @@
+⠋ Generating mutants
+    done in 5323ms (1 files mutated, 0 ignored, 1 unmodified)
+    Warning: 22 dependency file(s) changed since the last full run: MUTATION_TRIAGE_299.json, mutation_evidence/step10_mutmut_53.log, mutation_evidence/step10_shape_diagnostics_mutmut.log, mutation_evidence/step10_x_batch_mutant_diffs.txt, mutation_evidence/step11_nonfinite_exactdiag_mutmut.log, mutation_evidence/step11_nonfinite_mutant_diffs.txt, mutation_evidence/step12_diagnostic_mutant_diffs.txt, mutation_evidence/step12_diagnostics_mutmut.log, mutation_evidence/step13_diagnostic_mutant_diffs.txt, mutation_evidence/step13_more_diagnostics_mutmut.log, mutation_evidence/step14_exploratory_mutmut.log, mutation_evidence/step14_x_batch_mutant_diffs.txt, mutation_evidence/step6_focused_x_batch_reachability.log, mutation_evidence/step6_x_batch_mutants.txt, mutation_evidence/step6_x_batch_mutmut_results.txt, mutation_evidence/step7_selected_x_batch_mutmut.log, mutation_evidence/step7_x_batch_mutant_diffs.txt, mutation_evidence/step8_nonfinite_x_batch_mutmut.log, mutation_evidence/step9_dtype_x_batch_mutant_diffs.txt, mutation_evidence/step9_dtype_x_batch_mutmut.log, release_manifest.json, sbom_phase2.json
+    These cannot be tracked for behavioral changes, so cached results were kept.
+    If the changes affect your tests, delete the .mutants/ directory or set on_dependency_change = "rerun".
+    1 test file(s) changed since the last run: test_python_core_adversarial.py
+⠙ Listing all tests ⠹ Listing all tests
+Found 79 new or changed tests, rerunning stats collection
+⠸ Running stats    ⠼ Running stats⠴ Running stats
+    done
+    Re-testing 2 mutant(s) affected by the test changes
+⠦ Running clean tests⠧ Running clean tests⠇ Running clean tests⠏ Running clean tests
+    done
+⠋ Running forced fail test
+    done
+Running mutation testing
+⠙ 0/973  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠹ 2/973  🎉 2 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+10.54 mutations/second
+
+Mutant results
+--------------
+🎉 realtime_reachability.x_batch_reachability__mutmut_141
+🎉 realtime_reachability.x_batch_reachability__mutmut_152
+

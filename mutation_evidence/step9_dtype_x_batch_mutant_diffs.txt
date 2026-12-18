@@ -1,0 +1,152 @@
+Step 9: Exact diffs for ten killed float64 normalization mutants
+Date: 2026-12-18
+
+realtime_reachability.x_batch_reachability__mutmut_9
+# realtime_reachability.x_batch_reachability__mutmut_9: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -13,7 +13,7 @@
+     model_margin_m: float = 10.0,
+ ) -> Tuple[np.ndarray, np.ndarray]:
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+-    p = np.asarray(positions, dtype=np.float64)
++    p = np.asarray(positions, dtype=None)
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+
+
+realtime_reachability.x_batch_reachability__mutmut_11
+# realtime_reachability.x_batch_reachability__mutmut_11: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -13,7 +13,7 @@
+     model_margin_m: float = 10.0,
+ ) -> Tuple[np.ndarray, np.ndarray]:
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+-    p = np.asarray(positions, dtype=np.float64)
++    p = np.asarray(positions, )
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+
+
+realtime_reachability.x_batch_reachability__mutmut_14
+# realtime_reachability.x_batch_reachability__mutmut_14: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -14,7 +14,7 @@
+ ) -> Tuple[np.ndarray, np.ndarray]:
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+     p = np.asarray(positions, dtype=np.float64)
+-    v = np.asarray(velocities, dtype=np.float64)
++    v = np.asarray(velocities, dtype=None)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+
+
+realtime_reachability.x_batch_reachability__mutmut_16
+# realtime_reachability.x_batch_reachability__mutmut_16: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -14,7 +14,7 @@
+ ) -> Tuple[np.ndarray, np.ndarray]:
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+     p = np.asarray(positions, dtype=np.float64)
+-    v = np.asarray(velocities, dtype=np.float64)
++    v = np.asarray(velocities, )
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+
+
+realtime_reachability.x_batch_reachability__mutmut_19
+# realtime_reachability.x_batch_reachability__mutmut_19: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -15,7 +15,7 @@
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+     p = np.asarray(positions, dtype=np.float64)
+     v = np.asarray(velocities, dtype=np.float64)
+-    cov = np.asarray(covariances, dtype=np.float64)
++    cov = np.asarray(covariances, dtype=None)
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+
+
+realtime_reachability.x_batch_reachability__mutmut_21
+# realtime_reachability.x_batch_reachability__mutmut_21: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -15,7 +15,7 @@
+     """Return centers[N,K,2] and enclosing radii[N,K]."""
+     p = np.asarray(positions, dtype=np.float64)
+     v = np.asarray(velocities, dtype=np.float64)
+-    cov = np.asarray(covariances, dtype=np.float64)
++    cov = np.asarray(covariances, )
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+
+
+realtime_reachability.x_batch_reachability__mutmut_30
+# realtime_reachability.x_batch_reachability__mutmut_30: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -17,7 +17,7 @@
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+-    a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
++    a = np.asarray(max_acceleration, dtype=None).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_32
+# realtime_reachability.x_batch_reachability__mutmut_32: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -17,7 +17,7 @@
+     v = np.asarray(velocities, dtype=np.float64)
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+-    a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
++    a = np.asarray(max_acceleration, ).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_37
+# realtime_reachability.x_batch_reachability__mutmut_37: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -18,7 +18,7 @@
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+-    wind = np.asarray(wind_xy, dtype=np.float64)
++    wind = np.asarray(wind_xy, dtype=None)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+
+
+realtime_reachability.x_batch_reachability__mutmut_39
+# realtime_reachability.x_batch_reachability__mutmut_39: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -18,7 +18,7 @@
+     cov = np.asarray(covariances, dtype=np.float64)
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+-    wind = np.asarray(wind_xy, dtype=np.float64)
++    wind = np.asarray(wind_xy, )
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+

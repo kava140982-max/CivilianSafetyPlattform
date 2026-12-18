@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from unittest.mock import patch
 
 import numpy as np
@@ -140,6 +141,286 @@ def test_batch_reachability_rejects_nonfinite_acceleration_and_nonmonotonic_time
         batch_reachability(p, v, cov, np.array([0.0, 1.0]), np.array([np.nan]))
     with pytest.raises(ValueError):
         batch_reachability(p, v, cov, np.array([0.0, 1.0, 0.5]), np.array([0.0]))
+
+
+@pytest.mark.parametrize(
+    ("positions", "velocities", "covariances", "times", "acceleration"),
+    [
+        (np.empty((0, 2)), np.empty((0, 2)), np.empty((0, 2, 2)), [0.0], []),
+        ([[0.0, 0.0, 0.0]], [[0.0, 0.0, 0.0]], [np.eye(2)], [0.0], [0.0]),
+        ([[0.0, 0.0]], [[0.0, 0.0], [1.0, 1.0]], [np.eye(2)], [0.0], [0.0]),
+        ([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(3)], [0.0], [0.0]),
+        ([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0], [0.0, 1.0]),
+    ],
+)
+def test_batch_reachability_rejects_invalid_state_shapes(
+    positions, velocities, covariances, times, acceleration
+):
+    with pytest.raises(ValueError):
+        batch_reachability(positions, velocities, covariances, times, acceleration)
+
+
+@pytest.mark.parametrize(
+    ("field", "invalid_value"),
+    [
+        ("positions", [[float("nan"), 0.0]]),
+        ("velocities", [[0.0, float("inf")]]),
+        ("covariances", [[[1.0, 0.0], [0.0, float("nan")]]]),
+        ("max_acceleration", [float("inf")]),
+        ("wind_xy", [float("nan"), 0.0]),
+    ],
+)
+def test_batch_reachability_rejects_nonfinite_values_in_each_state_input(field, invalid_value):
+    kwargs = {
+        "positions": [[0.0, 0.0]],
+        "velocities": [[0.0, 0.0]],
+        "covariances": [np.eye(2)],
+        "times": [0.0, 1.0],
+        "max_acceleration": [0.0],
+        "wind_xy": [0.0, 0.0],
+    }
+    kwargs[field] = invalid_value
+    with pytest.raises(ValueError, match="^state contains non-finite values$"):
+        batch_reachability(**kwargs)
+
+
+@pytest.mark.parametrize(
+    "times",
+    [[], [[0.0, 1.0]], [0.0, float("nan")], [0.0, float("inf")], [-0.1, 0.0], [0.0, 1.0, 0.5]],
+)
+def test_batch_reachability_rejects_invalid_time_vectors(times):
+    with pytest.raises(ValueError):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], times, [0.0])
+
+
+@pytest.mark.parametrize(
+    ("kwargs",),
+    [
+        ({"wind_xy": [1.0]},),
+        ({"max_acceleration": -1.0},),
+        ({"q": 0.0},),
+        ({"q": -1.0},),
+        ({"wind_uncertainty_mps": -0.1},),
+        ({"visibility_m": 0.0},),
+        ({"interference": -0.1},),
+        ({"interference": 1.1},),
+        ({"object_radius_m": -0.1},),
+        ({"model_margin_m": -0.1},),
+    ],
+)
+def test_batch_reachability_rejects_invalid_parameter_ranges(kwargs):
+    inputs = {
+        "positions": [[0.0, 0.0]],
+        "velocities": [[0.0, 0.0]],
+        "covariances": [np.eye(2)],
+        "times": [0.0],
+        "max_acceleration": [0.0],
+    }
+    inputs.update(kwargs)
+    with pytest.raises(ValueError):
+        batch_reachability(**inputs)
+
+
+def test_batch_reachability_preserves_acceleration_vector_normalization():
+    centers, radii = batch_reachability(
+        [[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0, 1.0], 2.0,
+    )
+    assert centers.shape == (1, 2, 2)
+    assert radii.shape == (1, 2)
+
+
+@pytest.mark.parametrize("q", [0.5, 1.0, 2.0])
+def test_batch_reachability_accepts_positive_quantiles_at_and_below_one(q):
+    centers, radii = batch_reachability(
+        [[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0], [0.0],
+        q=q, visibility_m=1000.0, object_radius_m=0.0, model_margin_m=0.0,
+    )
+    assert centers.shape == (1, 1, 2)
+    assert radii[0, 0] == pytest.approx(q * np.sqrt(2.0))
+
+
+def test_batch_reachability_calculates_conservative_center_and_radius_components():
+    centers, radii = batch_reachability(
+        positions=[[1.0, 2.0]],
+        velocities=[[3.0, 4.0]],
+        covariances=[np.diag([1.0, 4.0])],
+        times=[0.0, 2.0],
+        max_acceleration=[2.0],
+        wind_xy=[0.5, -1.0],
+        wind_uncertainty_mps=1.0,
+        visibility_m=1000.0,
+        interference=0.5,
+        q=2.0,
+        object_radius_m=2.0,
+        model_margin_m=10.0,
+    )
+    np.testing.assert_allclose(centers, [[[1.0, 2.0], [8.0, 8.0]]])
+    np.testing.assert_allclose(radii, [[20.0, 16.0 + 2.0 * np.sqrt(20.0)]])
+
+
+def test_batch_reachability_radius_at_visibility_and_interference_boundaries():
+    centers, radii = batch_reachability(
+        positions=[[0.0, 0.0]],
+        velocities=[[0.0, 0.0]],
+        covariances=[np.diag([1.0, 4.0])],
+        times=[3.0],
+        max_acceleration=[2.0],
+        wind_uncertainty_mps=2.0,
+        visibility_m=100.0,
+        interference=1.0,
+        q=2.0,
+        object_radius_m=2.0,
+        model_margin_m=10.0,
+    )
+    np.testing.assert_allclose(centers, [[[0.0, 0.0]]])
+    # visibility factor is capped at 1 + 4; q*sigma includes wind variance,
+    # and maneuver uncertainty grows with t squared (not linearly in t).
+    expected = 2.0 * np.sqrt(4.0 * 5.0 * 3.0 + 6.0**2) + 9.0 + 2.0 + 10.0
+    assert radii[0, 0] == pytest.approx(expected)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["positions", "velocities", "covariances", "times", "max_acceleration", "wind_xy"],
+)
+def test_batch_reachability_normalizes_numeric_inputs_to_float64(field):
+    inputs = {
+        "positions": np.array([[0.0, 0.0]], dtype=np.float64),
+        "velocities": np.array([[1.0, 0.0]], dtype=np.float64),
+        "covariances": np.array([np.eye(2)], dtype=np.float64),
+        "times": np.array([0.0, 1.0], dtype=np.float64),
+        "max_acceleration": np.array([0.0], dtype=np.float64),
+        "wind_xy": np.array([0.0, 0.0], dtype=np.float64),
+    }
+    inputs[field] = inputs[field].astype(np.longdouble)
+    centers, radii = batch_reachability(**inputs)
+    assert centers.dtype == np.float64
+    assert radii.dtype == np.float64
+
+
+def test_batch_reachability_rejects_two_agent_acceleration_shape_mutation():
+    centers, radii = batch_reachability(
+        positions=[[0.0, 0.0], [10.0, 0.0]],
+        velocities=[[1.0, 0.0], [0.0, 1.0]],
+        covariances=[np.eye(2), np.eye(2)],
+        times=[0.0, 2.0],
+        max_acceleration=[1.0, 2.0],
+    )
+    assert centers.shape == (2, 2, 2)
+    assert radii.shape == (2, 2)
+
+
+@pytest.mark.parametrize(
+    ("positions", "velocities", "expected_message"),
+    [
+        ([[0.0, 0.0, 0.0]], [[0.0, 0.0, 0.0]], "positions and velocities must have shape (N,2)"),
+        ([[0.0, 0.0]], [[0.0, 0.0], [1.0, 1.0]], "positions and velocities must have shape (N,2)"),
+    ],
+)
+def test_batch_reachability_shape_errors_have_specific_diagnostic(positions, velocities, expected_message):
+    with pytest.raises(ValueError, match="^" + re.escape(expected_message) + "$"):
+        batch_reachability(positions, velocities, [np.eye(2)], [0.0], [0.0])
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        "covariances must be (N,2,2), acceleration must be (N,)",
+        "covariances must be (N,2,2), acceleration must be (N,)",
+        "covariances must be (N,2,2), acceleration must be (N,)",
+        "covariances must be (N,2,2), acceleration must be (N,)",
+    ],
+)
+def test_batch_reachability_covariance_shape_error_diagnostic(message):
+    with pytest.raises(ValueError, match="^" + re.escape(message) + "$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(3)], [0.0], [0.0])
+
+
+def test_batch_reachability_time_shape_error_has_specific_diagnostic():
+    with pytest.raises(
+        ValueError,
+        match="^times must be a non-empty finite 1-D array$",
+    ):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [], [0.0])
+
+
+def test_batch_reachability_nonfinite_time_has_specific_diagnostic():
+    with pytest.raises(ValueError, match="^times must be a non-empty finite 1-D array$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [np.nan], [0.0])
+
+
+def test_batch_reachability_nonincreasing_times_have_specific_diagnostic():
+    with pytest.raises(ValueError, match="^times must be strictly increasing$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0, 0.0], [0.0])
+
+
+def test_batch_reachability_wind_shape_error_has_specific_diagnostic():
+    with pytest.raises(ValueError, match="^wind_xy must have shape \\(2,\\)$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0], [0.0], wind_xy=[0.0, 0.0, 0.0])
+
+
+def test_batch_reachability_nonpositive_covariance_has_specific_diagnostic():
+    with pytest.raises(ValueError, match="^all covariance matrices must be positive definite$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.zeros((2, 2))], [0.0], [0.0])
+
+
+def test_batch_reachability_accepts_large_finite_positive_covariance():
+    covariance = np.diag([7e307, 7e307])
+    with np.errstate(over="ignore", invalid="ignore"):
+        _, radii = batch_reachability(
+            [[0.0, 0.0]], [[0.0, 0.0]], [covariance], [0.0], [0.0],
+        )
+    assert np.isfinite(radii).all()
+
+
+def test_batch_reachability_accepts_nearly_singular_positive_covariance():
+    b = np.float64(4.0656415056007175e-243)
+    a = np.float64(4.065641505600718e-243)
+    covariance = np.array([[a, b], [b, a]])
+    _, radii = batch_reachability(
+        [[0.0, 0.0]], [[0.0, 0.0]], [covariance], [0.0], [0.0],
+    )
+    assert np.isfinite(radii).all()
+
+
+def test_batch_reachability_preserves_subtle_positive_covariance_eigenvalue():
+    b = np.float64(4.217424351074127e145)
+    a = np.float64(4.2174243510741277e145)
+    covariance = np.array([[a, b], [b, a]])
+    _, radii = batch_reachability(
+        [[0.0, 0.0]], [[0.0, 0.0]], [covariance], [0.0], [0.0],
+    )
+    assert np.isfinite(radii).all()
+
+
+def test_batch_reachability_invalid_parameters_have_specific_diagnostic():
+    with pytest.raises(ValueError, match="^invalid time, acceleration or quantile$"):
+        batch_reachability([[0.0, 0.0]], [[0.0, 0.0]], [np.eye(2)], [0.0], [0.0], q=0.0)
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["wind_uncertainty_mps", "visibility_m", "interference", "q", "object_radius_m", "model_margin_m"],
+)
+def test_batch_reachability_nonfinite_scalar_identifies_parameter(field):
+    kwargs = {
+        "positions": [[0.0, 0.0]],
+        "velocities": [[0.0, 0.0]],
+        "covariances": [np.eye(2)],
+        "times": [0.0],
+        "max_acceleration": [0.0],
+        field: np.nan,
+    }
+    with pytest.raises(ValueError, match="^" + re.escape(field) + " must be finite$"):
+        batch_reachability(**kwargs)
+
+
+def test_batch_reachability_overflow_has_specific_diagnostic():
+    with np.errstate(over="ignore", invalid="ignore"):
+        with pytest.raises(ValueError, match="^reachability computation produced non-finite values$"):
+            batch_reachability(
+                [[1e308, 0.0]], [[1e308, 0.0]], [np.eye(2)], [2.0], [0.0],
+            )
 
 
 def test_broad_phase_pairs_match_bruteforce_overlap_reference():

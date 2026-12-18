@@ -1,0 +1,27 @@
+⠋ Generating mutants
+    done in 20ms (0 files mutated, 0 ignored, 2 unmodified)
+    Warning: 8 dependency file(s) changed since the last full run: MUTATION_TRIAGE_299.json, mutation_evidence/step6_focused_x_batch_reachability.log, mutation_evidence/step6_x_batch_mutants.txt, mutation_evidence/step6_x_batch_mutmut_results.txt, mutation_evidence/step7_selected_x_batch_mutmut.log, mutation_evidence/step7_x_batch_mutant_diffs.txt, release_manifest.json, sbom_phase2.json
+    These cannot be tracked for behavioral changes, so cached results were kept.
+    If the changes affect your tests, delete the .mutants/ directory or set on_dependency_change = "rerun".
+⠙ Listing all tests 
+⠹ Running clean tests⠸ Running clean tests
+    done
+⠼ Running forced fail test
+    done
+Running mutation testing
+⠴ 4/969  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0⠦ 5/969  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 2  🔇 0  🧙 0⠧ 14/969  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 11  🔇 0  🧙 0
+17.02 mutations/second
+
+Mutant results
+--------------
+🙁 realtime_reachability.x_batch_reachability__mutmut_108
+🙁 realtime_reachability.x_batch_reachability__mutmut_109
+🙁 realtime_reachability.x_batch_reachability__mutmut_110
+🙁 realtime_reachability.x_batch_reachability__mutmut_111
+🙁 realtime_reachability.x_batch_reachability__mutmut_112
+🙁 realtime_reachability.x_batch_reachability__mutmut_113
+🙁 realtime_reachability.x_batch_reachability__mutmut_116
+🙁 realtime_reachability.x_batch_reachability__mutmut_119
+🙁 realtime_reachability.x_batch_reachability__mutmut_122
+🙁 realtime_reachability.x_batch_reachability__mutmut_125
+

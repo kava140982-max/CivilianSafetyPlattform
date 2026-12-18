@@ -1,0 +1,154 @@
+Step 11 exact diffs for ten killed non-finite validation mutants
+Date: 2026-12-18
+
+realtime_reachability.x_batch_reachability__mutmut_108
+# realtime_reachability.x_batch_reachability__mutmut_108: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -38,8 +38,7 @@
+         "model_margin_m": model_margin_m,
+     }
+     if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+-            any(not np.isfinite(float(value)) for value in scalar_values.values())):
++            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) and any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+         raise ValueError("all covariance matrices must be positive definite")
+
+
+realtime_reachability.x_batch_reachability__mutmut_109
+# realtime_reachability.x_batch_reachability__mutmut_109: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -38,7 +38,7 @@
+         "model_margin_m": model_margin_m,
+     }
+     if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
++            np.any(~np.isfinite(cov)) and np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_110
+# realtime_reachability.x_batch_reachability__mutmut_110: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,8 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
++    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) and np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_111
+# realtime_reachability.x_batch_reachability__mutmut_111: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,7 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
++    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) and np.any(~np.isfinite(a)) or
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+
+
+realtime_reachability.x_batch_reachability__mutmut_112
+# realtime_reachability.x_batch_reachability__mutmut_112: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,7 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
++    if (np.any(~np.isfinite(p)) and np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+
+
+realtime_reachability.x_batch_reachability__mutmut_113
+# realtime_reachability.x_batch_reachability__mutmut_113: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,7 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
++    if (np.any(None) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+
+
+realtime_reachability.x_batch_reachability__mutmut_116
+# realtime_reachability.x_batch_reachability__mutmut_116: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,7 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
++    if (np.any(~np.isfinite(p)) or np.any(None) or np.any(~np.isfinite(a)) or
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+
+
+realtime_reachability.x_batch_reachability__mutmut_119
+# realtime_reachability.x_batch_reachability__mutmut_119: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -37,7 +37,7 @@
+         "object_radius_m": object_radius_m,
+         "model_margin_m": model_margin_m,
+     }
+-    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
++    if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(None) or
+             np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+
+
+realtime_reachability.x_batch_reachability__mutmut_122
+# realtime_reachability.x_batch_reachability__mutmut_122: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -38,7 +38,7 @@
+         "model_margin_m": model_margin_m,
+     }
+     if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
++            np.any(None) or np.any(~np.isfinite(wind)) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_125
+# realtime_reachability.x_batch_reachability__mutmut_125: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -38,7 +38,7 @@
+         "model_margin_m": model_margin_m,
+     }
+     if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
+-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
++            np.any(~np.isfinite(cov)) or np.any(None) or
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+

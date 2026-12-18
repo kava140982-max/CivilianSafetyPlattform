@@ -1,0 +1,152 @@
+Step 10 exact mutation diffs: shape and diagnostic mutants
+Date: 2026-12-18
+
+realtime_reachability.x_batch_reachability__mutmut_42
+# realtime_reachability.x_batch_reachability__mutmut_42: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -19,7 +19,7 @@
+     t = np.asarray(times, dtype=np.float64)
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+-    if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
++    if p.ndim != 2 and p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+
+
+realtime_reachability.x_batch_reachability__mutmut_52
+# realtime_reachability.x_batch_reachability__mutmut_52: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -20,7 +20,7 @@
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+-        raise ValueError("positions and velocities must have shape (N,2)")
++        raise ValueError(None)
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+
+
+realtime_reachability.x_batch_reachability__mutmut_53
+# realtime_reachability.x_batch_reachability__mutmut_53: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -20,7 +20,7 @@
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+-        raise ValueError("positions and velocities must have shape (N,2)")
++        raise ValueError("XXpositions and velocities must have shape (N,2)XX")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+
+
+realtime_reachability.x_batch_reachability__mutmut_54
+# realtime_reachability.x_batch_reachability__mutmut_54: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -20,7 +20,7 @@
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+-        raise ValueError("positions and velocities must have shape (N,2)")
++        raise ValueError("positions and velocities must have shape (n,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+
+
+realtime_reachability.x_batch_reachability__mutmut_55
+# realtime_reachability.x_batch_reachability__mutmut_55: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -20,7 +20,7 @@
+     a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+     wind = np.asarray(wind_xy, dtype=np.float64)
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+-        raise ValueError("positions and velocities must have shape (N,2)")
++        raise ValueError("POSITIONS AND VELOCITIES MUST HAVE SHAPE (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+
+
+realtime_reachability.x_batch_reachability__mutmut_63
+# realtime_reachability.x_batch_reachability__mutmut_63: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -22,7 +22,7 @@
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+-        raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
++        raise ValueError(None)
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_64
+# realtime_reachability.x_batch_reachability__mutmut_64: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -22,7 +22,7 @@
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+-        raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
++        raise ValueError("XXcovariances must be (N,2,2), acceleration must be (N,)XX")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_65
+# realtime_reachability.x_batch_reachability__mutmut_65: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -22,7 +22,7 @@
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+-        raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
++        raise ValueError("covariances must be (n,2,2), acceleration must be (n,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_66
+# realtime_reachability.x_batch_reachability__mutmut_66: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -22,7 +22,7 @@
+     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
+         raise ValueError("positions and velocities must have shape (N,2)")
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+-        raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
++        raise ValueError("COVARIANCES MUST BE (N,2,2), ACCELERATION MUST BE (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+
+
+realtime_reachability.x_batch_reachability__mutmut_76
+# realtime_reachability.x_batch_reachability__mutmut_76: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -24,7 +24,7 @@
+     if cov.shape != (p.shape[0], 2, 2) or a.shape != (p.shape[0],):
+         raise ValueError("covariances must be (N,2,2), acceleration must be (N,)")
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+-        raise ValueError("times must be a non-empty finite 1-D array")
++        raise ValueError(None)
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+

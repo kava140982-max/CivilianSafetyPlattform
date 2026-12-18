@@ -1,0 +1,18 @@
+⠋ Generating mutants
+    done in 22ms (0 files mutated, 0 ignored, 2 unmodified)
+    Warning: 11 dependency file(s) changed since the last full run: MUTATION_TRIAGE_299.json, mutation_evidence/step6_focused_x_batch_reachability.log, mutation_evidence/step6_x_batch_mutants.txt, mutation_evidence/step6_x_batch_mutmut_results.txt, mutation_evidence/step7_selected_x_batch_mutmut.log, mutation_evidence/step7_x_batch_mutant_diffs.txt, mutation_evidence/step8_nonfinite_x_batch_mutmut.log, mutation_evidence/step9_dtype_x_batch_mutant_diffs.txt, mutation_evidence/step9_dtype_x_batch_mutmut.log, release_manifest.json, sbom_phase2.json
+    These cannot be tracked for behavioral changes, so cached results were kept.
+    If the changes affect your tests, delete the .mutants/ directory or set on_dependency_change = "rerun".
+⠙ Listing all tests 
+⠹ Running clean tests⠸ Running clean tests
+    done
+⠼ Running forced fail test
+    done
+Running mutation testing
+⠴ 9/969  🎉 9 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠦ 10/969  🎉 10 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0
+8.26 mutations/second
+
+Mutant results
+--------------
+🎉 realtime_reachability.x_batch_reachability__mutmut_53
+

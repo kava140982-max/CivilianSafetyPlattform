@@ -32,7 +32,7 @@ def batch_reachability(
     v = np.asarray(velocities, dtype=np.float64)
     cov = np.asarray(covariances, dtype=np.float64)
     t = np.asarray(times, dtype=np.float64)
-    a = np.asarray(max_acceleration, dtype=np.float64).reshape(-1)
+    a = np.asarray(max_acceleration, dtype=np.float64).ravel()
     wind = np.asarray(wind_xy, dtype=np.float64)
     if p.ndim != 2 or p.shape[1] != 2 or p.shape[0] == 0 or v.shape != p.shape:
         raise ValueError("positions and velocities must have shape (N,2)")
@@ -53,9 +53,14 @@ def batch_reachability(
         "model_margin_m": model_margin_m,
     }
     if (np.any(~np.isfinite(p)) or np.any(~np.isfinite(v)) or np.any(~np.isfinite(a)) or
-            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind)) or
-            any(not np.isfinite(float(value)) for value in scalar_values.values())):
+            np.any(~np.isfinite(cov)) or np.any(~np.isfinite(wind))):
         raise ValueError("state contains non-finite values")
+    invalid_scalar = next(
+        (name for name, value in scalar_values.items() if not np.isfinite(float(value))),
+        None,
+    )
+    if invalid_scalar is not None:
+        raise ValueError(f"{invalid_scalar} must be finite")
     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
         raise ValueError("all covariance matrices must be positive definite")
     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or

@@ -1,0 +1,152 @@
+Step 12 exact diffs for ten killed validation diagnostic mutants
+Date: 2026-12-18
+
+realtime_reachability.x_batch_reachability__mutmut_87
+# realtime_reachability.x_batch_reachability__mutmut_87: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -26,7 +26,7 @@
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+-        raise ValueError("times must be strictly increasing")
++        raise ValueError(None)
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+     scalar_values = {
+
+
+realtime_reachability.x_batch_reachability__mutmut_88
+# realtime_reachability.x_batch_reachability__mutmut_88: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -26,7 +26,7 @@
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+-        raise ValueError("times must be strictly increasing")
++        raise ValueError("XXtimes must be strictly increasingXX")
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+     scalar_values = {
+
+
+realtime_reachability.x_batch_reachability__mutmut_89
+# realtime_reachability.x_batch_reachability__mutmut_89: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -26,7 +26,7 @@
+     if t.ndim != 1 or t.size == 0 or not np.all(np.isfinite(t)):
+         raise ValueError("times must be a non-empty finite 1-D array")
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+-        raise ValueError("times must be strictly increasing")
++        raise ValueError("TIMES MUST BE STRICTLY INCREASING")
+     if wind.shape != (2,):
+         raise ValueError("wind_xy must have shape (2,)")
+     scalar_values = {
+
+
+realtime_reachability.x_batch_reachability__mutmut_92
+# realtime_reachability.x_batch_reachability__mutmut_92: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -28,7 +28,7 @@
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+-        raise ValueError("wind_xy must have shape (2,)")
++        raise ValueError(None)
+     scalar_values = {
+         "wind_uncertainty_mps": wind_uncertainty_mps,
+         "visibility_m": visibility_m,
+
+
+realtime_reachability.x_batch_reachability__mutmut_93
+# realtime_reachability.x_batch_reachability__mutmut_93: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -28,7 +28,7 @@
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+-        raise ValueError("wind_xy must have shape (2,)")
++        raise ValueError("XXwind_xy must have shape (2,)XX")
+     scalar_values = {
+         "wind_uncertainty_mps": wind_uncertainty_mps,
+         "visibility_m": visibility_m,
+
+
+realtime_reachability.x_batch_reachability__mutmut_94
+# realtime_reachability.x_batch_reachability__mutmut_94: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -28,7 +28,7 @@
+     if t.size > 1 and np.any(np.diff(t) <= 0):
+         raise ValueError("times must be strictly increasing")
+     if wind.shape != (2,):
+-        raise ValueError("wind_xy must have shape (2,)")
++        raise ValueError("WIND_XY MUST HAVE SHAPE (2,)")
+     scalar_values = {
+         "wind_uncertainty_mps": wind_uncertainty_mps,
+         "visibility_m": visibility_m,
+
+
+realtime_reachability.x_batch_reachability__mutmut_151
+# realtime_reachability.x_batch_reachability__mutmut_151: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -42,7 +42,7 @@
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+-        raise ValueError("all covariance matrices must be positive definite")
++        raise ValueError(None)
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+
+
+realtime_reachability.x_batch_reachability__mutmut_152
+# realtime_reachability.x_batch_reachability__mutmut_152: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -42,7 +42,7 @@
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+-        raise ValueError("all covariance matrices must be positive definite")
++        raise ValueError("XXall covariance matrices must be positive definiteXX")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+
+
+realtime_reachability.x_batch_reachability__mutmut_153
+# realtime_reachability.x_batch_reachability__mutmut_153: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -42,7 +42,7 @@
+             any(not np.isfinite(float(value)) for value in scalar_values.values())):
+         raise ValueError("state contains non-finite values")
+     if np.any(np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0) <= 0):
+-        raise ValueError("all covariance matrices must be positive definite")
++        raise ValueError("ALL COVARIANCE MATRICES MUST BE POSITIVE DEFINITE")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+
+
+realtime_reachability.x_batch_reachability__mutmut_182
+# realtime_reachability.x_batch_reachability__mutmut_182: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -47,7 +47,7 @@
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+             interference < 0 or interference > 1 or
+             object_radius_m < 0 or model_margin_m < 0):
+-        raise ValueError("invalid time, acceleration or quantile")
++        raise ValueError(None)
+ 
+     visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
+     interference_factor = 1.0 + 2.0 * float(interference)
+

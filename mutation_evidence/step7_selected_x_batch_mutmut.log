@@ -1,0 +1,19 @@
+⠋ Generating mutants
+    done in 5035ms (2 files mutated, 0 ignored, 0 unmodified)
+⠙ Running stats     ⠹ Running stats⠸ Running stats⠼ Running stats⠴ Running stats
+    done
+⠦ Running clean tests⠧ Running clean tests⠇ Running clean tests
+    done
+⠏ Running forced fail test
+    done
+Running mutation testing
+⠋ 0/969  🎉 0 🫥 0  ⏰ 0  🤔 0  🙁 0  🔇 0  🧙 0⠙ 4/969  🎉 3 🫥 0  ⏰ 0  🤔 0  🙁 1  🔇 0  🧙 0
+13.81 mutations/second
+
+Mutant results
+--------------
+🎉 realtime_reachability.x_batch_reachability__mutmut_176
+🎉 realtime_reachability.x_batch_reachability__mutmut_192
+🙁 realtime_reachability.x_batch_reachability__mutmut_200
+🎉 realtime_reachability.x_batch_reachability__mutmut_242
+

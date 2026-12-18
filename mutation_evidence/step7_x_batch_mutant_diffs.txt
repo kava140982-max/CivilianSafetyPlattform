@@ -1,0 +1,46 @@
+Step 7 exact diffs for three killed x_batch_reachability mutants
+
+realtime_reachability.x_batch_reachability__mutmut_176
+# realtime_reachability.x_batch_reachability__mutmut_176: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -45,7 +45,7 @@
+         raise ValueError("all covariance matrices must be positive definite")
+     if (np.any(t < 0) or np.any(a < 0) or q <= 0 or
+             wind_uncertainty_mps < 0 or visibility_m <= 0 or
+-            interference < 0 or interference > 1 or
++            interference < 0 or interference >= 1 or
+             object_radius_m < 0 or model_margin_m < 0):
+         raise ValueError("invalid time, acceleration or quantile")
+ 
+
+
+realtime_reachability.x_batch_reachability__mutmut_192
+# realtime_reachability.x_batch_reachability__mutmut_192: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -49,7 +49,7 @@
+             object_radius_m < 0 or model_margin_m < 0):
+         raise ValueError("invalid time, acceleration or quantile")
+ 
+-    visibility_factor = 1.0 + min(4.0, 1000.0 / max(float(visibility_m), 1.0))
++    visibility_factor = 1.0 + min(5.0, 1000.0 / max(float(visibility_m), 1.0))
+     interference_factor = 1.0 + 2.0 * float(interference)
+     eig_max = np.linalg.eigvalsh((cov + cov.transpose(0, 2, 1)) / 2.0)[:, -1]
+     # [N,K,2], [N,K]
+
+
+realtime_reachability.x_batch_reachability__mutmut_242
+# realtime_reachability.x_batch_reachability__mutmut_242: killed
+--- realtime_reachability.py
++++ realtime_reachability.py
+@@ -56,7 +56,7 @@
+     centers = p[:, None, :] + (v + wind)[..., None, :] * t[None, :, None]
+     wind_sigma = float(wind_uncertainty_mps) * t[None, :]
+     uncertainty_radius = q * np.sqrt(eig_max[:, None] * visibility_factor * interference_factor + wind_sigma**2)
+-    maneuver_radius = 0.5 * a[:, None] * t[None, :] ** 2
++    maneuver_radius = 0.5 * a[:, None] * t[None, :] * 2
+     radii = uncertainty_radius + maneuver_radius + float(object_radius_m) + float(model_margin_m)
+     if not np.all(np.isfinite(centers)) or not np.all(np.isfinite(radii)):
+         raise ValueError("reachability computation produced non-finite values")
+
