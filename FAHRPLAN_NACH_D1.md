@@ -27,6 +27,8 @@ Der bereits eingeführte Vertrag `civilian-safety-trace/1.0` ist die verbindlich
 | D3-Abweichungsreport und Klassifikation | Python-Seite abgeschlossen | `scripts/deviation_classification.py` |
 | Installierbares CLI und öffentliche Schemas | abgeschlossen | `pyproject.toml`, `schemas/` |
 | HTML-Report und Release-Schema-Gate | abgeschlossen | `scripts/civilian_safety.py`, `scripts/release_checks.py` |
+| F1-Kandidatenquote und Bucket-Peak-Probe | Python-Seite abgeschlossen | `scripts/hardening_checks.py` |
+| F1-maschinenlesbare Decision-Codes | Python-Seite abgeschlossen | `production_pipeline.py` |
 | Technische Gesamtfreigabe | blockiert | Auditbefund D1-005 |
 
 ## M1 – D2: Adapter auf den gemeinsamen Trace bringen
@@ -111,6 +113,8 @@ Die Python-Seite von E1 ist umgesetzt. Das Julia-Release-Gate und ein echter CI-
 ## M4 – F: Erweiterte technische Härtung
 
 Diese Phase startet erst nach M2 und umfasst:
+
+F1 ist als erster Teil umgesetzt. Die Probe erzeugt für kollokierte Agenten ein deterministisches Ressourcenartefakt und klassifiziert überschrittene Kandidatenquoten als `FAIL`.
 
 - Hypothesis-Tests für kombinierte Grenzfälle.
 - Worst-Case-Szenarien mit kollokierten Agenten.

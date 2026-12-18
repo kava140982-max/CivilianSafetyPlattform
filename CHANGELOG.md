@@ -1,5 +1,11 @@
 # Changelog
 
+## F1 technical hardening (2026-12-18)
+
+- Deterministische Worst-Case-Probe für kollokierte Agenten, Kandidatenquote und Bucket-Peak ergänzt.
+- Maschinenlesbare Decision-Codes im Python-Core ergänzt, ohne die bestehende JSON-Kompatibilität zu verändern.
+- Grenzwerttests für `PASS`, `WARN`, `FAIL`, Bucket-Explosion und ungültige Probeparameter ergänzt.
+
 ## E1 packaging and release gates (2026-12-18)
 
 - Installierbares Python-Paket mit `civilian-safety`-Entry-Point und reproduzierbaren Projektmetadaten ergänzt.

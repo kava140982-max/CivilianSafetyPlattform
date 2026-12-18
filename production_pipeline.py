@@ -37,6 +37,15 @@ class DecisionState(str, Enum):
     FAIL_CLOSED = "FAIL_CLOSED"
 
 
+DECISION_STATUS_CODES = {
+    DecisionState.PASS: "SAFETY_PASS",
+    DecisionState.REVIEW: "SAFETY_REVIEW_REQUIRED",
+    DecisionState.MODEL_INVALID: "MODEL_INVALID",
+    DecisionState.COLLISION_POSSIBLE: "COLLISION_POSSIBLE",
+    DecisionState.FAIL_CLOSED: "FAIL_CLOSED",
+}
+
+
 @dataclass(frozen=True)
 class DynamicsBounds:
     max_speed_mps: np.ndarray
@@ -54,6 +63,11 @@ class SafetyDecision:
     solver_unknown_pairs: int
     model_invalid_objects: List[int]
     proof_records: List[Dict[str, Any]]
+
+    @property
+    def status_code(self) -> str:
+        """Stable machine-readable code while preserving the legacy JSON shape."""
+        return DECISION_STATUS_CODES[self.state]
 
     def to_json(self) -> str:
         data = asdict(self)

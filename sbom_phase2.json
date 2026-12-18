@@ -176,7 +176,7 @@
     },
     {
       "name": "production_pipeline.py",
-      "sha256": "aef0c492dc99cca0097cdc560ca3afeb8253034dc2f5d9d344cebd4643036d4a",
+      "sha256": "dad200fc91ad1e37fda647fef4edf51069b003c610d019ba5196c55bde689987",
       "type": "file"
     },
     {
@@ -275,6 +275,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/hardening_checks.py",
+      "sha256": "1026fbeac42a151f9c409056dd3ad61281b1a4ea6bc3eef8ba88446e0bb1c849",
+      "type": "file"
+    },
+    {
       "name": "scripts/python_trace.py",
       "sha256": "3fff7c5bcb431371ad251c41339575baa6c4cdc8753bda2b6858a97ea1458a38",
       "type": "file"
@@ -327,6 +332,11 @@
     {
       "name": "test_deviation_classification.py",
       "sha256": "8355ea1bb0b875ab1555d6e6a1b950d00a9623aba91395ac1fc814441a35b84a",
+      "type": "file"
+    },
+    {
+      "name": "test_hardening_checks.py",
+      "sha256": "6fabc7d3f008542f843395669d352002ef63a2bc82b5fc0f084194cdeb9d2ede",
       "type": "file"
     },
     {
