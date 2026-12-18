@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilian-safety.example/schemas/civilian-assurance-module-manifest-1.0.schema.json",
+  "title": "Civilian Assurance Module Manifest 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "module_id",
+    "version",
+    "domain",
+    "capabilities",
+    "entrypoint",
+    "input_contract",
+    "output_contract"
+  ],
+  "properties": {
+    "schema": { "const": "civilian-assurance-module-manifest/1.0" },
+    "module_id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$" },
+    "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "domain": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$" }
+    },
+    "entrypoint": { "type": "string", "minLength": 1 },
+    "input_contract": { "$ref": "#/$defs/contract" },
+    "output_contract": { "$ref": "#/$defs/contract" }
+  },
+  "$defs": {
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema", "version"],
+      "properties": {
+        "schema": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" }
+      }
+    }
+  }
+}

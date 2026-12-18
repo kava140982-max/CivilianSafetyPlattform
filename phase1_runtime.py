@@ -7,6 +7,7 @@ Aktuatorbefehle und geben keine externe Warnung oder Evakuierungsanordnung frei.
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
+import copy
 from enum import IntEnum, StrEnum
 import hashlib
 import json
@@ -132,17 +133,17 @@ class AuditChain:
         record = {
             "sequence": len(self._records),
             "event_type": event_type,
-            "payload": dict(payload),
+            "payload": copy.deepcopy(dict(payload)),
             "previous_hash": self._previous_hash,
         }
         digest = hashlib.sha256(self._canonical(record).encode("utf-8")).hexdigest()
         record["record_hash"] = digest
         self._records.append(record)
         self._previous_hash = digest
-        return dict(record)
+        return copy.deepcopy(record)
 
     def records(self) -> list[dict[str, Any]]:
-        return [dict(record) for record in self._records]
+        return copy.deepcopy(self._records)
 
     def verify(self) -> bool:
         previous = "0" * 64
@@ -162,7 +163,13 @@ class AuditChain:
     @classmethod
     def load_and_verify(cls, path: str | Path) -> "AuditChain":
         chain = cls()
-        chain._records = json.loads(Path(path).read_text(encoding="utf-8"))
+        try:
+            records = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise ValueError("audit chain is not valid JSON") from exc
+        if not isinstance(records, list):
+            raise ValueError("audit chain root must be a list")
+        chain._records = records
         chain._previous_hash = chain._records[-1]["record_hash"] if chain._records else "0" * 64
         if not chain.verify():
             raise ValueError("audit chain integrity verification failed")

@@ -19,7 +19,7 @@ dependencies = [
 civilian-safety = "scripts.civilian_safety:main"
 
 [tool.setuptools]
-py-modules = ["safety_benchmark"]
+py-modules = ["safety_benchmark", "module_registry", "universal_scenario", "failure_injection", "verification_engine", "evidence_bundle"]
 packages = ["scripts"]
 
 [tool.setuptools.package-data]

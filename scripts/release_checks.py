@@ -19,6 +19,11 @@ sys.path.insert(0, str(ROOT))
 from phase2_security import build_sbom, canonical_json  # noqa: E402
 
 SCHEMA_FILES = {
+    "civilian-assurance-module-manifest/1.0": ROOT / "schemas/civilian-assurance-module-manifest-1.0.schema.json",
+    "universal-scenario/1.0": ROOT / "schemas/universal-scenario-1.0.schema.json",
+    "failure-injection/1.0": ROOT / "schemas/failure-injection-1.0.schema.json",
+    "verification-result/1.0": ROOT / "schemas/verification-result-1.0.schema.json",
+    "evidence-bundle/1.0": ROOT / "schemas/evidence-bundle-1.0.schema.json",
     "civilian-safety-report/1.0": ROOT / "schemas/civilian-safety-report-1.0.schema.json",
     "civilian-safety-trace/1.0": ROOT / "schemas/civilian-safety-trace-1.0.schema.json",
     "civilian-safety-deviation/1.0": ROOT / "schemas/civilian-safety-deviation-1.0.schema.json",

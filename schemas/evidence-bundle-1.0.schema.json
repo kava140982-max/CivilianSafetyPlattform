@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilian-safety.invalid/schemas/evidence-bundle-1.0.schema.json",
+  "title": "Universal Assurance Evidence Bundle 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "created_at", "artifacts", "verification_results"],
+  "properties": {
+    "schema": {"const": "evidence-bundle/1.0"},
+    "run_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{7,127}$"},
+    "created_at": {"type": "string", "minLength": 1},
+    "artifacts": {"type": "array", "minItems": 1, "maxItems": 4096, "items": {"type": "object", "additionalProperties": false, "required": ["path", "role", "sha256", "size"], "properties": {"path": {"type": "string", "pattern": "^(?!/)(?!.*(?:^|/)\\.\\.(?:/|$)).+"}, "role": {"type": "string", "minLength": 1}, "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}, "size": {"type": "integer", "minimum": 0}}}},
+    "verification_results": {"type": "array", "minItems": 1, "items": {"$ref": "verification-result-1.0.schema.json"}}
+  }
+}

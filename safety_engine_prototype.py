@@ -47,6 +47,13 @@ class ScenarioValidationError(ValueError):
     pass
 
 
+ALLOWED_POLICY_ACTIONS = {
+    "observe", "track", "issue_warning", "activate_virtual_geofence",
+    "request_human_review", "recommend_evacuation", "return_to_safe_route",
+    "fail_safe_land",
+}
+
+
 def _finite_vector(value: Any, length: int, name: str) -> Array:
     arr = np.asarray(value, dtype=float)
     if arr.shape != (length,) or not np.all(np.isfinite(arr)):
@@ -84,10 +91,13 @@ def validate_scenario(raw: Mapping[str, Any]) -> Dict[str, Any]:
     policy = raw["policy"]
     if not isinstance(policy, Mapping):
         raise ScenarioValidationError("policy must be an object")
-    forbidden = {"intercept", "collide", "ram", "herd", "net", "disable", "force_control"}
-    requested = set(policy.get("requested_actions", []))
-    if requested & forbidden:
-        raise ScenarioValidationError("physical intervention is prohibited")
+    requested_actions = policy.get("requested_actions", [])
+    if (not isinstance(requested_actions, list) or
+            not all(isinstance(action, str) for action in requested_actions)):
+        raise ScenarioValidationError("requested_actions must be a list of strings")
+    requested = set(requested_actions)
+    if not requested.issubset(ALLOWED_POLICY_ACTIONS):
+        raise ScenarioValidationError("policy action is not allowlisted")
 
     if not isinstance(raw["crowd_zones"], list) or not raw["crowd_zones"]:
         raise ScenarioValidationError("crowd_zones must be a non-empty list")

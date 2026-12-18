@@ -1,0 +1,16 @@
+{
+  "schema": "civilian-assurance-module-manifest/1.0",
+  "module_id": "civilian-safety-reference",
+  "version": "1.0.0",
+  "domain": "civilian-safety",
+  "capabilities": ["offline-simulation", "synthetic-benchmark", "trace-export"],
+  "entrypoint": "safety_benchmark:run_benchmark",
+  "input_contract": {
+    "schema": "civilian-safety-benchmark-request",
+    "version": "1.0.0"
+  },
+  "output_contract": {
+    "schema": "civilian-safety-report/1.0",
+    "version": "1.0.0"
+  }
+}

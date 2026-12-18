@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://civilian-safety.invalid/schemas/verification-result-1.0.schema.json",
+  "title": "Verification Result 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "run_id", "status", "rule_id", "input_sha256", "evidence", "assumptions"],
+  "properties": {
+    "schema": {"const": "verification-result/1.0"},
+    "run_id": {"type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._:-]{7,127}$"},
+    "status": {"enum": ["PASS", "FAIL", "REVIEW", "UNKNOWN", "NOT_APPLICABLE"]},
+    "rule_id": {"type": "string", "pattern": "^[a-z][a-z0-9]*(?:[-_.][a-z0-9]+)*$"},
+    "input_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "evidence": {"type": "object", "additionalProperties": false, "required": ["complete", "summary"], "properties": {"complete": {"type": "boolean"}, "summary": {"type": "string", "maxLength": 4096}}},
+    "assumptions": {"type": "array", "maxItems": 128, "items": {"type": "string", "maxLength": 1024}}
+  }
+}

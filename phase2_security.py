@@ -58,11 +58,16 @@ def _walk_keys(value: Any, path: str = ""):
 
 def load_secure_config(path: str | Path) -> dict[str, Any]:
     """Load a configuration only if civilian safety invariants are explicit."""
-    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SecurityConfigurationError("configuration is not valid JSON") from exc
     if not isinstance(data, dict):
         raise SecurityConfigurationError("configuration must be an object")
     for location, key in _walk_keys(data):
-        if key in FORBIDDEN_SECRET_KEYS:
+        if key in FORBIDDEN_SECRET_KEYS or any(
+            marker in key for marker in ("password", "secret", "token", "credential", "private_key", "api_key")
+        ):
             raise SecurityConfigurationError(f"secret-like configuration key forbidden: {location}")
     policy = data.get("safety_policy")
     if not isinstance(policy, dict):
