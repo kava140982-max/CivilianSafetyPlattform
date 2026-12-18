@@ -258,7 +258,7 @@
     {
       "type": "file",
       "name": "phase2_security.py",
-      "sha256": "468e1c46d765d9e3743f37e5128545244a7acabcc680415683af7a925c270c15"
+      "sha256": "5ba812a604e1c830268a413efa97990bb480517327c735035d8b01a92191eb1c"
     },
     {
       "type": "file",
@@ -303,7 +303,7 @@
     {
       "type": "file",
       "name": "pyproject.toml",
-      "sha256": "c003cc2ecb21a1d9bba61186af019e92e47ab4fb314501774511f51cf5ac195d"
+      "sha256": "2dede60d141a4ae7bd44a69d9d8c305ea5fe238052b6f4f9a9dd0a3341438c70"
     },
     {
       "type": "file",
@@ -593,7 +593,7 @@
     {
       "type": "file",
       "name": "test_release_checks.py",
-      "sha256": "e3234dcaabcd8a1512d42080d5e09d45ee6800af19b431cd5cb5e499996772d4"
+      "sha256": "0db4625b0bf7bfa1c2a334c9cd39f6dc0a588f71e1279e69d4c8a6fc7820fe2c"
     },
     {
       "type": "file",
