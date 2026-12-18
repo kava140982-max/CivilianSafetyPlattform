@@ -1,8 +1,8 @@
 # Fahrplan nach D1: Trace-Vertrag bis unabhängige Bewertung
 
-**Projekt:** CivilianSafetyPlattform  
-**Ausgangspunkt:** D1 abgeschlossen  
-**Ziel:** geprüfter, reproduzierbarer Offline-Forschungsbenchmark  
+**Projekt:** CivilianSafetyPlattform
+**Ausgangspunkt:** D1 abgeschlossen
+**Ziel:** geprüfter, reproduzierbarer Offline-Forschungsbenchmark
 **Technische Gesamtfreigabe:** bleibt bis zum Abschluss der Gates `BLOCKED`
 
 ## Leitentscheidung
