@@ -16,11 +16,14 @@ Der bereits eingeführte Vertrag `civilian-safety-trace/1.0` ist die verbindlich
 | Bereich | Stand | Nachweis |
 |---|---|---|
 | Versionierter Trace-Vertrag | abgeschlossen | `trace_contract.json` |
+| Kanonischer Szenario-Input | Python-Seite abgeschlossen | `examples/canonical_trace_scenario.json` |
+| Python-Trace-Adapter | abgeschlossen für D2-Python-Scope | `scripts/python_trace.py` |
 | Fail-closed-Validator und Normalizer | abgeschlossen | `scripts/trace_contract.py` |
 | Python-Regression | bestanden | 323 Tests und 2 Subtests |
 | Release-/SBOM-Prüfung | bestanden | `scripts/release_checks.py` |
 | Julia-Ausführung in der aktuellen Umgebung | offen | Julia-Runtime nicht verfügbar |
-| Numerische Python-/Julia-Parität | offen | D2 und D3 erforderlich |
+| Julia-Trace-Adapter | offen | Julia-Runtime nicht verfügbar |
+| Numerische Python-/Julia-Parität | offen | D2-Julia und D3 erforderlich |
 | Technische Gesamtfreigabe | blockiert | Auditbefund D1-005 |
 
 ## M1 – D2: Adapter auf den gemeinsamen Trace bringen

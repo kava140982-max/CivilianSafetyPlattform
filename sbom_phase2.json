@@ -85,6 +85,11 @@
       "type": "file"
     },
     {
+      "name": "examples/canonical_trace_scenario.json",
+      "sha256": "23b21c49e0c06dfe661368a2a91cadf2050f2a94afa27cfa80d072fb272a673f",
+      "type": "file"
+    },
+    {
       "name": "examples/dynamic_crowd.json",
       "sha256": "93dea450432abb12d8093a458e2943365ac465b41578294397d641a06267aa7c",
       "type": "file"
@@ -240,6 +245,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/python_trace.py",
+      "sha256": "3fff7c5bcb431371ad251c41339575baa6c4cdc8753bda2b6858a97ea1458a38",
+      "type": "file"
+    },
+    {
       "name": "scripts/release_checks.py",
       "sha256": "ae779d68c81938cb72dfaa616f1a7ff96f0a265a8fb153daa7d6b515d6ed3d96",
       "type": "file"
@@ -332,6 +342,11 @@
     {
       "name": "test_python_core_adversarial.py",
       "sha256": "ba35b6ac586b3684e173a86b9ecb8ea46434dbb23b38303ba43c01441e5b737a",
+      "type": "file"
+    },
+    {
+      "name": "test_python_trace.py",
+      "sha256": "4ec19637b518e6e1bfd7ed003664e4daac81e9bda59d3acfb8c9d098a3a689bd",
       "type": "file"
     },
     {

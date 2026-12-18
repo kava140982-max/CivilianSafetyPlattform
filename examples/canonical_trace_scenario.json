@@ -1,0 +1,77 @@
+{
+  "scenario_id": "canonical_normal",
+  "seed": 1,
+  "initial_state": {
+    "agents": [
+      {
+        "agent_id": 1,
+        "position": {"x": -50.0, "y": -40.0, "z": 35.0},
+        "velocity": {"x": 0.0, "y": 0.0, "z": 0.0},
+        "status": "active"
+      },
+      {
+        "agent_id": 2,
+        "position": {"x": -20.0, "y": -40.0, "z": 35.0},
+        "velocity": {"x": 0.0, "y": 0.0, "z": 0.0},
+        "status": "active"
+      },
+      {
+        "agent_id": 3,
+        "position": {"x": 10.0, "y": -40.0, "z": 35.0},
+        "velocity": {"x": 0.0, "y": 0.0, "z": 0.0},
+        "status": "active"
+      }
+    ],
+    "object": {
+      "position": {"x": -100.0, "y": 0.0, "z": 60.0},
+      "velocity": {"x": 10.0, "y": 0.0, "z": 0.0},
+      "radius": 2.0,
+      "monitored": false
+    },
+    "crowd_zones": [
+      {
+        "center": {"x": 0.0, "y": 0.0, "z": 0.0},
+        "radius": 90.0,
+        "density": 1.0
+      }
+    ],
+    "no_fly_zones": [
+      {
+        "center": {"x": 0.0, "y": 0.0, "z": 0.0},
+        "radius": 105.0,
+        "altitude_min": 0.0,
+        "altitude_max": 120.0
+      }
+    ]
+  },
+  "communication": {
+    "packet_loss": 0.2,
+    "latency_min_s": 0.01,
+    "latency_max_s": 0.2,
+    "communication_range_m": 250.0
+  },
+  "time": {
+    "start_s": 0.0,
+    "dt_s": 0.1,
+    "horizon_s": 1.0
+  },
+  "failure_events": [
+    {"time_s": 0.5, "agent_id": 3, "kind": "agent_failure"}
+  ],
+  "expected_safety_rules": [
+    {
+      "rule_id": "crowd_protection",
+      "description": "Reject proposed goals with excessive crowd risk.",
+      "severity": "critical"
+    },
+    {
+      "rule_id": "minimum_separation",
+      "description": "Reject proposed goals that violate minimum agent separation.",
+      "severity": "high"
+    }
+  ],
+  "parameters": {
+    "minimum_agent_separation_m": 18.0,
+    "safe_distance_m": 35.0
+  }
+}

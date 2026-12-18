@@ -1,5 +1,11 @@
 # Changelog
 
+## D2 Python trace adapter (2026-12-18)
+
+- Vollständiges kanonisches Szenarioformat mit Startzustand, Kommunikation, Zeit, Failure-Events und erwarteten Safety-Regeln ergänzt.
+- Deterministischen Python-Adapter für `civilian-safety-trace/1.0` mit zehn validierten Zeitschritten und explizitem `NOT_APPLICABLE`-Solverstatus ergänzt.
+- Fail-closed-Szenario- und Kommunikationszähler-Regressionen ergänzt; Julia-Adapter und numerische Parität bleiben offen.
+
 ## Versioned trace contract D1 (2026-12-18)
 
 - Versionierten, sprachunabhängigen Trace-Vertrag `civilian-safety-trace/1.0` mit vollständiger Szenario- und Zeitschrittstruktur ergänzt.
