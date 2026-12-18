@@ -155,6 +155,19 @@ def test_broad_phase_grid_is_a_superset_of_exact_pairs_for_seeded_clouds():
         assert exact <= grid
 
 
+@pytest.mark.parametrize("seed", [0, 1, 7, 42, 20261218])
+@pytest.mark.parametrize("cell_size", [0.25, 1.0, 10.0, 50.0])
+def test_broad_phase_grid_matches_exact_pairs_across_seeds_and_cell_boundaries(seed, cell_size):
+    rng = np.random.default_rng(seed)
+    centers = rng.uniform(-50.0, 50.0, size=(17, 4, 2))
+    radii = rng.uniform(0.0, 4.0, size=(17, 4))
+    exact = {tuple(map(int, row)) for row in broad_phase_pairs(centers, radii)}
+    grid = {tuple(map(int, row)) for row in broad_phase_grid(
+        centers, radii, cell_size=cell_size,
+    )}
+    assert grid == exact
+
+
 def test_broad_phase_rejects_empty_or_malformed_pair_arrays():
     with pytest.raises(ValueError):
         broad_phase_pairs(np.empty((0, 1, 2)), np.empty((0, 1)))
@@ -578,6 +591,16 @@ def test_pair_broad_phase_normalizes_large_integer_radii_before_pair_arithmetic(
     centers = np.array([[[0.0, 0.0]], [[1.0e10, 0.0]]])
     radii = np.array([[2**62], [2**62]], dtype=np.int64)
     assert {tuple(row) for row in broad_phase_pairs(centers, radii)} == {(0, 0, 1)}
+
+
+def test_grid_broad_phase_normalizes_large_integer_radii_before_cell_arithmetic():
+    """The grid applies its float64 radius contract before bucketing."""
+    centers = np.array([[[0.0, 0.0]], [[1.0e10, 0.0]]])
+    radii = np.array([[2**62], [2**62]], dtype=np.int64)
+    actual = {tuple(map(int, row)) for row in broad_phase_grid(
+        centers, radii, cell_size=1.0e20,
+    )}
+    assert actual == {(0, 0, 1)}
 
 
 @pytest.mark.parametrize("broad_phase", [broad_phase_pairs, broad_phase_grid])

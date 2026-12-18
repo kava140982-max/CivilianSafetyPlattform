@@ -1,0 +1,75 @@
+{
+  "baseline_kind": "development-reference-only",
+  "not_a_claim": "timing reference for this environment; not a portable real-time limit",
+  "numpy": "2.5.5",
+  "profiles": [
+    "sparse",
+    "dense",
+    "cell-boundary",
+    "collocated"
+  ],
+  "python": "3.12.3",
+  "results": {
+    "cell-boundary:250": {
+      "frames": 4,
+      "objects": 250,
+      "p50_seconds": 0.014020915999935823
+    },
+    "cell-boundary:50": {
+      "frames": 4,
+      "objects": 50,
+      "p50_seconds": 0.0010317499999246138
+    },
+    "cell-boundary:500": {
+      "frames": 4,
+      "objects": 500,
+      "p50_seconds": 0.04592996899998525
+    },
+    "collocated:250": {
+      "frames": 4,
+      "objects": 250,
+      "p50_seconds": 2.3124638730000697
+    },
+    "collocated:50": {
+      "frames": 4,
+      "objects": 50,
+      "p50_seconds": 0.08760886899995057
+    },
+    "collocated:500": {
+      "frames": 4,
+      "objects": 500,
+      "p50_seconds": 9.391337082999826
+    },
+    "dense:250": {
+      "frames": 4,
+      "objects": 250,
+      "p50_seconds": 0.09917818900009934
+    },
+    "dense:50": {
+      "frames": 4,
+      "objects": 50,
+      "p50_seconds": 0.0041244969999070236
+    },
+    "dense:500": {
+      "frames": 4,
+      "objects": 500,
+      "p50_seconds": 0.4005430070000102
+    },
+    "sparse:250": {
+      "frames": 4,
+      "objects": 250,
+      "p50_seconds": 0.0037255700000287106
+    },
+    "sparse:50": {
+      "frames": 4,
+      "objects": 50,
+      "p50_seconds": 0.000745413999993616
+    },
+    "sparse:500": {
+      "frames": 4,
+      "objects": 500,
+      "p50_seconds": 0.007637882000040008
+    }
+  },
+  "seed": 20261218
+}

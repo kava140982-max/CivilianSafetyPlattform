@@ -1,7 +1,7 @@
 JULIA ?= $(shell command -v julia 2>/dev/null || true)
 PYTHON ?= python3
 
-.PHONY: test fuzz bench reproduce audit lint coverage python-core-test python-core-coverage python-core-mutation
+.PHONY: test fuzz bench broad-phase-bench reproduce audit lint coverage python-core-test python-core-coverage python-core-mutation
 
 test:
 		@test -n "$(JULIA)" || (echo "Julia 1.9+ erforderlich; bitte JULIA setzen oder Julia installieren."; exit 127)
@@ -14,6 +14,9 @@ fuzz:
 bench:
 		@test -n "$(JULIA)" || (echo "Julia 1.9+ erforderlich; bitte JULIA setzen oder Julia installieren."; exit 127)
 		$(JULIA) --startup-file=no --project=. benchmark_runner.jl config.json report.json
+
+broad-phase-bench:
+		$(PYTHON) scripts/benchmark_broad_phase_grid.py --baseline benchmarks/broad_phase_grid_baseline.json --output broad_phase_grid_benchmark.json
 
 reproduce:
 		@test -n "$(JULIA)" || (echo "Julia 1.9+ erforderlich; bitte JULIA setzen oder Julia installieren."; exit 127)

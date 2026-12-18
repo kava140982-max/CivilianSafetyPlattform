@@ -21,7 +21,8 @@ Die wichtigsten Modellbestandteile sind:
 - dynamische Menschenzonen und No-Fly-Bereiche,
 - Safety-Blocks und persistente Emergency-Brake-Entscheidungen,
 - JSON-Rohberichte und Zellaggregate,
-- reproduzierbare Multi-Seed-Benchmarks.
+- reproduzierbare Multi-Seed-Benchmarks,
+- deterministische Broad-Phase-Cross-Checks und mehrprofilige Skalierungsbenchmarks.
 
 Die Sicherheitslogik ist fail-closed: Wenn eine geplante Beobachtungsposition nicht ausreichend sicher geprüft werden kann, wird sie blockiert oder der Agent bleibt stehen.
 
@@ -147,6 +148,8 @@ make fuzz
 Die Python-Core-Abnahme läuft in einem eigenen CI-Job ohne Julia. Hypothesis prüft reproduzierbar 30.000 generierte Fälle. Gezielte Mutationen prüfen die zentrale Pipeline und Reachability. Julia bleibt ein getrennter Forschungs-/Benchmarkjob. Der aktuelle Testbericht, Coverage-Werte, Mutationsergebnisse und synthetische Laufzeitmessungen stehen in `PYTHON_CORE_ACCEPTANCE.md` und `python_core_benchmark.json`.
 
 Die SBOM erfasst Python-, Julia-, JSON- und TOML-Dateien rekursiv. Änderungen an diesen Artefakten müssen die Digest-Prüfung und die CI erneut durchlaufen.
+
+Der technische Vertrag der Python-Kernfunktionen steht in [`API_CONTRACT.md`](API_CONTRACT.md). Die aktuelle Klassifikation der Mutation-Survivors und des Performance-Timeouts steht in [`MUTATION_SURVIVOR_CLASSIFICATION.md`](MUTATION_SURVIVOR_CLASSIFICATION.md). Der mehrprofilige Broad-Phase-Benchmark kann mit `make broad-phase-bench` ausgeführt werden; er berichtet p50-, p95- und p99-Zeiten sowie die Gleichheit zum exakten Paar-Oracle. Die Zeiten sind Entwicklungsindikatoren und keine hardwareunabhängigen Echtzeitgrenzen.
 
 Direkter Aufruf:
 
