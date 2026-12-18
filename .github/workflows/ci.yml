@@ -37,8 +37,16 @@ jobs:
         run: python -m pytest -q test_sprint4_adversarial.py
       - name: Run independent evaluator process gate
         run: |
+          set -o pipefail
+          set +e
           printf '%s\n' '{"schema":"evidence-bundle/1.0","run_id":"ci-run-1","created_at":"ci","artifacts":[],"verification_results":[]}' \
-            | python independent_evaluator.py && exit 1 || test $? -eq 1
+            | python independent_evaluator.py
+          status=$?
+          set -e
+          if [[ "$status" -ne 1 ]]; then
+            echo "Expected fail-closed exit status 1, got $status" >&2
+            exit 1
+          fi
       - name: Check report and SBOM integrity
         run: python scripts/release_checks.py
       - name: Run Python Core regression and 30,000 generated property examples

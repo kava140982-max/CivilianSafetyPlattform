@@ -28,7 +28,7 @@ scripts = ["*.py"]
 
 [tool.mutmut]
 source_paths = ["production_pipeline.py", "realtime_reachability.py"]
-also_copy = ["sweep_and_broadphase.py", "formal_verifier.py", "safety_engine_prototype.py"]
+also_copy = ["sweep_and_broadphase.py", "formal_verifier.py", "safety_engine_prototype.py", "validation_contracts.py"]
 pytest_add_cli_args = ["-q"]
 pytest_add_cli_args_test_selection = [
   "test_production_pipeline.py",
