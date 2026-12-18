@@ -14,6 +14,7 @@ import platform
 import statistics
 import sys
 import time
+import tracemalloc
 from pathlib import Path
 
 import numpy as np
@@ -59,6 +60,10 @@ def measure(centers: np.ndarray, radii: np.ndarray, repeats: int) -> dict[str, o
         if actual_set != exact:
             raise AssertionError("grid result differs from exact broad-phase oracle")
         result_counts.append(len(actual_set))
+    tracemalloc.start()
+    traced_result = broad_phase_grid(centers, radii, cell_size=10.0)
+    _, peak_allocated_bytes = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
     objects, frames, _ = centers.shape
     shared_bucket_checks = frames * objects * (objects - 1) // 2
     return {
@@ -71,8 +76,11 @@ def measure(centers: np.ndarray, radii: np.ndarray, repeats: int) -> dict[str, o
         "min_seconds": min(elapsed),
         "max_seconds": max(elapsed),
         "exact_pair_count_per_run": result_counts,
+        "candidate_count_per_run": result_counts,
+        "peak_traced_bytes_one_run": peak_allocated_bytes,
         "shared_bucket_pair_checks_lower_bound": shared_bucket_checks,
         "grid_result_matches_exact_oracle": True,
+        "traced_result_shape": list(traced_result.shape),
     }
 
 

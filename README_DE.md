@@ -151,6 +151,8 @@ Die SBOM erfasst Python-, Julia-, JSON- und TOML-Dateien rekursiv. Änderungen a
 
 Der technische Vertrag der Python-Kernfunktionen steht in [`API_CONTRACT.md`](API_CONTRACT.md). Die aktuelle Klassifikation der Mutation-Survivors und des Performance-Timeouts steht in [`MUTATION_SURVIVOR_CLASSIFICATION.md`](MUTATION_SURVIVOR_CLASSIFICATION.md). Der mehrprofilige Broad-Phase-Benchmark kann mit `make broad-phase-bench` ausgeführt werden; er berichtet p50-, p95- und p99-Zeiten sowie die Gleichheit zum exakten Paar-Oracle. Die Zeiten sind Entwicklungsindikatoren und keine hardwareunabhängigen Echtzeitgrenzen.
 
+`make cross-replay` beziehungsweise `scripts/cross_replay_contract.py` prüft drei repräsentative Szenarien gegen einen gemeinsamen sprachunabhängigen Replay-Vertrag. Dieser Nachweis prüft Wertebereiche, Zähler- und Statusinvarianten; er behauptet ausdrücklich keine numerische Gleichheit der unterschiedlichen Python- und Julia-Modelle. Die Freigabestufen und die vor praktischer Nutzung erforderlichen unabhängigen Nachweise stehen in [`GOVERNANCE_AND_SAFETY_GATES.md`](GOVERNANCE_AND_SAFETY_GATES.md).
+
 Direkter Aufruf:
 
 ```bash

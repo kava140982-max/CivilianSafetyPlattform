@@ -94,6 +94,7 @@ jobs:
           cp report.json report-first.json
           julia --startup-file=no --project=. scripts/reproduce.jl
           cmp --silent report-first.json report.json
+          python scripts/cross_replay_contract.py --julia-report report.json --output cross_replay.json
           python scripts/release_checks.py
       - name: Upload Julia diagnostics and report
         if: always()
@@ -106,6 +107,7 @@ jobs:
             julia-fuzz.log
             report.json
             sbom_phase2.json
+            cross_replay.json
 
   broad-phase-hardening:
     runs-on: ubuntu-latest
