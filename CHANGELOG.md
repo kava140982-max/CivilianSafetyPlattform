@@ -1,5 +1,11 @@
 # Changelog
 
+## D3 deviation classification (2026-12-18)
+
+- Versionierten Abweichungsreport-Vertrag `civilian-safety-deviation/1.0` ergänzt.
+- Erstabweichung, Feldwerte, Delta, Toleranz und deterministische Klassifikation für Zeitmodell, Kommunikation, Failure-Injection, numerische und Safety-Abweichungen ergänzt.
+- Greedy Delta-Debugging für reproduzierbare Szenarien und Regressionstests ergänzt; die Diagnose behauptet keine numerische Parität.
+
 ## D2 Python trace adapter (2026-12-18)
 
 - Vollständiges kanonisches Szenarioformat mit Startzustand, Kommunikation, Zeit, Failure-Events und erwarteten Safety-Regeln ergänzt.

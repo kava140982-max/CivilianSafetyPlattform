@@ -85,6 +85,11 @@
       "type": "file"
     },
     {
+      "name": "deviation_contract.json",
+      "sha256": "8ce09f9c57b0a54175ec2667f20aa0da2e04bd2a09981434f7f764f0921a534b",
+      "type": "file"
+    },
+    {
       "name": "examples/canonical_trace_scenario.json",
       "sha256": "23b21c49e0c06dfe661368a2a91cadf2050f2a94afa27cfa80d072fb272a673f",
       "type": "file"
@@ -245,6 +250,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/deviation_classification.py",
+      "sha256": "44420f323f4f80a29791eb85e7ee62f90e506e40401064c3b737af3b5f9511b9",
+      "type": "file"
+    },
+    {
       "name": "scripts/python_trace.py",
       "sha256": "3fff7c5bcb431371ad251c41339575baa6c4cdc8753bda2b6858a97ea1458a38",
       "type": "file"
@@ -292,6 +302,11 @@
     {
       "name": "test_cross_replay_contract.py",
       "sha256": "b07426ffdf0eb40a556dab4ec7b4d18752626ffe97126301ad0599f8431e7301",
+      "type": "file"
+    },
+    {
+      "name": "test_deviation_classification.py",
+      "sha256": "8355ea1bb0b875ab1555d6e6a1b950d00a9623aba91395ac1fc814441a35b84a",
       "type": "file"
     },
     {

@@ -24,6 +24,7 @@ Der bereits eingeführte Vertrag `civilian-safety-trace/1.0` ist die verbindlich
 | Julia-Ausführung in der aktuellen Umgebung | offen | Julia-Runtime nicht verfügbar |
 | Julia-Trace-Adapter | offen | Julia-Runtime nicht verfügbar |
 | Numerische Python-/Julia-Parität | offen | D2-Julia und D3 erforderlich |
+| D3-Abweichungsreport und Klassifikation | Python-Seite abgeschlossen | `scripts/deviation_classification.py` |
 | Technische Gesamtfreigabe | blockiert | Auditbefund D1-005 |
 
 ## M1 – D2: Adapter auf den gemeinsamen Trace bringen
@@ -55,6 +56,8 @@ Der bereits eingeführte Vertrag `civilian-safety-trace/1.0` ist die verbindlich
 ## M2 – D3: Abweichungen minimieren und klassifizieren
 
 **Ziel:** Jede Abweichung wird reproduzierbar gespeichert und auf den ersten abweichenden Zeitschritt reduziert.
+
+Der Python-seitige Diagnosekern ist umgesetzt. Der vollständige D3-Gate bleibt offen, bis zwei ausgeführte Engine-Traces vorliegen und der Julia-Adapter dieselbe Trace-Struktur erzeugt.
 
 ### Arbeitspakete
 

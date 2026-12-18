@@ -1,0 +1,35 @@
+{
+  "schema": "civilian-safety-deviation/1.0",
+  "purpose": "Deterministic classification of deviations between normalized Python and Julia traces",
+  "required_report_fields": [
+    "schema",
+    "status",
+    "parity_claim",
+    "trace_key",
+    "first_deviation",
+    "deviation_count",
+    "deviations",
+    "tolerances"
+  ],
+  "status_values": ["MATCH_WITHIN_TOLERANCE", "DEVIATION_RECORDED"],
+  "classification_values": [
+    "numerisch",
+    "sortierung",
+    "zeitmodell",
+    "failure_injection",
+    "kommunikation",
+    "safety_semantik",
+    "offen"
+  ],
+  "deviation_required_fields": ["step", "field", "left", "right", "classification"],
+  "first_deviation_rule": "lowest step, then lexicographically lowest field; metadata deviations use step null",
+  "minimization": {
+    "method": "greedy deletion preserving an explicit reproduction predicate",
+    "required_evidence": ["input_scenario", "predicate_definition", "minimal_scenario"]
+  },
+  "limitations": [
+    "Classification is a deterministic diagnostic heuristic, not proof of causal equivalence.",
+    "A deviation report does not establish numerical parity or operational safety.",
+    "Minimization is only valid when the supplied reproduction predicate is deterministic."
+  ]
+}
