@@ -60,6 +60,46 @@
       "type": "file"
     },
     {
+      "name": "artifacts/d2d3/canonical_deviation.json",
+      "sha256": "cb57347f6c28c577e6f44f15e6ab7e87e27eef81a5976e54f0b34b5a88362cbd",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/julia_trace.json",
+      "sha256": "38ee5a9eeedb683afc5cdf2dba7e7f51bdd0524e7eb05f6640070c542036f738",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/minimized_deviation.json",
+      "sha256": "2a6a1d740bb77be612dc2ae149ddbbc921eae100cbf28850e4e3684d3ccd9e33",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/minimized_julia_trace.json",
+      "sha256": "6a1113fa167f8b9296e1224db8d2180d1f804995daa6a3b11e2dc479478252f8",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/minimized_python_trace.json",
+      "sha256": "ca8711c755a17a4dd86b74db85d101344a6fcaa303ef6a0ebf2c5e2c4d610013",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/minimized_scenario.json",
+      "sha256": "ea1c4580ac5fb52d59fedd22c1ec53855457dcc63e7dd1b73d92bdeaed669c26",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/provenance.json",
+      "sha256": "5e43b082e315d4b907510ef9ef0c31708643dbb6ed04809c08838a9bb66ebad0",
+      "type": "file"
+    },
+    {
+      "name": "artifacts/d2d3/python_trace.json",
+      "sha256": "7da808e6183e528ef3fb72b88136a9659470fa446027b556ac2e5fbc3401bc1a",
+      "type": "file"
+    },
+    {
       "name": "benchmark_definition.json",
       "sha256": "11e8fe1d664189dcb6e79269f99a5ef509e92857100f9137c1a987ab445da5c5",
       "type": "file"
@@ -280,6 +320,11 @@
       "type": "file"
     },
     {
+      "name": "scripts/julia_trace.jl",
+      "sha256": "6799ce251ff7b6367105fd8dd84b1c12819542639c40994f235ed4a603572ee6",
+      "type": "file"
+    },
+    {
       "name": "scripts/python_trace.py",
       "sha256": "3fff7c5bcb431371ad251c41339575baa6c4cdc8753bda2b6858a97ea1458a38",
       "type": "file"
@@ -307,6 +352,11 @@
     {
       "name": "test/fuzz.jl",
       "sha256": "339f0f5422e13d5d22dea5750d01eab55f91246459fd17c45750f155190963b8",
+      "type": "file"
+    },
+    {
+      "name": "test/julia_trace_tests.jl",
+      "sha256": "740d57b3aac16516b2ceca79f2a802897eb9ca80417b66b357557ae354b4f19c",
       "type": "file"
     },
     {

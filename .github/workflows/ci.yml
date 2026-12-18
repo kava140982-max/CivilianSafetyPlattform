@@ -84,6 +84,42 @@ jobs:
       - name: Run Julia test suite
         shell: bash
         run: set -o pipefail; julia --startup-file=no --project=. test/runtests.jl 2>&1 | tee julia-tests.log
+      - name: Run Julia D2 trace adapter tests
+        shell: bash
+        run: set -o pipefail; julia --startup-file=no --project=. test/julia_trace_tests.jl 2>&1 | tee julia-trace-tests.log
+      - name: Generate and validate deterministic Julia trace
+        shell: bash
+        run: |
+          julia --startup-file=no --project=. scripts/julia_trace.jl examples/canonical_trace_scenario.json julia-trace.json
+          cp julia-trace.json julia-trace-first.json
+          julia --startup-file=no --project=. scripts/julia_trace.jl examples/canonical_trace_scenario.json julia-trace.json
+          cmp --silent julia-trace-first.json julia-trace.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.trace_contract import validate_trace
+          trace = json.loads(Path("julia-trace.json").read_text())
+          errors = validate_trace(trace)
+          if errors:
+              raise SystemExit("invalid Julia trace: " + "; ".join(errors))
+          print(f"Validated {len(trace['steps'])} Julia trace steps")
+          PY
+          python scripts/python_trace.py examples/canonical_trace_scenario.json --output python-trace.json
+          python scripts/deviation_classification.py --left python-trace.json --right julia-trace.json --output julia-python-deviation.json
+          python - <<'PY'
+          import hashlib, json, subprocess
+          from pathlib import Path
+          trace = json.loads(Path("julia-trace.json").read_text())
+          provenance = {
+              "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+              "julia_version": subprocess.check_output(["julia", "--version"], text=True).strip(),
+              "scenario_sha256": hashlib.sha256(Path("examples/canonical_trace_scenario.json").read_bytes()).hexdigest(),
+              "config_sha256": hashlib.sha256(Path("config.json").read_bytes()).hexdigest(),
+              "seed_list": [trace["seed"]],
+              "trace_sha256": hashlib.sha256(Path("julia-trace.json").read_bytes()).hexdigest(),
+          }
+          Path("julia-trace-provenance.json").write_text(json.dumps(provenance, sort_keys=True, indent=2) + "\n")
+          PY
       - name: Run deterministic fuzz suite
         shell: bash
         run: set -o pipefail; julia --startup-file=no --project=. test/fuzz.jl 2>&1 | tee julia-fuzz.log
@@ -104,7 +140,13 @@ jobs:
           if-no-files-found: warn
           path: |
             julia-tests.log
+            julia-trace-tests.log
             julia-fuzz.log
+            julia-trace.json
+            julia-trace-first.json
+            python-trace.json
+            julia-python-deviation.json
+            julia-trace-provenance.json
             report.json
             sbom_phase2.json
             cross_replay.json

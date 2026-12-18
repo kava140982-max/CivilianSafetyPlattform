@@ -1,0 +1,200 @@
+{
+  "deviation_count": 10,
+  "deviations": [
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 0,
+        "dropped": 1,
+        "pending": 1,
+        "sent": 2
+      },
+      "right": {
+        "delivered": 0,
+        "dropped": 0,
+        "pending": 2,
+        "sent": 2
+      },
+      "step": 0
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 0,
+        "dropped": 1,
+        "pending": 3,
+        "sent": 4
+      },
+      "right": {
+        "delivered": 2,
+        "dropped": 0,
+        "pending": 2,
+        "sent": 4
+      },
+      "step": 1
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 1,
+        "dropped": 2,
+        "pending": 3,
+        "sent": 6
+      },
+      "right": {
+        "delivered": 3,
+        "dropped": 0,
+        "pending": 3,
+        "sent": 6
+      },
+      "step": 2
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 4,
+        "dropped": 2,
+        "pending": 2,
+        "sent": 8
+      },
+      "right": {
+        "delivered": 5,
+        "dropped": 0,
+        "pending": 3,
+        "sent": 8
+      },
+      "step": 3
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 6,
+        "dropped": 2,
+        "pending": 2,
+        "sent": 10
+      },
+      "right": {
+        "delivered": 7,
+        "dropped": 0,
+        "pending": 3,
+        "sent": 10
+      },
+      "step": 4
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 6,
+        "dropped": 3,
+        "pending": 3,
+        "sent": 12
+      },
+      "right": {
+        "delivered": 9,
+        "dropped": 1,
+        "pending": 2,
+        "sent": 12
+      },
+      "step": 5
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 9,
+        "dropped": 3,
+        "pending": 2,
+        "sent": 14
+      },
+      "right": {
+        "delivered": 10,
+        "dropped": 1,
+        "pending": 3,
+        "sent": 14
+      },
+      "step": 6
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 10,
+        "dropped": 3,
+        "pending": 3,
+        "sent": 16
+      },
+      "right": {
+        "delivered": 12,
+        "dropped": 1,
+        "pending": 3,
+        "sent": 16
+      },
+      "step": 7
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 13,
+        "dropped": 3,
+        "pending": 2,
+        "sent": 18
+      },
+      "right": {
+        "delivered": 15,
+        "dropped": 3,
+        "pending": 0,
+        "sent": 18
+      },
+      "step": 8
+    },
+    {
+      "classification": "kommunikation",
+      "field": "communication_counters",
+      "left": {
+        "delivered": 15,
+        "dropped": 4,
+        "pending": 1,
+        "sent": 20
+      },
+      "right": {
+        "delivered": 15,
+        "dropped": 3,
+        "pending": 2,
+        "sent": 20
+      },
+      "step": 9
+    }
+  ],
+  "first_deviation": {
+    "classification": "kommunikation",
+    "field": "communication_counters",
+    "left": {
+      "delivered": 0,
+      "dropped": 1,
+      "pending": 1,
+      "sent": 2
+    },
+    "right": {
+      "delivered": 0,
+      "dropped": 0,
+      "pending": 2,
+      "sent": 2
+    },
+    "step": 0
+  },
+  "parity_claim": "none",
+  "schema": "civilian-safety-deviation/1.0",
+  "status": "DEVIATION_RECORDED",
+  "tolerances": {},
+  "trace_key": {
+    "scenario_id": "canonical_normal",
+    "seed": 1
+  }
+}

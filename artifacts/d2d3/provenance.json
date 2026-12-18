@@ -1,0 +1,19 @@
+{
+  "artifacts": {
+    "canonical_deviation.json": "cb57347f6c28c577e6f44f15e6ab7e87e27eef81a5976e54f0b34b5a88362cbd",
+    "julia_trace.json": "38ee5a9eeedb683afc5cdf2dba7e7f51bdd0524e7eb05f6640070c542036f738",
+    "minimized_deviation.json": "2a6a1d740bb77be612dc2ae149ddbbc921eae100cbf28850e4e3684d3ccd9e33",
+    "minimized_julia_trace.json": "6a1113fa167f8b9296e1224db8d2180d1f804995daa6a3b11e2dc479478252f8",
+    "minimized_python_trace.json": "ca8711c755a17a4dd86b74db85d101344a6fcaa303ef6a0ebf2c5e2c4d610013",
+    "minimized_scenario.json": "ea1c4580ac5fb52d59fedd22c1ec53855457dcc63e7dd1b73d92bdeaed669c26",
+    "python_trace.json": "7da808e6183e528ef3fb72b88136a9659470fa446027b556ac2e5fbc3401bc1a"
+  },
+  "config_sha256": "21692a6de83761abbb85f8bd7e83f79fdcfc5179e95ce8a6693242d52f291a04",
+  "julia_version": "julia version 1.10.10",
+  "scenario_sha256": "23b21c49e0c06dfe661368a2a91cadf2050f2a94afa27cfa80d072fb272a673f",
+  "seed_list": [
+    1
+  ],
+  "source_commit": "d1dfc6e192005ec1b6ef2745a39ba3367c92873e",
+  "working_tree_dirty": true
+}
