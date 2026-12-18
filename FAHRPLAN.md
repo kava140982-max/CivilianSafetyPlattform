@@ -1,154 +1,246 @@
-# Technischer Fahrplan nach der Härtung
+# Technischer Fahrplan 2026–2027
 
-## Aktualisierter Stand – 18.12.2026
+## Zweck und Zielbild
 
-Die zuvor offenen Julia-/Trace-Gates wurden im Commit `0c6ee06` lokal geschlossen: Python und Julia liefern für die geprüften kanonischen und minimierten Szenarien feldgleiche normalisierte Traces. Die Kommunikationssemantik verwendet einen gemeinsamen deterministischen Zufallsstrom; ausgefallene Agenten werden in beiden Risikoauswertungen identisch ausgeschlossen. Die lokale Verifikation umfasst 342 Python-Tests, Julia-Plattform-/Trace-Tests, 6.000 Fuzzfälle und Worker-Lasttests mit 1, 2 und 4 persistenten Julia-Workern.
+Die Plattform bleibt ein ziviler, passiver Forschungsbenchmark. Sie verarbeitet synthetische Szenarien, eingefrorene lokale Fixtures und reproduzierte Beobachtungen. Sie steuert keine Fluggeräte, löst keine öffentlichen Alarme aus und erzeugt keine Echtzeit-Evakuierungsanweisungen.
 
-Das Multi-Szenario-/Multi-Seed-Paritätsgate ist in Commit `83ff81c` umgesetzt. Punkt 3 des Fahrplans ist ebenfalls umgesetzt: Der reproduzierbare Backpressure-/Dauerlastbenchmark mit begrenzter Queue, 12 Profilen und JSON-Artefakt zeigt die Sättigungsgrenzen der 1/2/4-Worker-Konfigurationen. Die technische Gesamtfreigabe bleibt wegen fehlendem Remote-CI-Nachweis, offener Allokationsanalyse und unabhängiger Reviews `BLOCKED`.
+Der Fahrplan erweitert den bestehenden Python-/Julia-Benchmark in sechs Richtungen. Dazu gehören reproduzierbare Datenverträge, lokale Quellen- und Cache-Mechanismen, Hardware-Replay, Qualitäts- und Sicherheitsnachweise, verständliche Auswertungen sowie ein nachvollziehbarer Governance- und Veröffentlichungsprozess.
 
-## Ausführungsstand 17.12.2026
+Eine technische oder praktische Freigabe für Luftfahrt, Überwachung, Einsatzführung oder Personenschutz ist kein Ziel dieses Fahrplans.
 
-Teilweise ausgeführt; technische Gesamtfreigabe bleibt `BLOCKED`. Python-Core-Abnahme läuft als separater CI-Job ohne Julia. Die vollständige Python-Suite besteht mit 109 Tests und zwei Subtests, darunter 30.000 deterministische Hypothesis-Beispiele. Coverage: 92,1 % Statements und 77,9 % Branches; beide Ziele sind erreicht und als CI-Schwellenwerte verankert. Der frische Mutmut-Lauf tötete 637 von 936 Mutanten; 299 Survivors verbleiben und sind noch nicht einzeln triagiert. Julia, Git-Metadaten, Julia-Tests/Fuzzing und Report-Doppelreplay waren in der Arbeitsumgebung nicht verfügbar. Julia-Abnahme, P3.2/P3.3 und externe Betriebs-/Behördengates bleiben offen. Einzelheiten: `AUSFUEHRUNGSBERICHT.md` und `PYTHON_CORE_ACCEPTANCE.md`.
+## Aktueller Stand nach Commit `7002b7b`
 
-## Zielbild
+Die Geo-Observation-Verträge, fünf synthetische Fallstudien, das read-only STAC-Metadatenmodell, die M5Stack-GO-NDJSON-Brücke, der metadata-only Open-Data-Katalog und der content-addressed Offline-Cache sind umgesetzt und nach `origin/main` gepusht.
 
-Das Projekt soll als reproduzierbarer Forschungsbenchmark freigegeben werden. Die Freigabe gilt ausschließlich für Offline-Simulation und synthetische Daten. Eine reale Flug-, Überwachungs-, Einsatz- oder Sicherheitssystemfreigabe ist kein Ziel dieses Fahrplans.
+Der lokale Nachweis umfasst 473 bestandene Python-Tests, zwei Subtests, den Release-Check, die deterministische SBOM-Prüfung, die Manifestprüfung, Bytecode-Kompilierung und `git diff --check`. Julia- und Remote-CI-Nachweise sind für den jeweiligen Umgebungslauf auszuführen.
 
-## Status zum 17.12.2026
+## Leitprinzipien
 
-Historischer Baseline-Stand des vorherigen Durchlaufs: Die unmittelbare Fail-Closed-Schwachstelle für Zeitvektoren war behoben. Die dort dokumentierten Testzahlen sind nicht das Endergebnis dieses Durchlaufs; aktuelle Resultate stehen im Ausführungsbericht.
+1. **Offline zuerst:** Neue Datenpfade beginnen mit lokalen Fixtures und einem reproduzierbaren Replay.
+2. **Passiv und read-only:** Adapter lesen Metadaten oder lokale Beobachtungen. Sie schreiben keine Steuerbefehle.
+3. **Fail-closed:** Fehlende, veraltete, manipulierte oder nicht ausreichend qualifizierte Eingaben blockieren den jeweiligen Nachweis.
+4. **Provenienz sichtbar:** Quelle, Zeit, Lizenz, Attribution, Hash, Evidenzklasse und räumlicher Ausschnitt werden zusammengeführt.
+5. **Keine Scheingenauigkeit:** Modellmetriken werden nicht als reale Sicherheits-, Reaktions- oder Flugmetriken ausgegeben.
+6. **Menschliche Entscheidungshoheit:** Eine spätere Integrationsstufe darf keine automatische Einsatz-, Alarm- oder Evakuierungsentscheidung erzeugen.
+7. **Kleine Schritte:** Jeder Meilenstein endet mit Tests, Dokumentation, Release-Gates und einem nachvollziehbaren Commit.
 
-Die Konfigurations- und Szenariohärtung aus Priorität 0 ist umgesetzt. Die technische Gesamtfreigabe bleibt bis zur Abarbeitung der Lieferketten- und Qualitätsnachweise aus Priorität 1 und 2 auf `Request Changes`.
+## Meilensteine und Prioritäten
 
-## Eigenständige Python-Core-Abnahme — lokal ausgeführt, Gesamtgate offen
+### M0 – Release-Basis und Arbeitsdisziplin
 
-Der Python-Safety-Core wird ohne Julia geprüft. `.github/workflows/ci.yml` enthält den separaten Job `python-core-validation`; der Julia-Forschungsjob bleibt `julia-research-validation`. Die lokale Suite bestand mit 109 Tests und zwei Subtests. Drei Hypothesis-Properties decken 30.000 deterministische Beispiele ab. Der CI-Job ist lokal strukturell geprüft, aber ein echter GitHub-CI-Lauf wurde nicht gestartet.
+**Ziel:** Jeder weitere Ausbau bleibt reproduzierbar und rückverfolgbar.
 
-Die Statement-Coverage beträgt 92,1 % und überschreitet das Ziel von 85 %. Die Branch-Coverage beträgt 77,9 % und überschreitet das Ziel von 75 %. Der Mutmut-Lauf tötete 637/936 Mutanten; 299 Survivors liegen in `mutation-results.txt` und müssen noch einzeln triagiert werden. Das ist eine gemessene Reduktion gegenüber dem früheren Lauf mit 354 Survivors, bei zugleich geänderter Mutantenmenge. Diese Abnahme belegt weder physikalische Modellgüte noch Echtzeitfähigkeit.
+**Arbeit:**
 
-## Priorität 0: Eingabe- und Szenariohärtung abschließen — umgesetzt
+- Repository- und Branch-Status vor jeder Änderung erfassen.
+- Python-, Julia-, Schema-, SBOM- und Manifest-Gates getrennt ausführen.
+- Commit- und Push-Freigaben strikt trennen.
+- Changelog und Ausführungsbericht pro Arbeitspaket aktualisieren.
+- Remote-CI-Ergebnisse nach einem freigegebenen Push dokumentieren.
 
-### P0.1 Konfiguration auf einen echten JSON-Parser umstellen
+**Abnahme:** Arbeitsbaum sauber, lokaler Prüfbericht vollständig, SBOM und Release-Manifest konsistent, Push erst nach ausdrücklicher Commit-Freigabe.
 
-**Problem:** Der Julia-Loader liest `config.json` mit regulären Ausdrücken. Dadurch fehlt eine belastbare Schema- und Typprüfung.
+**Status:** Umgesetzt als Arbeitsweise; Remote-CI-Nachweis bleibt pro Commit offen.
 
-**Maßnahme:** Einen geprüften JSON-Parser als deklarierte Julia-Abhängigkeit verwenden oder einen klar begrenzten, getesteten Parseradapter einführen. Die Python- und Julia-Einstiegspunkte müssen dasselbe Konfigurationsschema und dieselben Wertebereiche verwenden.
+### M1 – Einheitliche Konfigurations- und Szenariohärtung
 
-**Abnahmekriterien:**
+**Ziel:** Python und Julia weisen dieselben ungültigen Eingaben mit derselben Semantik ab.
 
-- Ungültiges JSON wird vor der Simulation abgewiesen.
-- Falsche Typen, fehlende Pflichtfelder und unbekannte sicherheitsrelevante Felder werden abgewiesen.
-- `agents`, `duration`, `dt`, Paketverlust und Latenzen haben explizite Wertebereiche.
-- Python- und Julia-Validierung liefern für dieselbe Testmatrix dasselbe Ergebnis.
+**Arbeit:**
 
-### P0.2 Unbekannte Szenario-IDs ablehnen
+- Gemeinsames JSON-Schema für Konfiguration und Szenario-IDs festlegen.
+- Unbekannte Szenarien, falsche Typen und unbekannte sicherheitsrelevante Felder ablehnen.
+- Agentenzahl, Failure-IDs, Zeitvektoren, Latenzen und Paketverluste vor dem Lauf validieren.
+- Fehlercodes und betroffene Felder in Python und Julia normalisieren.
+- Regressionen für Agentenzahlen von 1 bis 5 und kombinierte Failure-Injections ergänzen.
 
-**Problem:** Ein unbekannter Szenarioname fällt derzeit still auf `normal` zurück.
+**Abnahme:** Kein ungültiger Eingang startet eine Simulation. Python und Julia liefern für dieselbe Testmatrix denselben Validierungsstatus.
 
-**Maßnahme:** `scenario_for()` muss unbekannte Namen mit einer validierungsbezogenen Fehlermeldung ablehnen. Der Metadatenname in `config.json` ist von der tatsächlich ausgeführten Szenario-ID zu trennen.
+**Priorität:** Hoch.
 
-**Abnahmekriterien:**
+### M2 – Geo-Observation-Vertrag und Qualitätsprofile
 
-- Tippfehler erzeugen keinen Benchmarklauf.
-- Der Fehler enthält den ungültigen Namen und die zulässigen Szenarien.
-- Ein Test deckt einen unbekannten Szenarionamen ab.
+**Ziel:** Jede lokale Beobachtung trägt einen prüfbaren Qualitäts- und Provenienzkontext.
 
-### P0.3 Agentenzahl und Failure-Injection konsistent machen
+**Arbeit:**
 
-**Problem:** Mehrere Szenarien referenzieren Agenten 4 und 5. Kleine Agentenzahlen können dadurch aus dem gültigen Indexbereich laufen.
+- GeoJSON-Observation-Vertrag versioniert halten.
+- Profile für Sensor-, Raster-, Vektor-, Hotspot- und Infrastrukturbeobachtungen definieren.
+- Freshness, räumliche Auflösung, Confidence, Quellenqualität und Bewölkung getrennt ausweisen.
+- Widersprüchliche Beobachtungen als Konfliktmenge statt als stillen Mittelwert darstellen.
+- Observation-IDs, Quell-Hashes und Ableitungsschritte deterministisch machen.
 
-**Maßnahme:** Szenarioausführung vor dem Start auf Kompatibilität prüfen. Entweder werden nicht ausführbare Szenarien sauber abgewiesen oder Failure-IDs werden explizit und dokumentiert relativ zur Agentenzahl aufgelöst.
+**Abnahme:** Jede Beobachtung ist schema-validiert, zeitlich und räumlich eingeordnet und einer Evidenzklasse zugeordnet.
 
-**Abnahmekriterien:**
+**Status:** Basis umgesetzt; spezialisierte Qualitätsprofile sind nächste Ausbaustufe.
 
-- Tests mit 1, 2, 3, 4 und 5 Agenten laufen deterministisch.
-- Kein Indexfehler kann als erfolgreicher Benchmarklauf erscheinen.
-- Der Report dokumentiert übersprungene oder angepasste Failure-Injections.
+### M3 – Lokaler Datenkatalog und Offline-Cache
 
-## Priorität 1: CI und Lieferkette absichern
+**Ziel:** Satelliten- und Open-Data-Quellen lokal, klein und reproduzierbar nutzbar machen.
 
-### P1.1 Workflow-Sicherheit erhöhen
+**Arbeit:**
 
-**Maßnahme:** Drittanbieter-Actions auf vollständige Commit-SHAs pinnen. Die bestehende Einschränkung auf `contents: read`, Concurrency, Caching und Timeouts beibehalten.
+- Katalogeinträge für Sentinel, NASA FIRMS, Copernicus DEM/EMS und OpenStreetMap pflegen.
+- Keine Live-Feeds in Test- oder Replaypfade einbauen.
+- Content-addressed Speicherung, atomare Writes, Hash-/Größenprüfung und Staleness-Gates beibehalten.
+- Cache-Namespaces nach Dataset, Region, Zeitfenster und Lizenz trennen.
+- Manifestfelder für Quelle, Lizenz, Attribution, Zeitraum, Ausschnitt und Evidenzklasse vollständig halten.
+- Kleine synthetische oder lizenzgeprüfte Fixtures mit sichtbarer Attribution ergänzen.
+- Einen deterministischen Cache-Verifikationsbericht als JSON-Artefakt erzeugen.
 
-**Abnahmekriterien:**
+**Abnahme:** Ein Offline-Replay ist ohne Netzwerk reproduzierbar. Manipulierte, fehlende, veraltete oder lizenzseitig unvollständige Artefakte erzeugen keinen `PASS`-Status.
 
-- `actionlint` läuft ohne Fehler.
-- Alle Actions sind SHA-gepinnt oder durch eine dokumentierte Ausnahme begründet.
-- Ein absichtlich fehlschlagender Test erzeugt einen roten CI-Lauf.
+**Status:** Grundfunktion umgesetzt und gepusht; Fixture-Breite und Qualitätsprofile offen.
 
-### P1.2 CI-Diagnose verbessern
+### M4 – Adapter-SDK und Beobachtungsfusion
 
-**Maßnahme:** Bei Fehlern Testlogs, Report und SBOM als Artefakte hochladen. JSON-, SBOM- und Report-Konsistenz als eigene Prüfschritte ausführen.
+**Ziel:** Neue Quellen können integriert werden, ohne den Safety-Core oder die Simulation direkt zu verändern.
 
-**Abnahmekriterien:**
+**Arbeit:**
 
-- Fehlgeschlagene Läufe enthalten verwertbare Logs.
-- Der Report wird gegen seine Pflichtfelder und Invarianten geprüft.
-- Die SBOM wird aus dem geprüften Arbeitsbaum reproduziert und verglichen.
+- Einheitliches read-only Adapter-Interface für lokale Dateien, STAC-Metadaten und tabellarische Fixtures definieren.
+- Adapter-Output auf Geo-Observation normalisieren.
+- Zeit-, Raum- und Auflösungsfilter als explizite Parameter validieren.
+- Fusion nur als nachvollziehbare Ableitung mit Einzelbeobachtungen, Gewichten und Konfliktmarkierungen implementieren.
+- Keine automatische Wahrheitshierarchie aus Quelle oder Sensorstatus ableiten.
 
-### P1.3 Reproduzierbarkeit des Julia-Reports absichern
+**Abnahme:** Jeder Adapter erzeugt denselben kanonischen Output bei identischem Fixture. Falsche Zeiträume, Geometrien, Medientypen oder Lizenzen werden abgewiesen.
 
-**Maßnahme:** Julia-Version, Konfigurationshash, Commit und Seed-Liste als CI-Ausgabe und Report-Provenienz festhalten. Einen Reproduktionslauf in CI gegen die gespeicherte Report-Prüfsumme prüfen.
+**Priorität:** Hoch.
 
-**Abnahmekriterien:**
+### M5 – M5Stack-GO-Replay und Hardware-Nachweis
 
-- Gleicher Code, gleiche Konfiguration und gleiche Seeds erzeugen denselben Report.
-- Abweichungen brechen den CI-Lauf.
-- Läufe aus einem anderen Arbeitsverzeichnis verhalten sich definiert.
+**Ziel:** Hardwaredaten lokal prüfen, replayen und in den Beobachtungsvertrag überführen.
 
-## Priorität 2: Testtiefe und Qualitätsnachweise
+**Arbeit:**
 
-### P2.1 Grenzfallmatrix erweitern
+- NDJSON-Transportvertrag mit Sequenznummer, Zeitstempel, Messwerten und Gerätemetadaten stabilisieren.
+- Replay bei Lücken, Duplikaten, falscher Reihenfolge und nicht-finiten Werten fail-closed behandeln.
+- Kalibrierungsmetadaten und Einheiten zwingend übertragen.
+- Sensorprofile für Temperatur, Bewegung, Position und optionale Umweltsensoren getrennt halten.
+- Hardware-Firmware, Rohdaten und abgeleitete Observation als getrennte Evidenzstufen speichern.
+- Keine Fernsteuerung, Aktuatorbefehle oder Echtzeit-Übertragung in den Vertrag aufnehmen.
 
-Ergänzt werden Tests für negative Zeiten, nicht-monotone Zeiten, sehr große Zeitwerte, leere Agentenmengen, minimale und maximale Latenzen sowie Grenzwerte der Sicherheitsparameter.
+**Abnahme:** Ein gespeichertes Log erzeugt deterministisch dieselben Observations. Fehlerhafte Sequenzen werden vollständig diagnostiziert und nicht still repariert.
 
-### P2.2 Property-Tests für Fail-Closed-Verhalten ausbauen
+**Status:** Transportneutraler Basisweg umgesetzt; echte Geräteprofile und Kalibrierungsfixtures offen.
 
-Für jede Eingabevalidierung gilt: Jede nicht-finite, strukturell ungültige oder außerhalb der Modellgrenzen liegende Eingabe muss zu `FAIL_CLOSED`, `MODEL_INVALID` oder einer expliziten Validierungsfehlermeldung führen. Kein solcher Fall darf `PASS` erzeugen.
+### M6 – Testtiefe, Property-Tests und Skalierung
 
-### P2.3 Coverage messen
+**Ziel:** Fehlergrenzen und Ressourcenverhalten werden messbar.
 
-Die dokumentierten Coverage-Ziele werden mit einem reproduzierbaren Werkzeug gemessen. Die Ergebnisse werden als CI-Artefakt veröffentlicht. Nicht erreichte Ziele werden als offene Arbeitspakete ausgewiesen.
+**Arbeit:**
 
-## Priorität 3: Modell- und Benchmarkqualität
+- Property-Tests für JSON, Geometrien, Zeit, Hashes, Pfade und Cache-Manifeste erweitern.
+- Fuzzing für NDJSON-Replay, Adapterparameter und Konfliktfusion ergänzen.
+- Speicher-, Queue-, Laufzeit- und Objektzahlprofile mit festen Budgets messen.
+- Backpressure und Abbruchverhalten bei großen lokalen Fixture-Sätzen prüfen.
+- Mutation-Survivors und Timeout-/Skalierungsfälle klassifizieren.
+- p50/p95/p99 nur als Entwicklungskennzahlen dokumentieren.
 
-### P3.1 Szenariosemantik vervollständigen
+**Abnahme:** Jede gemessene Grenze hat ein Profil, ein Budget, ein reproduzierbares Kommando und eine dokumentierte Interpretation.
 
-Für `multiple_objects`, `byzantine_agent`, `clock_skew`, `message_reordering`, `partial_observation`, `sensor_dropout` und `stale_state` wird jeweils dokumentiert, welche reale Eigenschaft nur durch welchen Proxy angenähert wird.
+**Priorität:** Hoch.
 
-### P3.2 Sensitivitätsanalyse erweitern
+### M7 – Statistik und wissenschaftliche Auswertung
 
-Die Benchmarkauswertung wird über die festen Seeds 1 bis 10 hinaus auf zusätzliche Seed-Sätze und Parameterbereiche erweitert. Strategieaussagen werden pro Szenario und nicht nur über globale Mittelwerte bewertet.
+**Ziel:** Benchmarkaussagen werden über deskriptive Einzelwerte hinaus nachvollziehbar.
 
-### P3.3 Statistische Auswertung ergänzen
+**Arbeit:**
 
-Falls vergleichende Aussagen benötigt werden, werden gepaarte Tests, Korrektur multipler Vergleiche und Interaktionseffekte als separate Auswertung ergänzt. Der aktuelle Report bleibt deskriptiv.
+- Seed-Sätze und Parameter-Sweeps versionieren.
+- Ergebnisse pro Szenario und Strategie auswerten, nicht nur global mitteln.
+- Gepaarte Vergleiche, Interaktionseffekte und Korrektur multipler Vergleiche ergänzen.
+- Sensitivität gegenüber Freshness, Confidence, Paketverlust und Latenz ausweisen.
+- Unterschiede zwischen synthetischen und extern abgeleiteten Fixtures sichtbar halten.
+- Negative oder uneindeutige Resultate unverändert veröffentlichen.
 
-## Priorität 4: Veröffentlichung und Governance
+**Abnahme:** Jede vergleichende Aussage verweist auf Seed-Satz, Parameter, statistisches Verfahren und Rohartefakt.
 
-### P4.1 Veröffentlichungspaket vervollständigen
+**Priorität:** Mittel.
 
-Manifest, SBOM, Report, Konfiguration, Julia-Version und Commit werden gemeinsam veröffentlicht. Das Manifest enthält jede Datei und ihren Hash.
+### M8 – Observability, Reports und Reviewbarkeit
 
-### P4.2 Änderungs- und Freigabeprozess dokumentieren
+**Ziel:** Nutzer können jeden Ergebniswert bis zur Eingabe zurückverfolgen.
 
-Jede Änderung an Safety-Gates, Modellannahmen, Konfiguration, Szenarien oder Reportgeneratoren erhält einen Eintrag in `CHANGELOG.md` und eine erneute Test-/Report-Prüfung.
+**Arbeit:**
 
-### P4.3 Freigabegrenzen sichtbar halten
+- Report um Cache-Status, Observation-IDs, Qualitätsprofile und Ableitungsketten erweitern.
+- Maschinenlesbare Decision-Codes von Präsentationstexten trennen.
+- HTML-/JSON-Reports mit Filterung nach Szenario, Quelle, Evidenzklasse und Fehlerstatus ergänzen.
+- Ein kompakter lokaler Diagnosebericht für CI-Fehler erstellen.
+- Dokumentationsseiten für Begriffe, Beispielabläufe und bekannte Fehlermuster pflegen.
 
-README und Veröffentlichungsseite behalten den Hinweis, dass das Paket ein Offline-Forschungsbenchmark ist. Vor jeder praktischen Nutzung wären separate Standort-, Datenschutz-, Luftfahrt-, Cybersecurity- und Verantwortlichkeitsprüfungen erforderlich.
+**Abnahme:** Ein Report enthält Codeversion, Konfigurationshash, Seed-Liste, Fixture-Hashes, Teststatus und offene Gates.
 
-## Empfohlene Reihenfolge
+**Priorität:** Mittel.
 
-1. JSON-/Konfigurationsvalidierung vereinheitlichen.
-2. Unbekannte Szenarien und inkompatible Agentenzahlen ablehnen.
-3. Neue Julia-Regressions- und Property-Tests hinzufügen.
-4. CI mit `actionlint`, Reportprüfung und Artefakt-Upload vervollständigen.
-5. Coverage messen und veröffentlichen.
-6. Benchmark-Sensitivität und statistische Auswertung erweitern.
-7. Manifest, SBOM und Provenienz als Veröffentlichungspaket einfrieren.
+### M9 – Governance, Datenschutz und Lizenzierung
 
-## Nächster technischer Meilenstein
+**Ziel:** Die Nutzung lokaler Daten bleibt rechtlich und organisatorisch nachvollziehbar.
 
-Der nächste Meilenstein ist **M1 – deterministische Konfigurations- und Szenariohärtung**. Er ist erreicht, wenn P0.1 bis P0.3 implementiert sind, alle neuen Regressionstests bestehen, Julia-Test und Fuzz-Lauf weiterhin grün sind und ein unbekannter oder inkompatibler Eingang keinen Simulationslauf startet.
+**Arbeit:**
+
+- Lizenz- und Attributionseinträge je Dataset prüfen.
+- ODbL-, NASA-, Copernicus- und synthetische Inhalte getrennt kennzeichnen.
+- Keine personenbezogenen Rohdaten in Fixtures aufnehmen.
+- Datenminimierung, Löschfristen und Zweckbindung für spätere lokale Testdaten dokumentieren.
+- Threat Model für Prompt Injection, manipulierte Metadaten, bösartige Fixtures und Supply-Chain-Änderungen ergänzen.
+- Vier getrennte Reviews vor einer erweiterten Veröffentlichung einplanen: technisch, Safety/Threat Model, Datenschutz/Governance und Lizenz.
+
+**Abnahme:** Jede veröffentlichte Fixture hat Lizenz, Attribution, Herkunft, Prüfdatum und zulässigen Nutzungszweck.
+
+**Priorität:** Hoch vor jeder Ausweitung der Datenbasis.
+
+### M10 – Optionale Integrationsschicht ohne operative Steuerung
+
+**Ziel:** Ergebnisse können in sichere Forschungstools exportiert werden, ohne operative Kontrolle einzuführen.
+
+**Arbeit:**
+
+- Read-only-Exports für GIS, Notebook-Auswertung und statische Reports anbieten.
+- Human-in-the-loop-Bestätigung als expliziten Prozessschritt modellieren.
+- Unsichere oder veraltete Daten sichtbar blockieren.
+- Exportformate mit Provenienz, Lizenz und Evidenzklasse anreichern.
+- Keine API für Flugsteuerung, Drohnenkommandos, öffentliche Alarmierung oder Echtzeit-Evakuierung bereitstellen.
+
+**Abnahme:** Exporte sind offline prüfbar und enthalten keine Aktuator-, Einsatz- oder Alarmbefehle.
+
+**Priorität:** Niedrig bis mittel; erst nach M6 und M9.
+
+## Reihenfolge der nächsten drei lokalen Arbeitspakete
+
+### Paket A – Cache- und Fixture-Ausbau
+
+Zuerst werden zwei bis vier kleine, lizenzseitig geklärte Fixtures pro Datentyp ergänzt. Danach folgen Dataset-/Regions-Namespaces und ein deterministischer Verifikationsbericht. Der Umfang bleibt klein genug, damit jeder Hash und jede Attribution manuell geprüft werden kann.
+
+### Paket B – Adapter- und Qualitätsprofile
+
+Danach werden Adapterausgaben auf gemeinsame Qualitätsprofile abgebildet. Das Paket ergänzt Konfliktmarkierungen, Zeit-/Raumfilter und Regressionen für veraltete oder widersprüchliche Beobachtungen.
+
+### Paket C – Testtiefe und Auswertung
+
+Anschließend folgen Fuzzing des Replaypfads, Ressourcengrenzen, Sensitivitätsläufe und die Erweiterung der Reports um Observation- und Cache-Provenienz.
+
+## Nicht in den nächsten Ausbaustufen
+
+Nicht vorgesehen sind Live-Satellitenfeeds, automatische Alarmierung, direkte Drohnen- oder Flugsteuerung, Echtzeit-Evakuierungsanweisungen, verdeckte Überwachung, biometrische Identifikation und autonome Einsatzentscheidungen.
+
+Auch ein späterer Anschluss an externe Systeme würde zunächst nur als read-only Export mit menschlicher Freigabe, lokaler Provenienzprüfung und klarer Rückfalllogik betrachtet.
+
+## Release- und Push-Gate für jedes Arbeitspaket
+
+Vor einem Commit werden die betroffenen Tests, der vollständige Python-Testlauf, Schema- und Release-Checks, SBOM, Release-Manifest, Bytecode-Kompilierung und `git diff --check` ausgeführt. Der Commit wird erst danach lokal erstellt.
+
+Ein Push nach `origin/main` erfolgt nur nach ausdrücklicher Freigabe für den konkreten Commit. Der Push wird anschließend mit `git ls-remote` verifiziert. Der Ausführungsbericht dokumentiert Testzahl, offene Gates, Remote-CI-Status und verbleibende Reviews.
+
+## Abnahmestufen
+
+| Stufe | Aussage | Erforderlicher Nachweis |
+|---|---|---|
+| A – lokal reproduzierbar | Das Paket läuft im vorgesehenen Offline-Setup | Lokale Tests, Replay und Hashprüfung |
+| B – CI-reproduzierbar | Der Commit läuft im GitHub-Workflow | Grüner Remote-CI-Lauf mit Artefakten |
+| C – fachlich reviewt | Annahmen und Quellen wurden unabhängig geprüft | Technischer, Safety-, Datenschutz- und Lizenzreview |
+| D – veröffentlichungsfähig | Dokumentation und Provenienz sind vollständig | Freigegebenes Manifest, SBOM, Changelog und Reviewprotokoll |
+
+Der aktuelle Cache-Commit befindet sich für die implementierten lokalen Features auf Stufe A. Stufe B und die unabhängigen Reviews bleiben je Release separat nachzuweisen.

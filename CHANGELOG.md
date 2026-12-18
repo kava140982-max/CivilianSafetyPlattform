@@ -1,5 +1,11 @@
 # Changelog
 
+## Breiter technischer Fahrplan (2026-12-19)
+
+- `FAHRPLAN.md` auf den aktuellen Geo-Observation-, M5Stack-GO- und Offline-Cache-Stand aktualisiert.
+- Neue Meilensteine für Adapter-SDK, Qualitätsprofile, Replay, Skalierung, Statistik, Reports, Governance und read-only Exporte mit Abnahmekriterien ergänzt.
+- Die nächsten drei lokalen Arbeitspakete priorisieren Cache-Fixtures, Adapter-/Qualitätsprofile und Test-/Auswertungstiefe.
+
 ## Offline content-addressed cache (2026-12-19)
 
 - Offline-only Cache-Schicht mit SHA-256-Content-Addressing, Atomic-Write, Hash-/Größenprüfung und fail-closed Pfadschutz ergänzt.

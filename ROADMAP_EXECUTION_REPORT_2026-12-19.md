@@ -46,4 +46,4 @@ Diese Punkte wurden nicht als erledigt markiert, weil sie in der aktuellen Arbei
 
 ## Externe Aktion
 
-Die M2-M5- und Cache-Erweiterung ist lokal vorbereitet und noch nicht in GitHub veröffentlicht. Vor ihrem Push ist der exakte Diff einschließlich CI-, SBOM- und Manifeständerungen zu prüfen und für den konkreten Commit freizugeben.
+Die M2-M5- und Cache-Erweiterung wurde nach ausdrücklicher Freigabe als Commit `7002b7b9f1aed7097df1a7247a0cfb8b88747558` nach `origin/main` gepusht. `git ls-remote` bestätigt denselben Commit auf dem Remote-Branch. Die breite Roadmap in `FAHRPLAN.md` ordnet die nächsten lokalen Arbeitspakete nach Datenverträgen, Cache, Adaptern, Tests, Auswertung und Governance.
