@@ -1,7 +1,7 @@
 JULIA ?= $(shell command -v julia 2>/dev/null || true)
 PYTHON ?= python3
 
-.PHONY: test fuzz bench broad-phase-bench cross-replay reproduce audit lint coverage python-core-test python-core-coverage python-core-mutation
+.PHONY: test fuzz bench broad-phase-bench cross-replay reproduce audit lint coverage python-core-test python-core-coverage python-core-mutation cli-demo cli-test
 
 test:
 		@test -n "$(JULIA)" || (echo "Julia 1.9+ erforderlich; bitte JULIA setzen oder Julia installieren."; exit 127)
@@ -44,4 +44,10 @@ python-core-coverage:
 	coverage report -m
 
 python-core-mutation:
-	mutmut run
+		mutmut run
+
+cli-demo:
+		$(PYTHON) scripts/civilian_safety.py demo
+
+cli-test:
+		$(PYTHON) -m pytest -q test_cli.py

@@ -27,6 +27,19 @@ make test
 make fuzz
 ```
 
+The local Python adapter also provides a small reproducible demo and versioned
+JSON/HTML artifacts:
+
+```bash
+python3 scripts/civilian_safety.py demo
+python3 scripts/civilian_safety.py validate artifacts/demo.json
+python3 scripts/civilian_safety.py report artifacts/demo.json --output artifacts/demo.html
+```
+
+This adapter wraps the existing synthetic benchmark only. It does not claim
+numerical Python/Julia parity, operational safety, certification, or hardware
+control.
+
 The standard report contains 510 runs: 3 strategies × 17 scenarios × 10 deterministic seeds. Der Standardbericht enthält 510 Läufe: 3 Strategien × 17 Szenarien × 10 deterministische Seeds.
 
 ## Hardening and tests / Härtung und Tests

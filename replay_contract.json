@@ -1,0 +1,38 @@
+{
+  "schema": "civilian-safety-replay/1.0",
+  "purpose": "Canonical synthetic replay inputs for Python/Julia contract comparison",
+  "evidence": "implemented",
+  "scenarios": [
+    {
+      "scenario_id": "normal",
+      "duration_s": 20.0,
+      "failure_time_s": 8.0,
+      "packet_loss": 0.2
+    },
+    {
+      "scenario_id": "network_partition",
+      "duration_s": 20.0,
+      "failure_time_s": 8.0,
+      "packet_loss": 0.8
+    },
+    {
+      "scenario_id": "dynamic_crowd",
+      "duration_s": 20.0,
+      "failure_time_s": 8.0,
+      "packet_loss": 0.25
+    }
+  ],
+  "seeds": [1, 2, 3],
+  "tolerances": {
+    "civilian_risk_score": {"absolute": 0.05, "relative": 0.1},
+    "coordination_stability": {"absolute": 0.05, "relative": 0.1},
+    "resilience_score": {"absolute": 0.05, "relative": 0.1},
+    "safety_blocks": {"absolute": 5.0, "relative": 0.1},
+    "emergency_brakes": {"absolute": 2.0, "relative": 0.1}
+  },
+  "limitations": [
+    "The current Python and Julia engines remain different models.",
+    "A comparison within tolerance is not numerical equivalence or certification.",
+    "Missing engine-specific metrics are recorded as not_comparable, not imputed."
+  ]
+}

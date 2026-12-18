@@ -66,6 +66,21 @@ def measure(centers: np.ndarray, radii: np.ndarray, repeats: int) -> dict[str, o
     tracemalloc.stop()
     objects, frames, _ = centers.shape
     shared_bucket_checks = frames * objects * (objects - 1) // 2
+    bucket_sizes: list[int] = []
+    for ti in range(frames):
+        buckets: dict[tuple[int, int], list[int]] = {}
+        for i in range(objects):
+            x, y = centers[i, ti]
+            r = radii[i, ti]
+            x0 = int(np.floor((x - r) / 10.0))
+            x1 = int(np.floor((x + r) / 10.0))
+            y0 = int(np.floor((y - r) / 10.0))
+            y1 = int(np.floor((y + r) / 10.0))
+            for gx in range(x0, x1 + 1):
+                for gy in range(y0, y1 + 1):
+                    buckets.setdefault((gx, gy), []).append(i)
+        bucket_sizes.extend(len(indices) for indices in buckets.values())
+    bucket_array = np.asarray(bucket_sizes, dtype=float)
     return {
         "objects": objects,
         "frames": frames,
@@ -78,7 +93,13 @@ def measure(centers: np.ndarray, radii: np.ndarray, repeats: int) -> dict[str, o
         "exact_pair_count_per_run": result_counts,
         "candidate_count_per_run": result_counts,
         "peak_traced_bytes_one_run": peak_allocated_bytes,
+        "peak_traced_bytes_per_object": peak_allocated_bytes / max(1, objects),
         "shared_bucket_pair_checks_lower_bound": shared_bucket_checks,
+        "bucket_count": int(bucket_array.size),
+        "bucket_occupancy_mean": float(np.mean(bucket_array)) if bucket_array.size else 0.0,
+        "bucket_occupancy_p95": percentile(bucket_sizes, 0.95) if bucket_sizes else 0.0,
+        "bucket_occupancy_max": int(np.max(bucket_array)) if bucket_array.size else 0,
+        "candidate_ratio_to_all_pairs": float(len(result_counts) and result_counts[-1] / max(1, shared_bucket_checks)),
         "grid_result_matches_exact_oracle": True,
         "traced_result_shape": list(traced_result.shape),
     }

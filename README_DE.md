@@ -24,7 +24,23 @@ Die wichtigsten Modellbestandteile sind:
 - reproduzierbare Multi-Seed-Benchmarks,
 - deterministische Broad-Phase-Cross-Checks und mehrprofilige Skalierungsbenchmarks.
 
+## Lokale CLI und reproduzierbares Demo
+
+Für einen kleinen, stabilen Einstieg steht eine dependency-freie Adapter-CLI bereit. Sie kapselt den bestehenden Python-Benchmark, ohne dessen Forschungssemantik zu verändern:
+
+```shell
+python3 scripts/civilian_safety.py demo
+python3 scripts/civilian_safety.py validate artifacts/demo.json
+python3 scripts/civilian_safety.py report artifacts/demo.json --output artifacts/demo.html
+```
+
+`demo` erzeugt ein versioniertes JSON- und HTML-Artefakt unter `artifacts/`. `benchmark` erlaubt explizite Seeds, Laufzeit und Failure-Zeit. `validate` prüft Schema, Evidenzklasse und Metrikgrenzen. Die CLI behauptet ausdrücklich keine numerische Python-/Julia-Gleichheit; der Julia-Benchmark bleibt ein getrenntes Forschungsartefakt.
+
 Die Sicherheitslogik ist fail-closed: Wenn eine geplante Beobachtungsposition nicht ausreichend sicher geprüft werden kann, wird sie blockiert oder der Agent bleibt stehen.
+
+## Technische Härtung
+
+Die numerischen Python-Core-Pfade verwenden strukturierte, `ValueError`-kompatible Validierungsfehler mit `issue.code` und `issue.field`. Explizite Eingabegrenzen, Shape-/Dtype-/Wertebereichstests und Hypothesis-Grenztests verhindern, dass unbeschränkte Eingaben still in die Simulation gelangen. Der Broad-Phase-Benchmark berichtet zusätzlich Speicherbedarf sowie Bucket-Occupancy, Kandidatenquote und kollokierte Worst-Case-Profile. Diese Messwerte beschreiben die Implementierung und sind keine Echtzeit- oder Sicherheitszertifizierung.
 
 ## Was das Projekt ausdrücklich nicht ist
 
@@ -151,7 +167,7 @@ Die SBOM erfasst Python-, Julia-, JSON- und TOML-Dateien rekursiv. Änderungen a
 
 Der technische Vertrag der Python-Kernfunktionen steht in [`API_CONTRACT.md`](API_CONTRACT.md). Die aktuelle Klassifikation der Mutation-Survivors und des Performance-Timeouts steht in [`MUTATION_SURVIVOR_CLASSIFICATION.md`](MUTATION_SURVIVOR_CLASSIFICATION.md). Der mehrprofilige Broad-Phase-Benchmark kann mit `make broad-phase-bench` ausgeführt werden; er berichtet p50-, p95- und p99-Zeiten sowie die Gleichheit zum exakten Paar-Oracle. Die Zeiten sind Entwicklungsindikatoren und keine hardwareunabhängigen Echtzeitgrenzen.
 
-`make cross-replay` beziehungsweise `scripts/cross_replay_contract.py` prüft drei repräsentative Szenarien gegen einen gemeinsamen sprachunabhängigen Replay-Vertrag. Dieser Nachweis prüft Wertebereiche, Zähler- und Statusinvarianten; er behauptet ausdrücklich keine numerische Gleichheit der unterschiedlichen Python- und Julia-Modelle. Die Freigabestufen und die vor praktischer Nutzung erforderlichen unabhängigen Nachweise stehen in [`GOVERNANCE_AND_SAFETY_GATES.md`](GOVERNANCE_AND_SAFETY_GATES.md).
+`make cross-replay` beziehungsweise `scripts/cross_replay_contract.py` verwendet [`replay_contract.json`](replay_contract.json) als kanonische Eingabe mit identischen Szenarien, Seeds und expliziten absoluten/relativen Toleranzen. Die Ausgabe normalisiert Status, Zähler und Metriken, speichert jede Abweichung in `cross_replay.json` und verwendet `PASS_WITH_DEVIATIONS`, wenn die Vertragsinvarianten gültig sind, aber keine numerische Übereinstimmung innerhalb der Toleranz vorliegt. Das ist ausdrücklich keine numerische Gleichheit oder Zertifizierung der unterschiedlichen Python- und Julia-Modelle.
 
 Direkter Aufruf:
 

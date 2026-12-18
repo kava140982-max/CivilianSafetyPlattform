@@ -1,0 +1,687 @@
+{
+  "comparison_count": 9,
+  "comparisons": [
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.202023,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 113.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "normal",
+        "seed": 1
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.2
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.202073,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 113.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "normal",
+        "seed": 2
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.2
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.204179,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.785,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 113.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "normal",
+        "seed": 3
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.2
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.204957,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 114.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "network_partition",
+        "seed": 1
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.8
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.205034,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 114.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "network_partition",
+        "seed": 2
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.8
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.20507,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 114.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "network_partition",
+        "seed": 3
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.8
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.133069,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 95.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": 16.0,
+          "field": "safety_blocks",
+          "julia": 95.0,
+          "kind": "metric",
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          }
+        },
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "dynamic_crowd",
+        "seed": 1
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.25
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.133073,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.78,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 95.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": 16.0,
+          "field": "safety_blocks",
+          "julia": 95.0,
+          "kind": "metric",
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          }
+        },
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "dynamic_crowd",
+        "seed": 2
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.25
+      },
+      "status": "DEVIATION_RECORDED"
+    },
+    {
+      "comparisons": [
+        {
+          "field": "civilian_risk_score",
+          "julia": 0.134538,
+          "python": 0.19588493820820063,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "coordination_stability",
+          "julia": 0.785,
+          "python": 0.775,
+          "tolerance": {
+            "absolute": 0.05,
+            "relative": 0.1
+          },
+          "within_tolerance": true
+        },
+        {
+          "field": "resilience_score",
+          "status": "not_comparable"
+        },
+        {
+          "field": "safety_blocks",
+          "julia": 96.0,
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        },
+        {
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          },
+          "within_tolerance": false
+        }
+      ],
+      "deviations": [
+        {
+          "delta": 15.0,
+          "field": "safety_blocks",
+          "julia": 96.0,
+          "kind": "metric",
+          "python": 111.0,
+          "tolerance": {
+            "absolute": 5.0,
+            "relative": 0.1
+          }
+        },
+        {
+          "delta": -5.0,
+          "field": "emergency_brakes",
+          "julia": 5.0,
+          "kind": "metric",
+          "python": 0.0,
+          "tolerance": {
+            "absolute": 2.0,
+            "relative": 0.1
+          }
+        }
+      ],
+      "key": {
+        "scenario_id": "dynamic_crowd",
+        "seed": 3
+      },
+      "python_input_projection": {
+        "duration_s": 20.0,
+        "failure_time_s": 8.0,
+        "packet_loss": 0.25
+      },
+      "status": "DEVIATION_RECORDED"
+    }
+  ],
+  "contract_input": "replay_contract.json",
+  "deviation_count": 9,
+  "limitations": [
+    "The current Python and Julia engines remain different models.",
+    "A comparison within tolerance is not numerical equivalence or certification.",
+    "Missing engine-specific metrics are recorded as not_comparable, not imputed."
+  ],
+  "parity_claim": "not_numerical_equivalence",
+  "schema": "civilian-safety-replay/1.0",
+  "status": "PASS_WITH_DEVIATIONS"
+}

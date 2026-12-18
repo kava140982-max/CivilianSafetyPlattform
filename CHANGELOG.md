@@ -1,5 +1,24 @@
 # Changelog
 
+## Python/Julia replay contract C (2026-12-18)
+
+- Kanonische Replay-Eingabe `replay_contract.json` mit gemeinsamen Szenarien, Seeds sowie absoluten und relativen Toleranzen ergänzt.
+- `scripts/cross_replay_contract.py` normalisiert Status, Metriken und Zähler über beide Engines und speichert jede Abweichung mit Schlüssel, Delta und Toleranz.
+- `PASS_WITH_DEVIATIONS` trennt gültige Vertragsinvarianten von echter numerischer Parität; `test_cross_replay_contract.py` deckt die neuen Verträge ab.
+
+## Technical hardening B (2026-12-18)
+
+- Zentrale `SafetyValidationError`-, `ShapeValidationError`- und `NumericValidationError`-Verträge mit maschinenlesbarem `issue.code` und `issue.field` ergänzt; bestehende ValueError-Diagnosen bleiben kompatibel.
+- Explizite Grenzen für Objektzahl, Forecast-Länge, Zeit, Beschleunigung, Radien, Zellgrößen und deklarierte Dynamik-Bounds ergänzt.
+- Hypothesis-Grenztests für Shapes, Grenzwerte und Fehlerklassen ergänzt.
+- Broad-Phase-Benchmark um Bucket-Anzahl, Occupancy-Verteilung, Kandidatenquote und speicher-normalisierte Metriken erweitert; kollokierte Szenen bleiben als Worst-Case-Profil sichtbar.
+
+## CLI productization (2026-12-18)
+
+- Dependency-freie CLI `scripts/civilian_safety.py` mit stabilen Befehlen für `demo`, `benchmark`, `report` und `validate` ergänzt.
+- Versioniertes JSON-Reportformat `civilian-safety-report/1.0` sowie deterministischer HTML-Report eingeführt.
+- Reproduzierbarer Demo-Aufruf und CLI-Regressionstests ergänzt; der Adapter kennzeichnet synthetische Evidenz und die fehlende Python-/Julia-Numerikparität ausdrücklich.
+
 ## Release-hardening execution (2026-12-17)
 
 - Gezielte Safety-Core-Regressionen ergänzen Szenario-/Geometrie-/Sweep-/Solvergrenzen; Grid-Broad-Phase liefert für leere Shapes kontrolliert keine Kandidaten und Polygon-Kreis-Intersection lehnt ungültige Radien/Polygone ab.

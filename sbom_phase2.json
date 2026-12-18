@@ -166,7 +166,7 @@
     },
     {
       "name": "production_pipeline.py",
-      "sha256": "a52f65cf618c09fdc74e273f298d0b02d8e9c96ed9006d27616d3e4245c9d7b7",
+      "sha256": "aef0c492dc99cca0097cdc560ca3afeb8253034dc2f5d9d344cebd4643036d4a",
       "type": "file"
     },
     {
@@ -186,7 +186,12 @@
     },
     {
       "name": "realtime_reachability.py",
-      "sha256": "f777056f05b28977785d463d6c8975cb5bd160bbdcc7d39ec63189c7a82f10ba",
+      "sha256": "cb934dfd31881f72d7b6ca2560fb281add3a753134a1c54afe5f67d6ca79f1fc",
+      "type": "file"
+    },
+    {
+      "name": "replay_contract.json",
+      "sha256": "65280f90aaa1e02140359c2d65714d1b950eb60aff82dd34bea8c5ea7e042b9a",
       "type": "file"
     },
     {
@@ -216,7 +221,7 @@
     },
     {
       "name": "scripts/benchmark_broad_phase_grid.py",
-      "sha256": "3a82e80c960287368c0f2ae36cbc9d297f27927376a1b94b2eb8492708c3c490",
+      "sha256": "8dab4564179baa6d9130dd5dea54316aca6f37caf9bff9ea77da9c89edb782bd",
       "type": "file"
     },
     {
@@ -225,8 +230,13 @@
       "type": "file"
     },
     {
+      "name": "scripts/civilian_safety.py",
+      "sha256": "3de822a4ce72d4ea214030680aa0079b7e6adf2ef681467f17d481ad64b5603f",
+      "type": "file"
+    },
+    {
       "name": "scripts/cross_replay_contract.py",
-      "sha256": "e733e7e0d23390c164a3e62800e94ad4063b2e4e4bdbf53af79cb537a5898412",
+      "sha256": "11dda843a451876f93d5bcdd8c0019952b6bd92219f897e1f6b159f329c9ce83",
       "type": "file"
     },
     {
@@ -255,8 +265,18 @@
       "type": "file"
     },
     {
+      "name": "test_cli.py",
+      "sha256": "7cd167968bb0c6ef840070d4f34e8ef74ca4f40d8837530bfce3af2d0d081f50",
+      "type": "file"
+    },
+    {
       "name": "test_core_branch_hardening.py",
       "sha256": "8d856257e2feba0e72001d056ed8566149a9b0f552b8292c5e43cd39970eaf45",
+      "type": "file"
+    },
+    {
+      "name": "test_cross_replay_contract.py",
+      "sha256": "b07426ffdf0eb40a556dab4ec7b4d18752626ffe97126301ad0599f8431e7301",
       "type": "file"
     },
     {
@@ -315,8 +335,18 @@
       "type": "file"
     },
     {
+      "name": "test_stage_b.py",
+      "sha256": "7e59221c60629c6cd838779d1de2e6d4d5556da1bfd83a604001706b79c106eb",
+      "type": "file"
+    },
+    {
       "name": "types.jl",
       "sha256": "447f8a051b5b8a5eca60d7c0315c56996d93397aa09c25712d3bf841856da368",
+      "type": "file"
+    },
+    {
+      "name": "validation_contracts.py",
+      "sha256": "fdeff9e0847587801f00a4dc863ea531d4730579c5b2d0341b9d1b6dd55358ca",
       "type": "file"
     },
     {

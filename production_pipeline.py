@@ -19,6 +19,14 @@ import numpy as np
 from realtime_reachability import batch_reachability, broad_phase_pairs
 from sweep_and_broadphase import swept_polygon
 from formal_verifier import prove_disjoint
+from validation_contracts import (
+    MAX_ACCELERATION_MPS2,
+    MAX_OBJECTS,
+    MAX_SPEED_MPS,
+    numeric_error,
+    shape_error,
+    SafetyValidationError,
+)
 
 
 class DecisionState(str, Enum):
@@ -82,17 +90,21 @@ def _fail_closed(reason: str, **details: Any) -> SafetyDecision:
 def validate_model_bounds(bounds: DynamicsBounds, n: int) -> None:
     if (isinstance(n, (bool, np.bool_)) or
             not isinstance(n, (int, np.integer)) or n <= 0):
-        raise ValueError("n must be a positive integer object count")
+        raise numeric_error("n", "n must be a positive integer object count")
     n = int(n)
+    if n > MAX_OBJECTS:
+        raise numeric_error("n", f"must not exceed {MAX_OBJECTS}", n)
     for name, value in (("max_speed_mps", bounds.max_speed_mps),
                         ("max_acceleration_mps2", bounds.max_acceleration_mps2)):
         arr = np.asarray(value, dtype=float)
         if arr.shape != (n,) or not np.all(np.isfinite(arr)) or np.any(arr < 0):
-            raise ValueError(f"invalid {name}")
+            raise numeric_error(name, f"invalid {name}")
+        if np.any(arr > (MAX_SPEED_MPS if name == "max_speed_mps" else MAX_ACCELERATION_MPS2)):
+            raise numeric_error(name, f"invalid {name}: exceeds explicit numerical maximum")
     if bounds.max_jerk_mps3 is not None:
         arr = np.asarray(bounds.max_jerk_mps3, dtype=float)
         if arr.shape != (n,) or not np.all(np.isfinite(arr)) or np.any(arr < 0):
-            raise ValueError("invalid max_jerk_mps3")
+            raise numeric_error("max_jerk_mps3", "invalid max_jerk_mps3")
 
 
 def validate_dynamics(
@@ -106,24 +118,24 @@ def validate_dynamics(
     """Return object IDs violating declared speed/acceleration assumptions."""
     if (isinstance(tolerance, (bool, np.bool_)) or
             not isinstance(tolerance, (int, float, np.integer, np.floating))):
-        raise ValueError("tolerance must be finite and non-negative")
+        raise numeric_error("tolerance", "tolerance must be finite and non-negative")
     tolerance = float(tolerance)
     if not math.isfinite(tolerance) or tolerance < 0:
-        raise ValueError("tolerance must be finite and non-negative")
+        raise numeric_error("tolerance", "tolerance must be finite and non-negative")
     p = np.asarray(positions, dtype=float)
     v = np.asarray(velocities, dtype=float)
     if p.ndim != 2 or p.shape[1] != 2 or v.shape != p.shape:
-        raise ValueError("positions/velocities must be (N,2)")
+        raise shape_error("positions/velocities", "positions/velocities must be (N,2)")
     n = len(p)
     validate_model_bounds(bounds, n)
     if (not np.all(np.isfinite(p)) or not np.all(np.isfinite(v)) or
             not math.isfinite(float(dt_s)) or dt_s <= 0):
-        raise ValueError("non-finite state or invalid dt")
+        raise numeric_error("state/dt_s", "non-finite state or invalid dt")
     invalid = set(np.where(np.linalg.norm(v, axis=1) > bounds.max_speed_mps + tolerance)[0].tolist())
     if previous_velocities is not None:
         previous = np.asarray(previous_velocities, dtype=float)
         if previous.shape != v.shape or not np.all(np.isfinite(previous)):
-            raise ValueError("invalid previous velocities")
+            raise shape_error("previous_velocities", "invalid previous velocities")
         estimated_acceleration = np.linalg.norm((v - previous) / dt_s, axis=1)
         invalid.update(np.where(estimated_acceleration > bounds.max_acceleration_mps2 + tolerance)[0].tolist())
     return sorted(invalid)
@@ -159,7 +171,8 @@ def run_pipeline(
     try:
         invalid = validate_dynamics(p, v, previous_velocities, dt_s, bounds)
     except (TypeError, ValueError, FloatingPointError, MemoryError) as exc:
-        return _fail_closed("INPUT_OR_MODEL_VALIDATION_ERROR", error=type(exc).__name__)
+        error_name = "ValueError" if isinstance(exc, SafetyValidationError) else type(exc).__name__
+        return _fail_closed("INPUT_OR_MODEL_VALIDATION_ERROR", error=error_name)
     if invalid:
         return SafetyDecision(
             state=DecisionState.MODEL_INVALID,
