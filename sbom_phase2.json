@@ -130,8 +130,13 @@
       "type": "file"
     },
     {
+      "name": "artifacts/hardening_probe_collocated.json",
+      "sha256": "283a91448572e3dba12f194de35d7a275d9b9adb31314c5970980d1268e2c852",
+      "type": "file"
+    },
+    {
       "name": "artifacts/worker_backpressure_latest.json",
-      "sha256": "30873ef849a031fdd6f6276ea5136eea26db506a715ca2739a2dca3df82edf2a",
+      "sha256": "48c4ba4a3f27a81ab02e424014ba8df529bfb2ee33959bc7d4a4ee6063993b8d",
       "type": "file"
     },
     {

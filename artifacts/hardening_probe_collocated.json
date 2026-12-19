@@ -1,0 +1,18 @@
+{
+  "bucket_peak": 32,
+  "candidate_count": 992,
+  "candidate_ratio": 1.0,
+  "objects": 32,
+  "probe": "collocated_agents",
+  "reasons": [
+    "CANDIDATE_RATIO_EXCEEDED"
+  ],
+  "schema": "civilian-safety-hardening/1.0",
+  "status": "FAIL",
+  "thresholds": {
+    "fail_ratio": 0.75,
+    "max_bucket_size": 10000,
+    "warn_ratio": 0.25
+  },
+  "time_layers": 2
+}
