@@ -250,7 +250,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.write_sbom:
         generated_sbom = build_sbom(ROOT)
-        args.sbom.write_text(json.dumps(generated_sbom, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
+        args.sbom.write_text(json.dumps(generated_sbom, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     errors = validate_report(args.report, args.config) + validate_sbom(args.sbom) + validate_public_schemas()
     manifest = ROOT / "release_manifest.json"
     if args.write_manifest and not errors:
