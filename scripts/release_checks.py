@@ -245,8 +245,12 @@ def main() -> int:
     parser.add_argument("--report", type=Path, default=ROOT / "report.json")
     parser.add_argument("--config", type=Path, default=ROOT / "config.json")
     parser.add_argument("--sbom", type=Path, default=ROOT / "sbom_phase2.json")
+    parser.add_argument("--write-sbom", action="store_true", help="regenerate deterministic SBOM from the current source tree")
     parser.add_argument("--write-manifest", action="store_true")
     args = parser.parse_args()
+    if args.write_sbom:
+        generated_sbom = build_sbom(ROOT)
+        args.sbom.write_text(json.dumps(generated_sbom, indent=2, sort_keys=True) + "\\n", encoding="utf-8")
     errors = validate_report(args.report, args.config) + validate_sbom(args.sbom) + validate_public_schemas()
     manifest = ROOT / "release_manifest.json"
     if args.write_manifest and not errors:
