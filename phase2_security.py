@@ -137,7 +137,9 @@ def build_sbom(root: str | Path, requirements_file: str | Path = "requirements-p
         if relative_name in {
             "sbom_phase2.json", "release_manifest.json", "coverage.json",
             "report.json", "report-first.json", "broad_phase_grid_benchmark.json",
-            "cross_replay.json",
+            "cross_replay.json", "julia-trace.json", "julia-trace-first.json",
+            "python-trace.json", "julia-python-deviation.json",
+            "julia-trace-provenance.json", "cross-engine-parity.json",
         }:
             continue
         source_files.append({"type": "file", "name": relative_name, "sha256": sha256_file(path)})
