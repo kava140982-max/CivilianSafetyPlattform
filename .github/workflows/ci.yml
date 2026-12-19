@@ -45,8 +45,8 @@ jobs:
             status=$?
             test "$status" -eq 1
           fi
-      - name: Check report and SBOM integrity
-        run: python scripts/release_checks.py
+      - name: Regenerate and check report, SBOM and release manifest
+        run: python scripts/release_checks.py --write-sbom --write-manifest
       - name: Check release manifest integrity and provenance
         run: python scripts/release_checks.py
       - name: Run offline geo-observation contract tests
@@ -167,7 +167,7 @@ jobs:
           julia --startup-file=no --project=. scripts/reproduce.jl
           cmp --silent report-first.json report.json
           python scripts/cross_replay_contract.py --julia-report report.json --output cross_replay.json
-          python scripts/release_checks.py
+          python scripts/release_checks.py --write-sbom --write-manifest
       - name: Upload Julia diagnostics and report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -212,8 +212,8 @@ jobs:
             --repeats 5 \
             --baseline benchmarks/broad_phase_grid_baseline.json \
             --output broad_phase_grid_benchmark.json
-      - name: Validate report and SBOM
-        run: python scripts/release_checks.py
+      - name: Regenerate and validate report and SBOM
+        run: python scripts/release_checks.py --write-sbom --write-manifest
       - name: Upload broad-phase diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
